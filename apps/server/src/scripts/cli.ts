@@ -1,15 +1,8 @@
-/* ============================================================================
- * PETA FILE
- * FILE    : apps/server/src/scripts/cli.ts
- * TUJUAN  : Bantuan kecil untuk semua perintah terminal: membaca .env dan
- *           menyusun server tanpa menyalakan HTTP.
- * BAGIAN  : 1 Persiapan
- * ========================================================================== */
 import { join } from "node:path";
 import { boot } from "../boot";
 import { ROOT, loadEnvFile, loadSettings } from "../settings";
 
-// ===== BAGIAN 1: Setup =====
+// Setup
 export async function setup(options: { quiet?: boolean } = {}) {
   loadEnvFile(process.env.FRONTDESK_ENV ?? join(ROOT, ".env"));
   const settings = loadSettings(process.env);

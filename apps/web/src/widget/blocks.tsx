@@ -1,24 +1,10 @@
-/* ============================================================================
- * PETA FILE
- * FILE    : apps/web/src/widget/blocks.tsx
- * TUJUAN  : Menggambar setiap jenis blok balasan: teks, pilihan, jumlah
- *           unit, tanggal, kartu estimasi (seperti tiket kerja), formulir
- *           kontak, kartu "permintaan terkirim", kartu darurat, sumber,
- *           dan tombol WhatsApp.
- * BAGIAN  : 1 Props bersama  2 Teks  3 Pilihan  4 Jumlah unit  5 Tanggal
- *           6 Estimasi  7 Formulir kontak  8 Permintaan terkirim
- *           9 Darurat  10 Sumber dan WhatsApp  11 Pemilih blok
- * KALAU DIMINTA MENGUBAH
- *   - Tampilan kartu harga: BAGIAN 6 (dan .fd-ticket di widget.css)
- *   - Kolom formulir kontak: BAGIAN 7
- * ========================================================================== */
 import { t, type Lang } from "@frontdesk/core/ui";
 import type { Action, Block, Choice } from "@frontdesk/core/types";
 import { useState } from "preact/hooks";
 import type { ContactInput } from "./api";
 import { IconAlert, IconCheck, IconLink, IconMessage, IconMinus, IconPhone, IconPlus } from "./icons";
 
-// ===== BAGIAN 1: Shared props =====
+// Shared props
 export interface BlockProps {
   lang: Lang;
   /** Only the newest reply's buttons can be used; older ones stay visible but inactive. */
@@ -30,7 +16,7 @@ export interface BlockProps {
   resolve: (url: string) => string;
 }
 
-// ===== BAGIAN 2: Text =====
+// Text
 function Paragraphs({ text }: { text: string }) {
   return (
     <>
@@ -41,7 +27,7 @@ function Paragraphs({ text }: { text: string }) {
   );
 }
 
-// ===== BAGIAN 3: Choices =====
+// Choices
 function ChoiceButton({ c, p, layout }: { c: Choice; p: BlockProps; layout: "grid" | "list" | "pills" }) {
   return (
     <button
@@ -70,7 +56,7 @@ function Choices({ b, p }: { b: Extract<Block, { type: "choices" }>; p: BlockPro
   );
 }
 
-// ===== BAGIAN 4: Quantity =====
+// Quantity
 function Qty({ b, p }: { b: Extract<Block, { type: "qty" }>; p: BlockProps }) {
   const [custom, setCustom] = useState(false);
   const [n, setN] = useState(Math.min(b.max, (b.presets[b.presets.length - 1] ?? 1) + 1));
@@ -120,7 +106,7 @@ function Qty({ b, p }: { b: Extract<Block, { type: "qty" }>; p: BlockProps }) {
   );
 }
 
-// ===== BAGIAN 5: Date =====
+// Date
 function DatePick({ b, p }: { b: Extract<Block, { type: "date" }>; p: BlockProps }) {
   const [value, setValue] = useState(b.min);
   return (
@@ -138,7 +124,7 @@ function DatePick({ b, p }: { b: Extract<Block, { type: "date" }>; p: BlockProps
   );
 }
 
-// ===== BAGIAN 6: Estimate (a job ticket) =====
+// Estimate (a job ticket)
 function Estimate({ b, p }: { b: Extract<Block, { type: "estimate" }>; p: BlockProps }) {
   const f = b.formatted;
   return (
@@ -193,7 +179,7 @@ function Estimate({ b, p }: { b: Extract<Block, { type: "estimate" }>; p: BlockP
   );
 }
 
-// ===== BAGIAN 7: Contact form =====
+// Contact form
 function Contact({ b, p }: { b: Extract<Block, { type: "contact" }>; p: BlockProps }) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -292,7 +278,7 @@ function Contact({ b, p }: { b: Extract<Block, { type: "contact" }>; p: BlockPro
   );
 }
 
-// ===== BAGIAN 8: Request sent =====
+// Request sent
 function Job({ b, p }: { b: Extract<Block, { type: "job" }>; p: BlockProps }) {
   return (
     <section class="fd-ticket fd-ticket--done" aria-label={b.title}>
@@ -327,7 +313,7 @@ function Job({ b, p }: { b: Extract<Block, { type: "job" }>; p: BlockProps }) {
   );
 }
 
-// ===== BAGIAN 9: Emergency =====
+// Emergency
 function Emergency({ b, p }: { b: Extract<Block, { type: "emergency" }>; p: BlockProps }) {
   return (
     <section class="fd-sos" role="alert">
@@ -361,7 +347,7 @@ function Emergency({ b, p }: { b: Extract<Block, { type: "emergency" }>; p: Bloc
   );
 }
 
-// ===== BAGIAN 10: Sources and WhatsApp =====
+// Sources and WhatsApp
 function Sources({ b, p }: { b: Extract<Block, { type: "sources" }>; p: BlockProps }) {
   return (
     <div class="fd-sources">
@@ -388,7 +374,7 @@ function Handoff({ b, p }: { b: Extract<Block, { type: "handoff" }>; p: BlockPro
   );
 }
 
-// ===== BAGIAN 11: Picking the renderer =====
+// Picking the renderer
 export function BlockView({ block, p }: { block: Block; p: BlockProps }) {
   switch (block.type) {
     case "text":

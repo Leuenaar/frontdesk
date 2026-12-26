@@ -1,19 +1,4 @@
-/* ============================================================================
- * PETA FILE
- * FILE    : apps/web/src/pages/pages.css
- * TUJUAN  : Tampilan halaman produk, website demo dan dashboard pemilik.
- *           Gaya visual: kertas formulir kerja (biru tinta karbon) dengan
- *           satu aksen kuning rompi keselamatan untuk jam "23:47".
- * BAGIAN  : 1 Token warna dan huruf  2 Dasar dan tombol  3 Hero dan HP
- *           4 Pita malam  5 Alur dan pengaman  6 Demo dan config
- *           7 Sisi pemilik, pemasangan, kontak  8 Website demo
- *           9 Dashboard  10 Layar kecil
- * KALAU DIMINTA MENGUBAH
- *   - Warna utama halaman produk: BAGIAN 1 (--carbon, --hivis)
- *   - Jenis huruf: BAGIAN 1 (--display, --body) dan link font di *.html
- * ========================================================================== */
-
-/* ===== BAGIAN 1: Tokens ===== */
+/* Tokens */
 :root {
   --graphite: #191d23;
   --slate: #586271;
@@ -30,7 +15,7 @@
   color-scheme: light;
 }
 
-/* ===== BAGIAN 2: Base and buttons ===== */
+/* Base and buttons */
 *,
 *::before,
 *::after {
@@ -159,7 +144,7 @@ pre {
   clip: rect(0 0 0 0);
 }
 
-/* ===== BAGIAN 3: Hero and phone ===== */
+/* Hero and phone */
 .hero {
   overflow: hidden;
   border-bottom: 1px solid var(--rule);
@@ -306,7 +291,7 @@ pre {
   color: var(--slate);
 }
 
-/* ===== BAGIAN 4: Night band ===== */
+/* Night band */
 .night {
   background: var(--night);
   color: #dfe6f2;
@@ -397,7 +382,7 @@ pre {
   border-bottom-right-radius: 4px;
 }
 
-/* ===== BAGIAN 5: Flow and safeguards ===== */
+/* Flow and safeguards */
 .flow,
 .setup {
   list-style: none;
@@ -476,7 +461,7 @@ pre {
   color: #3d4652;
 }
 
-/* ===== BAGIAN 6: Demos and config ===== */
+/* Demos and config */
 .demos {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -553,7 +538,7 @@ pre {
   overflow-x: auto;
 }
 
-/* ===== BAGIAN 7: Owner, setup, contact ===== */
+/* Owner, setup, contact */
 .owner {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -632,7 +617,7 @@ pre {
   color: #aebbdc;
 }
 
-/* ===== BAGIAN 8: Demo website ===== */
+/* Demo website */
 .demobar {
   display: flex;
   justify-content: space-between;
@@ -936,7 +921,7 @@ pre {
   text-align: center;
 }
 
-/* ===== BAGIAN 9: Dashboard ===== */
+/* Dashboard */
 .admin {
   max-width: 1200px;
   margin: 0 auto;
@@ -1165,7 +1150,7 @@ pre {
   color: var(--slate);
 }
 
-/* ===== BAGIAN 10: Small screens ===== */
+/* Small screens */
 @media (max-width: 760px) {
   .site__hero {
     grid-template-columns: minmax(0, 1fr);

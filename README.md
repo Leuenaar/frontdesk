@@ -65,8 +65,6 @@ Visitor types a message ─► 1. danger words? ──► safety card (fixed tex
 | `deploy/` | systemd unit and nginx site for a VPS (guide in `docs/DEPLOY.md`) |
 | `docs/` | Deploy guide and media for this README |
 
-Every source file starts with a short map (`PETA FILE`) and is split into numbered parts (`BAGIAN n`) so a change can be found with a text search. These maps are written in Indonesian; code, identifiers and inline comments are in English.
-
 ## Tools and models
 
 - **Language understanding and answers:** Anthropic Claude (`claude-haiku-5-5` by default, `ANTHROPIC_MODEL` to change), called with plain `fetch`. Two small calls per typed question at most; button taps call no model.

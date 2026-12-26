@@ -1,16 +1,3 @@
-/* ============================================================================
- * PETA FILE
- * FILE    : apps/server/src/server.test.ts
- * TUJUAN  : Uji server lewat HTTP sungguhan (port acak), dengan model AI
- *           tiruan yang menjawab JSON sesuai skrip. Menguji alur tombol,
- *           pesan bebas, jawaban bersumber, darurat, kegagalan model,
- *           batas pemakaian, booking + notifikasi, dashboard, CORS,
- *           penyimpanan file dan Supabase, serta potongan pengetahuan.
- * BAGIAN  : 1 Persiapan server uji  2 Alur tombol sampai booking
- *           3 Pesan bebas dan jawaban  4 Darurat, gagal, batas
- *           5 Booking: validasi dan jebakan bot  6 Dashboard dan CORS
- *           7 Penyimpanan  8 Pengetahuan, notifikasi, klien AI
- * ========================================================================== */
 import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync } from "node:fs";
 import type { AddressInfo } from "node:net";
@@ -29,7 +16,7 @@ import { loadSettings, ROOT } from "./settings";
 import { createFileStore, createMemoryStore, createSupabaseStore } from "./store/stores";
 import { maskPersonal, type JobRecord } from "./store/types";
 
-// ===== BAGIAN 1: Test server =====
+// Test server
 /** A scripted model: reads which prompt it got and answers with JSON, like Claude would. */
 let modelCalls = 0;
 let modelDown = false;
@@ -92,7 +79,7 @@ async function chat(body: Record<string, unknown>, slug = "aircon", headers: Rec
 }
 const texts = (r: ChatReply) => r.blocks.filter((b) => b.type === "text").map((b) => (b as { text: string }).text).join(" | ");
 
-// ===== BAGIAN 2: Tapped buttons up to a booking =====
+// Tapped buttons up to a booking
 let doneIntake: Intake = {};
 test("buttons walk a booking to an estimate without calling the model", async () => {
   const before = modelCalls;
@@ -137,7 +124,7 @@ test("a booking is stored with the server's own price and the owner is notified"
   assert.match(JSON.parse(tg.body).text, /New booking request LA-/);
 });
 
-// ===== BAGIAN 3: Typed messages and answers =====
+// Typed messages and answers
 test("a typed request fills the booking; ids the model invents are dropped", async () => {
   const { reply } = await chat({ message: "how much for 3 units chemical wash this weekend?" });
   assert.equal(reply.kind, "flow");
@@ -179,7 +166,7 @@ test("out of scope and asking for a person", async () => {
   assert.match(decodeURIComponent((human.blocks[0] as { url: string }).url), /speak to a person/);
 });
 
-// ===== BAGIAN 4: Emergencies, failures, limits =====
+// Emergencies, failures, limits
 test("danger words get the safety card without any model call", async () => {
   const before = modelCalls;
   const { reply } = await chat({ message: "my aircon is sparking and smoking!!" });
@@ -212,7 +199,7 @@ test("typed messages are limited per address; button taps and emergencies still 
   assert.equal((await chat({ message: "burst pipe, water everywhere" }, "plumbing")).reply.kind, "emergency");
 });
 
-// ===== BAGIAN 5: Booking validation and the bot trap =====
+// Booking validation and the bot trap
 test("bookings: incomplete or tampered choices are refused, the hidden field stores nothing", async () => {
   const post = (body: unknown) => fetch(`${base}/api/t/renovation/jobs`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
   const contact = { name: "Raj", phone: "+65 8123 4567", preferred: "whatsapp" };
@@ -227,7 +214,7 @@ test("bookings: incomplete or tampered choices are refused, the hidden field sto
   assert.equal((await store.listJobs("renovation"))[0]!.estimateTotal, 0);
 });
 
-// ===== BAGIAN 6: Dashboard and CORS =====
+// Dashboard and CORS
 test("dashboard: demo view hides contacts, the owner's key shows them, status can change", async () => {
   const demo = (await (await fetch(`${base}/api/t/aircon/admin/overview`)).json()) as { access: string; jobs: JobRecord[]; overview: { pipeline: number } };
   assert.equal(demo.access, "demo");
@@ -254,7 +241,7 @@ test("public config never exposes notification or admin settings; CORS answers d
   assert.equal((await chat({ message: "x".repeat(501) })).status, 400);
 });
 
-// ===== BAGIAN 7: Stores =====
+// Stores
 const sampleJob = (ref: string, createdAt: string): JobRecord => ({
   ref,
   tenant: "aircon",
@@ -303,7 +290,7 @@ test("Supabase store sends the right PostgREST requests", async () => {
   assert.ok(calls.some((c) => c.method === "DELETE" && /created_at=lt\./.test(c.url)));
 });
 
-// ===== BAGIAN 8: Knowledge, notifications, model client =====
+// Knowledge, notifications, model client
 const aircon = parseTenant(JSON.parse(readFileSync(join(ROOT, "tenants/aircon/tenant.json"), "utf8")));
 
 test("markdown is split per ## heading with one anchor per section", () => {

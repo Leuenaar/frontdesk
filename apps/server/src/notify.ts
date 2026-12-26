@@ -1,23 +1,9 @@
-/* ============================================================================
- * PETA FILE
- * FILE    : apps/server/src/notify.ts
- * TUJUAN  : Memberi tahu pemilik bisnis saat ada booking baru, lewat
- *           Telegram, email (SMTP), dan/atau webhook (untuk n8n, Zapier,
- *           HubSpot). Rahasia (token bot, URL webhook) dibaca dari .env
- *           sesuai nama yang ditulis di tenant.json. Gagal kirim tidak
- *           pernah menggagalkan booking; statusnya dicatat di job.
- * BAGIAN  : 1 Bentuk pengirim  2 Telegram  3 Email  4 Webhook (dengan tanda
- *           tangan HMAC)  5 Mengirim ke semua saluran
- * KALAU DIMINTA MENGUBAH
- *   - Isi pesan: packages/core/src/summary.ts (ownerText)
- *   - Batas waktu kirim (8 detik): BAGIAN 1 (TIMEOUT_MS)
- * ========================================================================== */
 import { createHmac } from "node:crypto";
 import nodemailer from "nodemailer";
 import { ownerText, type Tenant } from "@frontdesk/core";
 import type { JobRecord } from "./store/types";
 
-// ===== BAGIAN 1: Sender shape =====
+// Sender shape
 const TIMEOUT_MS = 8000;
 type Outcome = "sent" | "failed" | "off";
 
@@ -31,7 +17,7 @@ export interface NotifyDeps {
   log?: (message: string) => void;
 }
 
-// ===== BAGIAN 2: Telegram =====
+// Telegram
 async function telegram(token: string, chatId: string, text: string, fetchFn: typeof fetch): Promise<void> {
   const res = await fetchFn(`https://api.telegram.org/bot${token}/sendMessage`, {
     method: "POST",
@@ -42,7 +28,7 @@ async function telegram(token: string, chatId: string, text: string, fetchFn: ty
   if (!res.ok) throw new Error(`Telegram HTTP ${res.status}`);
 }
 
-// ===== BAGIAN 3: Email =====
+// Email
 async function email(deps: NotifyDeps, to: string, subject: string, text: string): Promise<void> {
   if (deps.sendMail) return deps.sendMail({ from: deps.smtp?.from ?? "test", to, subject, text });
   if (!deps.smtp) throw new Error("SMTP is not configured (SMTP_HOST)");
@@ -56,7 +42,7 @@ async function email(deps: NotifyDeps, to: string, subject: string, text: string
   await transport.sendMail({ from: deps.smtp.from, to, subject, text });
 }
 
-// ===== BAGIAN 4: Webhook with an HMAC signature =====
+// Webhook with an HMAC signature
 export function signBody(body: string, secret: string): string {
   return `sha256=${createHmac("sha256", secret).update(body).digest("hex")}`;
 }
@@ -72,7 +58,7 @@ async function webhook(url: string, secret: string | undefined, payload: unknown
   if (!res.ok) throw new Error(`Webhook HTTP ${res.status}`);
 }
 
-// ===== BAGIAN 5: Sending to every channel =====
+// Sending to every channel
 export async function notifyOwner(tenant: Tenant, job: JobRecord, deps: NotifyDeps): Promise<Record<string, Outcome>> {
   const fetchFn = deps.fetchFn ?? fetch;
   const log = deps.log ?? (() => {});

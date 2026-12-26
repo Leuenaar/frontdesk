@@ -1,25 +1,8 @@
-/* ============================================================================
- * PETA FILE
- * FILE    : apps/web/src/pages/admin.tsx
- * TUJUAN  : Dashboard pemilik bisnis (alamat /admin?tenant=<slug>):
- *           laporan singkat (jumlah permintaan, nilai estimasi, di luar jam
- *           kerja), daftar job dengan status yang bisa diubah, grafik 14
- *           hari, layanan, bahasa, dan pertanyaan yang belum bisa dijawab
- *           website. Bisnis asli butuh kunci; bisnis demo terbuka dengan
- *           kontak disamarkan.
- * BAGIAN  : 1 Bentuk data  2 Kunci dashboard  3 Laporan singkat
- *           4 Daftar job  5 Grafik dan daftar samping  6 Halaman
- *           7 Contoh data demo (tampil hanya di dashboard demo yang belum
- *             punya booking asli, diberi label jelas "Sample data")
- * KALAU DIMINTA MENGUBAH
- *   - Kolom tabel job: BAGIAN 4
- *   - Nama status job: BAGIAN 4 (STATUS_LABEL)
- * ========================================================================== */
 import { render } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import "./pages.css";
 
-// ===== BAGIAN 1: Data shape =====
+// Data shape
 interface Job {
   ref: string;
   createdAt: string;
@@ -67,7 +50,7 @@ const ago = (iso: string) => {
   return h < 24 ? `${h} h ago` : `${Math.round(h / 24)} d ago`;
 };
 
-// ===== BAGIAN 2: Dashboard key =====
+// Dashboard key
 function readKey(): string {
   try {
     return sessionStorage.getItem(KEY) ?? "";
@@ -106,7 +89,7 @@ function KeyForm({ onKey }: { onKey: (k: string) => void }) {
   );
 }
 
-// ===== BAGIAN 3: Short report =====
+// Short report
 function Report({ o }: { o: Overview }) {
   const items = [
     { value: String(o.counts.today), label: "requests today" },
@@ -127,7 +110,7 @@ function Report({ o }: { o: Overview }) {
   );
 }
 
-// ===== BAGIAN 4: Jobs =====
+// Jobs
 function Jobs({ data, onStatus }: { data: Data; onStatus: (ref: string, s: Job["status"]) => void }) {
   const o = data.overview;
   if (!data.jobs.length) {
@@ -177,7 +160,7 @@ function Jobs({ data, onStatus }: { data: Data; onStatus: (ref: string, s: Job["
   );
 }
 
-// ===== BAGIAN 5: Chart and side lists =====
+// Chart and side lists
 function Chart({ o }: { o: Overview }) {
   const max = Math.max(1, ...o.daily.map((d) => d.count));
   const w = 14 * 22;
@@ -256,7 +239,7 @@ function Side({ o }: { o: Overview }) {
   );
 }
 
-// ===== BAGIAN 7: Sample data for an empty demo dashboard =====
+// Sample data for an empty demo dashboard
 // A demo business deletes its requests after a day, so a visitor often finds it empty.
 // These example requests (clearly labelled on the page) show what an owner would see.
 type SampleJob = [service: string, qty: number, cents: number, kind: Job["estimateKind"], hoursAgo: number, afterHours: boolean, lang: string, status: Job["status"], details: string, initial: string, last2: string];
@@ -364,7 +347,7 @@ function sampleData(base: Data): Data {
   };
 }
 
-// ===== BAGIAN 6: Page =====
+// Page
 function Page() {
   const [key, setKey] = useState(readKey());
   const [data, setData] = useState<Data>();

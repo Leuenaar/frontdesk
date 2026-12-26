@@ -1,17 +1,3 @@
-/* ============================================================================
- * PETA FILE
- * FILE    : apps/server/src/tenants.ts
- * TUJUAN  : Memuat semua bisnis dari folder tenants/: memeriksa tenant.json,
- *           membangun basis pengetahuan masing-masing, dan menyiapkan
- *           versi config yang aman untuk browser (tanpa nama variabel
- *           rahasia).
- * BAGIAN  : 1 Satu bisnis yang sudah dimuat  2 Memuat semua bisnis
- *           3 Config publik untuk widget  4 Data halaman demo
- * KALAU DIMINTA MENGUBAH
- *   - Menambah bisnis baru: salin folder tenants/aircon, ganti isinya,
- *     restart server (kode ini tidak perlu diubah)
- *   - Apa yang boleh dilihat browser: BAGIAN 3
- * ========================================================================== */
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { LANGS, parseTenant, pick, priceTag, type Lang, type Tenant } from "@frontdesk/core";
@@ -19,7 +5,7 @@ import type { Embedder } from "@frontdesk/embed";
 import { parseFrontmatter, slugify } from "./knowledge/chunk";
 import { buildIndex, type KnowledgeIndex } from "./knowledge/index";
 
-// ===== BAGIAN 1: A loaded business =====
+// A loaded business
 export interface LoadedTenant {
   tenant: Tenant;
   dir: string;
@@ -28,7 +14,7 @@ export interface LoadedTenant {
 
 export type Registry = Map<string, LoadedTenant>;
 
-// ===== BAGIAN 2: Loading every business =====
+// Loading every business
 export async function loadTenants(tenantsDir: string, embedder: Embedder, cacheDir: string, log: (m: string) => void = () => {}): Promise<Registry> {
   if (!existsSync(tenantsDir)) throw new Error(`Tenants folder not found: ${tenantsDir}`);
   const registry: Registry = new Map();
@@ -52,7 +38,7 @@ export async function loadTenants(tenantsDir: string, embedder: Embedder, cacheD
   return registry;
 }
 
-// ===== BAGIAN 3: Public config for the widget =====
+// Public config for the widget
 /** Everything the widget needs. Never includes notification or admin settings. */
 export function publicConfig(t: Tenant) {
   return {
@@ -73,7 +59,7 @@ export function publicConfig(t: Tenant) {
 }
 export type PublicConfig = ReturnType<typeof publicConfig>;
 
-// ===== BAGIAN 4: Data for the demo website =====
+// Data for the demo website
 export function siteData(loaded: LoadedTenant) {
   const { tenant: t, dir } = loaded;
   const kdir = join(dir, "knowledge");

@@ -1,19 +1,6 @@
-/* ============================================================================
- * PETA FILE
- * FILE    : apps/server/src/limiter.ts
- * TUJUAN  : Pembatas pemakaian supaya biaya AI tidak bisa dihabiskan orang
- *           iseng: batas pesan per alamat (per 10 menit dan per hari),
- *           anggaran token harian, jumlah chat bersamaan. Klik tombol
- *           (tanpa AI) punya batas sendiri yang jauh lebih longgar. Pesan
- *           darurat selalu lolos.
- * BAGIAN  : 1 Bentuk hasil  2 Pembuat limiter  3 Cek pesan  4 Token
- * KALAU DIMINTA MENGUBAH
- *   - Angka batas: .env (RATE_LIMIT_PER_10_MIN, RATE_LIMIT_PER_DAY,
- *     ACTIONS_PER_10_MIN, DAILY_TOKEN_BUDGET, MAX_CONCURRENT_CHATS)
- * ========================================================================== */
 import { createHash, randomBytes } from "node:crypto";
 
-// ===== BAGIAN 1: Result =====
+// Result
 export type LimitReason = "burst" | "daily" | "budget" | "busy";
 export type Admission = { ok: true; release: () => void } | { ok: false; reason: LimitReason; retryAfterSec: number };
 
@@ -34,7 +21,7 @@ export interface Limiter {
   stats(): { day: string; tokens: number; inFlight: number };
 }
 
-// ===== BAGIAN 2: Building the limiter =====
+// Building the limiter
 export function createLimiter(o: LimiterOptions): Limiter {
   const windowMs = o.windowMs ?? 10 * 60_000;
   const now = o.now ?? Date.now;
@@ -50,7 +37,7 @@ export function createLimiter(o: LimiterOptions): Limiter {
   const keyOf = (a: string | undefined) => createHash("sha256").update(salt).update(a ?? "unknown").digest("hex").slice(0, 16);
 
   return {
-    // ===== BAGIAN 3: Checking one request =====
+    // Checking one request
     admit(address, kind) {
       const ms = now();
       if (dayOf(ms) !== day) {
@@ -94,7 +81,7 @@ export function createLimiter(o: LimiterOptions): Limiter {
       };
     },
 
-    // ===== BAGIAN 4: Tokens =====
+    // Tokens
     addTokens(n) {
       if (Number.isFinite(n) && n > 0) tokens += n;
     },

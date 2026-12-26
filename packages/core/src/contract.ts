@@ -1,21 +1,9 @@
-/* ============================================================================
- * PETA FILE
- * FILE    : packages/core/src/contract.ts
- * TUJUAN  : Kontrak antara widget dan server: bentuk aksi (tombol yang
- *           diklik), status booking (intake), blok balasan yang digambar
- *           widget, dan aturan validasi permintaan.
- * BAGIAN  : 1 Aksi  2 Status booking  3 Blok balasan  4 Balasan chat
- *           5 Riwayat percakapan  6 Validasi permintaan chat  7 Validasi job
- * KALAU DIMINTA MENGUBAH
- *   - Menambah jenis blok baru: BAGIAN 3, lalu gambar di apps/web/src/widget/blocks
- *   - Batas panjang pesan (500): BAGIAN 6 (MAX_MESSAGE)
- * ========================================================================== */
 import { z } from "zod";
 import type { Estimate } from "./pricing";
 import { SLOTS, WHENS, type Slot, type When } from "./schema";
 import { LANGS, type Lang } from "./text";
 
-// ===== BAGIAN 1: Actions (a tapped button) =====
+// Actions (a tapped button)
 export const FLOWS = ["price", "problem", "book", "question"] as const;
 export type Flow = (typeof FLOWS)[number];
 export const FIELDS = ["issue", "service", "qty", "when", "date", "slot", "area"] as const;
@@ -42,7 +30,7 @@ export const actionSchema: z.ZodType<Action> = z.discriminatedUnion("type", [
   z.object({ type: z.literal("restart") }),
 ]);
 
-// ===== BAGIAN 2: Booking state, kept by the browser and checked by the server =====
+// Booking state, kept by the browser and checked by the server
 export interface Intake {
   flow?: Flow;
   issue?: string;
@@ -73,7 +61,7 @@ export const intakeSchema: z.ZodType<Intake> = z
   })
   .strict();
 
-// ===== BAGIAN 3: Reply blocks the widget draws =====
+// Reply blocks the widget draws
 export interface Choice {
   label: string;
   hint?: string;
@@ -104,7 +92,7 @@ export type Block =
   | { type: "sources"; label: string; items: Array<{ title: string; url: string }> }
   | { type: "handoff"; text: string; url: string; label: string };
 
-// ===== BAGIAN 4: A chat reply =====
+// A chat reply
 export const KINDS = ["flow", "answer", "not_found", "out_of_scope", "small_talk", "emergency", "handoff", "rate_limited", "error"] as const;
 export type ReplyKind = (typeof KINDS)[number];
 
@@ -117,7 +105,7 @@ export interface ChatReply {
   left: number;
 }
 
-// ===== BAGIAN 5: Conversation history (kept in the browser) =====
+// Conversation history (kept in the browser)
 export interface Turn {
   role: "user" | "assistant";
   text: string;
@@ -126,7 +114,7 @@ export const MAX_MESSAGE = 500;
 export const MAX_HISTORY = 8;
 const turnSchema = z.object({ role: z.enum(["user", "assistant"]), text: z.string().max(1500) }).strict();
 
-// ===== BAGIAN 6: Checking a chat request =====
+// Checking a chat request
 export const chatRequestSchema = z
   .object({
     sessionId: z.string().uuid(),
@@ -140,7 +128,7 @@ export const chatRequestSchema = z
   .refine((r) => (r.message === undefined) !== (r.action === undefined), "send either a message or an action");
 export type ChatRequest = z.infer<typeof chatRequestSchema>;
 
-// ===== BAGIAN 7: Checking a booking request =====
+// Checking a booking request
 export const jobRequestSchema = z
   .object({
     sessionId: z.string().uuid(),

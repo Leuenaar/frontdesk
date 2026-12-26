@@ -1,16 +1,8 @@
-/* ============================================================================
- * PETA FILE
- * FILE    : apps/web/vite.config.ts
- * TUJUAN  : Build halaman web: halaman produk (/), situs demo (/demo/<slug>)
- *           dan dashboard pemilik (/admin). Saat npm run dev, /api
- *           diteruskan ke server di port 3002.
- * BAGIAN  : 1 Konfigurasi
- * ========================================================================== */
 import preact from "@preact/preset-vite";
 import { resolve } from "node:path";
 import { defineConfig } from "vite";
 
-// ===== BAGIAN 1: Config =====
+// Config
 export default defineConfig({
   plugins: [preact()],
   build: {

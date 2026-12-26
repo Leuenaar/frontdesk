@@ -1,16 +1,3 @@
-/* ============================================================================
- * PETA FILE
- * FILE    : apps/server/src/settings.ts
- * TUJUAN  : Membaca pengaturan server dari file .env dan environment: port,
- *           folder bisnis, penyimpanan, kunci Anthropic, SMTP, batas
- *           pemakaian. Salah isi = server menolak start dengan pesan jelas.
- * BAGIAN  : 1 Pembaca file .env  2 Pembaca angka  3 Bentuk pengaturan
- *           4 Fungsi utama
- * KALAU DIMINTA MENGUBAH
- *   - Port bawaan (3002): BAGIAN 4
- *   - Batas pesan bawaan: BAGIAN 4 (limits)
- *   - Model AI bawaan: BAGIAN 4 (ANTHROPIC_MODEL)
- * ========================================================================== */
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, isAbsolute, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -18,7 +5,7 @@ import { fileURLToPath } from "node:url";
 /** The repository root (two folders above apps/server). */
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 
-// ===== BAGIAN 1: Reading a .env file =====
+// Reading a .env file
 /** Minimal KEY=value reader. Values already in the environment win, so systemd or the shell can override the file. */
 export function loadEnvFile(path: string, env: NodeJS.ProcessEnv = process.env): boolean {
   if (!existsSync(path)) return false;
@@ -35,7 +22,7 @@ export function loadEnvFile(path: string, env: NodeJS.ProcessEnv = process.env):
   return true;
 }
 
-// ===== BAGIAN 2: Reading numbers =====
+// Reading numbers
 function int(env: Record<string, string | undefined>, name: string, fallback: number, min: number, max: number): number {
   const raw = env[name]?.trim();
   if (!raw) return fallback;
@@ -51,7 +38,7 @@ function oneOf<T extends string>(env: Record<string, string | undefined>, name: 
   return raw as T;
 }
 
-// ===== BAGIAN 3: Settings shape =====
+// Settings shape
 export interface Settings {
   port: number;
   host: string;
@@ -70,7 +57,7 @@ export interface Settings {
   limits: { perWindow: number; actionsPerWindow: number; perDay: number; dailyTokens: number; maxConcurrent: number };
 }
 
-// ===== BAGIAN 4: Main function =====
+// Main function
 export function loadSettings(env: Record<string, string | undefined> = process.env): Settings {
   const path = (value: string | undefined, fallback: string) => {
     const p = value?.trim() || fallback;

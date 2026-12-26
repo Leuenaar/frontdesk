@@ -1,14 +1,3 @@
-/* ============================================================================
- * PETA FILE
- * FILE    : apps/server/src/jobs.ts
- * TUJUAN  : Menerima booking dari kartu kontak: memeriksa ulang semua
- *           pilihan, MENGHITUNG ULANG harga di server (harga dari browser
- *           tidak dipercaya), menyimpan job, memberi tahu pemilik, lalu
- *           membalas dengan kartu "Permintaan terkirim".
- * BAGIAN  : 1 Dependensi  2 Kartu hasil  3 Fungsi utama
- * KALAU DIMINTA MENGUBAH
- *   - Isi kartu "apa yang terjadi selanjutnya": BAGIAN 2
- * ========================================================================== */
 import {
   customerWhatsappText,
   estimateFor,
@@ -29,7 +18,7 @@ import {
 import { notifyOwner, type NotifyDeps } from "./notify";
 import type { JobRecord, Store } from "./store/types";
 
-// ===== BAGIAN 1: Dependencies =====
+// Dependencies
 export interface JobDeps {
   store: Store;
   notify: NotifyDeps;
@@ -39,7 +28,7 @@ export interface JobDeps {
 
 export class JobError extends Error {}
 
-// ===== BAGIAN 2: The "request sent" card =====
+// The "request sent" card
 function openingText(tenant: Tenant, lang: Lang, now: Date): string {
   const next = nextOpening(tenant, now);
   if (!next) return "";
@@ -64,7 +53,7 @@ export function jobBlock(tenant: Tenant, job: JobRecord, now: Date): Block {
   };
 }
 
-// ===== BAGIAN 3: Main function =====
+// Main function
 export async function createJob(deps: JobDeps, tenant: Tenant, req: JobRequest): Promise<{ job: JobRecord; block: Block; notified: Promise<void> }> {
   const now = deps.now?.() ?? new Date();
   const intake = sanitizeIntake(tenant, req.intake, now);

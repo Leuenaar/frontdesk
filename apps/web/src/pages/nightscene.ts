@@ -1,21 +1,3 @@
-/* ============================================================================
- * PETA FILE
- * FILE    : apps/web/src/pages/nightscene.ts
- * TUJUAN  : Latar 3D hero halaman produk: blok HDB di malam hari. Jendela
- *           menyala satu per satu (pelanggan bertanya di luar jam kerja),
- *           lalu pesannya terbang sebagai titik kuning ke HP yang berisi
- *           widget asli. Dibuat ringan untuk laptop Windows biasa:
- *           semua blok, jendela, lampu koridor dan jejak titik masing-masing
- *           satu draw call, tanpa cahaya atau bayangan, piksel dibatasi,
- *           maksimal 60 fps, berhenti saat tidak terlihat, dan turun kualitas
- *           sendiri kalau frame lambat.
- * BAGIAN  : 1 Warna dan angka  2 Kota (blok, jendela, koridor, lampu)
- *           3 Paket pesan  4 Kamera dan titik tujuan  5 Loop dan kualitas
- *           6 Pasang dan bongkar
- * KALAU DIMINTA MENGUBAH
- *   - Warna: BAGIAN 1 (COLORS)
- *   - Seberapa sering jendela bertanya: BAGIAN 1 (SPAWN_EVERY)
- * ========================================================================== */
 import {
   AdditiveBlending,
   BoxGeometry,
@@ -43,7 +25,7 @@ import {
   WebGLRenderer,
 } from "three";
 
-// ===== BAGIAN 1: Colours and numbers =====
+// Colours and numbers
 const COLORS = {
   fog: 0x0d1d2b,
   block: 0x08131d,
@@ -98,7 +80,7 @@ export function webglAvailable(): boolean {
   }
 }
 
-// ===== BAGIAN 6 (entry): Mount =====
+// (entry): Mount
 export function mountNightScene(canvas: HTMLCanvasElement, anchorEl: () => HTMLElement | null, onArrive: () => void): NightScene {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const renderer = new WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: "default", stencil: false, depth: true });
@@ -112,7 +94,7 @@ export function mountNightScene(canvas: HTMLCanvasElement, anchorEl: () => HTMLE
   const rand = rng(2347);
   const disposables: Array<{ dispose: () => void }> = [];
 
-  // ===== BAGIAN 2: The city =====
+  // The city
   interface Block {
     x: number;
     z: number;
@@ -245,7 +227,7 @@ export function mountNightScene(canvas: HTMLCanvasElement, anchorEl: () => HTMLE
   disposables.push(farGeo, farMat);
   scene.add(new Points(farGeo, farMat));
 
-  // ===== BAGIAN 3: Enquiry packets =====
+  // Enquiry packets
   interface Packet {
     on: boolean;
     t: number;
@@ -339,7 +321,7 @@ export function mountNightScene(canvas: HTMLCanvasElement, anchorEl: () => HTMLE
     p.speed = 0.42 + Math.random() * 0.22;
   }
 
-  // ===== BAGIAN 4: Camera and the phone target =====
+  // Camera and the phone target
   const base = { pos: new Vector3(-10, 9, 190), look: new Vector3(18, 31, -80) };
   const pointer = new Vector2(0, 0);
   const pointerEased = new Vector2(0, 0);
@@ -381,7 +363,7 @@ export function mountNightScene(canvas: HTMLCanvasElement, anchorEl: () => HTMLE
     measureAnchor();
   }
 
-  // ===== BAGIAN 5: Loop and quality =====
+  // Loop and quality
   let last = performance.now();
   let clock = 0;
   let spawnIn = 0.4;
@@ -516,7 +498,7 @@ export function mountNightScene(canvas: HTMLCanvasElement, anchorEl: () => HTMLE
     raf = 0;
   }
 
-  // ===== BAGIAN 6: Mount and teardown =====
+  // Mount and teardown
   resize();
   placeCamera(0);
   if (reduced) {

@@ -1,16 +1,3 @@
-/* ============================================================================
- * PETA FILE
- * FILE    : apps/server/src/knowledge/index.ts
- * TUJUAN  : Basis pengetahuan satu bisnis di memori: membaca file
- *           markdown, membuat vektor (dengan cache di disk supaya restart
- *           cepat), lalu mencari dengan dua cara (makna dan kata) yang
- *           digabung. Tanpa database: cukup untuk ratusan potongan.
- * BAGIAN  : 1 Bentuk hasil cari  2 Kata kunci (BM25 kecil)  3 Cache vektor
- *           4 Membangun indeks  5 Mencari dan menggabung (RRF)
- * KALAU DIMINTA MENGUBAH
- *   - Jumlah potongan yang dikirim ke AI (5): BAGIAN 5 (TOP_K)
- *   - Bobot pencarian makna vs kata: BAGIAN 5 (RRF_K)
- * ========================================================================== */
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -18,7 +5,7 @@ import type { Tenant } from "@frontdesk/core";
 import { cosine, type Embedder } from "@frontdesk/embed";
 import { chunkMarkdown, issueChunks, priceChunks, type Chunk } from "./chunk";
 
-// ===== BAGIAN 1: Search result =====
+// Search result
 export interface Hit {
   chunk: Chunk;
   score: number;
@@ -30,7 +17,7 @@ export interface KnowledgeIndex {
   byId(id: string): Chunk | undefined;
 }
 
-// ===== BAGIAN 2: Keyword scoring (a small BM25) =====
+// Keyword scoring (a small BM25)
 const STOP = new Set("a an the is are do does i my me you your we our of to in on for and or it this that be can how what when with at as by from".split(" "));
 export function tokens(text: string): string[] {
   const lower = text.toLowerCase().normalize("NFKD").replace(/\p{M}/gu, "");
@@ -63,7 +50,7 @@ function bm25(chunks: Chunk[]) {
   };
 }
 
-// ===== BAGIAN 3: Vector cache =====
+// Vector cache
 const hashOf = (s: string) => createHash("sha256").update(s).digest("hex").slice(0, 24);
 
 function readCache(file: string): Record<string, number[]> {
@@ -74,7 +61,7 @@ function readCache(file: string): Record<string, number[]> {
   }
 }
 
-// ===== BAGIAN 4: Building the index =====
+// Building the index
 export function loadChunks(tenant: Tenant, tenantDir: string): Chunk[] {
   const dir = join(tenantDir, "knowledge");
   const files = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".md")).sort() : [];
@@ -104,7 +91,7 @@ export async function buildIndex(tenant: Tenant, tenantDir: string, embedder: Em
     chunks,
     byId: (id) => byId.get(id),
 
-    // ===== BAGIAN 5: Searching and merging (RRF) =====
+    // Searching and merging (RRF)
     async search(queries, topK = TOP_K) {
       const unique = [...new Set(queries.map((q) => q.trim()).filter(Boolean))];
       const fused = new Map<number, number>();

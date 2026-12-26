@@ -1,16 +1,3 @@
-/* ============================================================================
- * PETA FILE
- * FILE    : apps/web/src/pages/demo.tsx
- * TUJUAN  : Website bisnis demo (alamat /demo/<slug>): dibuat otomatis dari
- *           config dan file pengetahuan bisnis itu (layanan, harga, biaya
- *           tambahan, masalah umum, FAQ). Widget dipasang di pojok, persis
- *           seperti di website klien. Sumber jawaban widget menunjuk ke
- *           bagian halaman ini.
- * BAGIAN  : 1 Bentuk data  2 Pita demo di atas  3 Isi website  4 Memuat
- * KALAU DIMINTA MENGUBAH
- *   - Teks pita demo: BAGIAN 2
- *   - Urutan bagian website: BAGIAN 3
- * ========================================================================== */
 import { render } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import type { LText } from "@frontdesk/core/types";
@@ -19,7 +6,7 @@ import { mountWidget } from "../widget/mount";
 import { TradeArt } from "./art";
 import "./pages.css";
 
-// ===== BAGIAN 1: Data shape =====
+// Data shape
 interface SiteData {
   config: PublicConfig;
   pages: Array<{ id: string; title: string; sections: Array<{ id: string; heading: string; body: string }> }>;
@@ -47,7 +34,7 @@ const DAYS: Array<[keyof PublicConfig["hours"], string]> = [
   ["sun", "Sunday"],
 ];
 
-// ===== BAGIAN 2: Demo strip =====
+// Demo strip
 function DemoBar({ current }: { current: string }) {
   const [list, setList] = useState<DemoTenant[]>([]);
   useEffect(() => {
@@ -74,7 +61,7 @@ function DemoBar({ current }: { current: string }) {
   );
 }
 
-// ===== BAGIAN 3: Site content =====
+// Site content
 function Body({ text }: { text: string }) {
   return (
     <>
@@ -231,7 +218,7 @@ function Site({ d }: { d: SiteData }) {
   );
 }
 
-// ===== BAGIAN 4: Loading =====
+// Loading
 function Page() {
   const [d, setD] = useState<SiteData>();
   const [error, setError] = useState(false);

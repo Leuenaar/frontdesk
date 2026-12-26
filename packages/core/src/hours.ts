@@ -1,18 +1,8 @@
-/* ============================================================================
- * PETA FILE
- * FILE    : packages/core/src/hours.ts
- * TUJUAN  : Jam buka bisnis dalam zona waktunya sendiri: apakah tim sedang
- *           online, dan kapan buka lagi. Dipakai widget (status di header)
- *           dan server (menandai job yang masuk di luar jam kerja).
- * BAGIAN  : 1 Waktu lokal di zona bisnis  2 Sedang buka?  3 Buka berikutnya
- * KALAU DIMINTA MENGUBAH
- *   - Jam buka diatur di tenants/<slug>/tenant.json (hours), bukan di sini
- * ========================================================================== */
 import type { DayKey, Tenant } from "./schema";
 
 const DAY_KEYS: DayKey[] = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
 
-// ===== BAGIAN 1: Local time in the business's time zone =====
+// Local time in the business's time zone
 export interface LocalTime {
   /** 0 = Sunday ... 6 = Saturday */
   day: number;
@@ -44,14 +34,14 @@ export function localTime(now: Date, timeZone: string): LocalTime {
 
 const toMinutes = (hhmm: string) => Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5));
 
-// ===== BAGIAN 2: Is the team working right now? =====
+// Is the team working right now?
 export function isOpen(tenant: Pick<Tenant, "hours" | "locale">, now: Date = new Date()): boolean {
   const t = localTime(now, tenant.locale.timezone);
   const ranges = tenant.hours[DAY_KEYS[t.day]!];
   return ranges.some(([from, to]) => t.minutes >= toMinutes(from) && t.minutes < toMinutes(to));
 }
 
-// ===== BAGIAN 3: When does the team start again? =====
+// When does the team start again?
 export interface NextOpening {
   /** 0 = Sunday ... 6 = Saturday */
   day: number;

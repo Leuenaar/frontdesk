@@ -1,12 +1,3 @@
-/* ============================================================================
- * PETA FILE
- * FILE    : packages/core/src/core.test.ts
- * TUJUAN  : Uji paket core: config tiga bisnis demo sah, mesin harga
- *           menghitung benar (tier, minimum, biaya tambahan, pajak), alur
- *           booking, deteksi darurat, dan kelengkapan teks 5 bahasa.
- * BAGIAN  : 1 Persiapan  2 Config  3 Harga  4 Alur booking  5 Darurat dan
- *           ringkasan  6 Teks dan jam buka
- * ========================================================================== */
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
@@ -33,7 +24,7 @@ import {
   type Tenant,
 } from "./index";
 
-// ===== BAGIAN 1: Setup =====
+// Setup
 const load = (slug: string): Tenant => parseTenant(JSON.parse(readFileSync(new URL(`../../../tenants/${slug}/tenant.json`, import.meta.url), "utf8")));
 const aircon = load("aircon");
 const plumbing = load("plumbing");
@@ -41,7 +32,7 @@ const renovation = load("renovation");
 // Tuesday 2026-10-27, 10:00 in Singapore (02:00 UTC).
 const TUE_10AM = new Date("2026-10-27T02:00:00Z");
 
-// ===== BAGIAN 2: Configs =====
+// Configs
 test("the three demo configs are valid", () => {
   for (const t of [aircon, plumbing, renovation]) assert.ok(t.services.length > 0, t.slug);
 });
@@ -60,7 +51,7 @@ test("a per_unit service without a quantity question is rejected", () => {
   assert.equal(tenantSchema.safeParse(raw).success, false);
 });
 
-// ===== BAGIAN 3: Prices =====
+// Prices
 test("money is formatted without float errors", () => {
   assert.equal(formatMoney(16350, "S$"), "S$163.50");
   assert.equal(formatMoney(5000, "S$"), "S$50");
@@ -118,7 +109,7 @@ test("estimates come in the visitor's language", () => {
   assert.equal(e.serviceName, "常规保养");
 });
 
-// ===== BAGIAN 4: Booking flow =====
+// Booking flow
 test("problem flow: issue, recommended services, quantity, time, slot, area, estimate, contact", () => {
   let s: Intake = {};
   s = applyAction(aircon, s, { type: "start", flow: "problem" }, TUE_10AM);
@@ -192,7 +183,7 @@ test("asap means today in Singapore, even late at night UTC", () => {
   assert.equal(s.date, "2026-10-27");
 });
 
-// ===== BAGIAN 5: Emergencies and summaries =====
+// Emergencies and summaries
 test("emergency phrases match whole words in several languages, and not inside other words", () => {
   assert.equal(matchEmergency(aircon, "There are SPARKS coming out of my aircon!")?.id, "electrical");
   assert.equal(matchEmergency(aircon, "冷气有烧焦味")?.id, "electrical");
@@ -216,7 +207,7 @@ test("reference numbers avoid look-alike characters", () => {
   for (let i = 0; i < 200; i++) assert.match(makeRef("NG"), /^NG-[2-9A-HJ-NP-Z]{4}$/);
 });
 
-// ===== BAGIAN 6: Texts and opening hours =====
+// Texts and opening hours
 test("every language has every interface text", () => {
   for (const lang of LANGS) assert.deepEqual(missingKeys(lang), [], lang);
 });

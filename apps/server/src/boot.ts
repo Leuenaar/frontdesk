@@ -1,14 +1,3 @@
-/* ============================================================================
- * PETA FILE
- * FILE    : apps/server/src/boot.ts
- * TUJUAN  : Menyusun semua bagian server dari pengaturan: model embedding,
- *           daftar bisnis, otak AI (atau mock tanpa kunci API),
- *           penyimpanan, pembatas, notifikasi. Dipakai server.ts dan
- *           skrip terminal (ask, jobs, purge), jadi susunannya sama.
- * BAGIAN  : 1 Model embedding  2 Menyusun semuanya  3 Hapus data lama
- * KALAU DIMINTA MENGUBAH
- *   - Jadwal hapus data lama (tiap 6 jam): BAGIAN 3
- * ========================================================================== */
 import { join } from "node:path";
 import { createE5Embedder, createFakeEmbedder, type Embedder } from "@frontdesk/embed";
 import { createAnthropicClient, metered } from "./ai/anthropic";
@@ -22,12 +11,12 @@ import { createStore } from "./store/stores";
 import type { Store } from "./store/types";
 import { loadTenants, type Registry } from "./tenants";
 
-// ===== BAGIAN 1: Embedding model =====
+// Embedding model
 export function createEmbedder(settings: Settings): Embedder {
   return settings.embeddings === "fake" ? createFakeEmbedder() : createE5Embedder({ cacheDir: settings.modelCacheDir });
 }
 
-// ===== BAGIAN 2: Assembling everything =====
+// Assembling everything
 export interface Booted {
   registry: Registry;
   brain: Brain;
@@ -58,7 +47,7 @@ export async function boot(settings: Settings, env: Record<string, string | unde
   return { registry, brain, store, limiter, chat, jobs };
 }
 
-// ===== BAGIAN 3: Deleting old data =====
+// Deleting old data
 export async function purgeAll(registry: Registry, store: Store, now: Date, log: (m: string) => void): Promise<void> {
   for (const { tenant } of registry.values()) {
     const before = new Date(now.getTime() - tenant.retentionDays * 86_400_000).toISOString();

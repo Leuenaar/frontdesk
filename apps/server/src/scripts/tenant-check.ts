@@ -1,16 +1,7 @@
-/* ============================================================================
- * PETA FILE
- * FILE    : apps/server/src/scripts/tenant-check.ts
- * TUJUAN  : npm run tenant:check -- <slug>
- *           Memeriksa config bisnis dan mencetak ringkasan: layanan, harga
- *           contoh, jumlah potongan pengetahuan, jam buka, notifikasi yang
- *           siap. Jalankan setelah mengubah tenant.json.
- * BAGIAN  : 1 Pemeriksaan
- * ========================================================================== */
 import { estimate, formatMoney, isOpen, pick, priceTag } from "@frontdesk/core";
 import { arg, setup } from "./cli";
 
-// ===== BAGIAN 1: Check =====
+// Check
 const { registry } = await setup({ quiet: true });
 const only = process.argv[2] && !process.argv[2].startsWith("--") ? process.argv[2] : arg("tenant");
 for (const { tenant: t, knowledge } of registry.values()) {

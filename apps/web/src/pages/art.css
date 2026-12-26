@@ -1,10 +1,3 @@
-/* ============================================================================
- * PETA FILE
- * FILE    : apps/web/src/pages/art.css
- * TUJUAN  : Gerakan ilustrasi trade (art.tsx). Warna ikut --c atau --b dari
- *           kartu/website demo. Mati sendiri kalau pengguna minta gerak
- *           dikurangi.
- * ========================================================================== */
 .art {
   width: 100%;
   height: 100%;

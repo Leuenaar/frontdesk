@@ -1,17 +1,6 @@
-/* ============================================================================
- * PETA FILE
- * FILE    : apps/web/src/widget/state.ts
- * TUJUAN  : Ingatan widget di tab browser (sessionStorage): percakapan,
- *           status booking, bahasa. Bertahan saat halaman di-reload,
- *           hilang saat tab ditutup. Tanpa akun, tanpa cookie.
- *           Juga warna turunan dari warna merek bisnis.
- * BAGIAN  : 1 Bentuk ingatan  2 Simpan dan baca  3 Warna merek
- * KALAU DIMINTA MENGUBAH
- *   - Jumlah pesan yang diingat (60): BAGIAN 2 (MAX_MESSAGES)
- * ========================================================================== */
 import type { Block, Intake, Lang, ReplyKind, Turn } from "@frontdesk/core/types";
 
-// ===== BAGIAN 1: State shape =====
+// State shape
 export type Msg =
   | { id: string; role: "user"; text: string }
   | { id: string; role: "bot"; kind: ReplyKind | "welcome"; blocks: Block[] };
@@ -32,7 +21,7 @@ export const uid = () =>
     ? crypto.randomUUID()
     : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, (c) => (Number(c) ^ (Math.random() * 16) >> (Number(c) / 4)).toString(16));
 
-// ===== BAGIAN 2: Saving and reading =====
+// Saving and reading
 const MAX_MESSAGES = 60;
 const key = (slug: string) => `frontdesk:${slug}`;
 
@@ -64,7 +53,7 @@ export function clear(slug: string): void {
   }
 }
 
-// ===== BAGIAN 3: Brand colours =====
+// Brand colours
 function rgb(hex: string): [number, number, number] {
   const n = parseInt(hex.slice(1), 16);
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];

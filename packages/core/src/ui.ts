@@ -1,21 +1,6 @@
-/* ============================================================================
- * PETA FILE
- * FILE    : packages/core/src/ui.ts
- * TUJUAN  : Semua teks tetap (tombol, pertanyaan alur, kartu harga, pesan
- *           error) dalam 5 bahasa: Inggris, Mandarin, Melayu, Tamil,
- *           Indonesia. Dipakai server dan widget, jadi teks yang sama
- *           tidak ditulis dua kali.
- * BAGIAN  : 1 Teks Inggris (induk)  2 中文  3 Melayu  4 Tamil  5 Indonesia
- *           6 Fungsi pengambil teks
- * KALAU DIMINTA MENGUBAH
- *   - Mengubah satu kalimat: ubah di BAGIAN 1 (Inggris) DAN di bahasa lain
- *   - Teks yang menyebut nama bisnis memakai {business}
- * CATATAN : zh, ms, ta, id ditulis dengan bantuan AI dan BELUM dicek
- *           penutur asli. Cek dulu sebelum dipakai klien sungguhan.
- * ========================================================================== */
 import { fill, type Lang } from "./text";
 
-// ===== BAGIAN 1: English (the master copy) =====
+// English (the master copy)
 const en = {
   ai_assistant: "AI assistant",
   replies_fast: "Replies in seconds",
@@ -159,7 +144,7 @@ const en = {
 export type UiKey = keyof typeof en;
 type UiTable = Partial<Record<UiKey, string>>;
 
-// ===== BAGIAN 2: 中文 (Simplified Chinese) =====
+// 中文 (Simplified Chinese)
 const zh: UiTable = {
   ai_assistant: "AI 助理",
   replies_fast: "几秒内回复",
@@ -300,7 +285,7 @@ const zh: UiTable = {
   demo_label: "演示用商家",
 };
 
-// ===== BAGIAN 3: Bahasa Melayu =====
+// Bahasa Melayu
 const ms: UiTable = {
   ai_assistant: "Pembantu AI",
   replies_fast: "Membalas dalam beberapa saat",
@@ -441,7 +426,7 @@ const ms: UiTable = {
   demo_label: "Perniagaan demo",
 };
 
-// ===== BAGIAN 4: தமிழ் (Tamil) =====
+// தமிழ் (Tamil)
 const ta: UiTable = {
   ai_assistant: "AI உதவியாளர்",
   replies_fast: "சில நொடிகளில் பதில்",
@@ -582,7 +567,7 @@ const ta: UiTable = {
   demo_label: "டெமோ வணிகம்",
 };
 
-// ===== BAGIAN 5: Bahasa Indonesia =====
+// Bahasa Indonesia
 const id: UiTable = {
   ai_assistant: "Asisten AI",
   replies_fast: "Membalas dalam hitungan detik",
@@ -723,7 +708,7 @@ const id: UiTable = {
   demo_label: "Bisnis demo",
 };
 
-// ===== BAGIAN 6: Getting a text =====
+// Getting a text
 const TABLES: Record<Lang, UiTable> = { en, zh, ms, ta, id };
 
 /** The text for a key in a language, with {placeholders} filled. Falls back to English. */

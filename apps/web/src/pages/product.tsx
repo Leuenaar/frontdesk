@@ -1,21 +1,3 @@
-/* ============================================================================
- * PETA FILE
- * FILE    : apps/web/src/pages/product.tsx
- * TUJUAN  : Halaman jualan Frontdesk (alamat /) untuk pemilik bisnis jasa
- *           rumah. Ceritanya berjalan dari malam ke pagi: hero 3D blok HDB
- *           jam 23:47 (tiap jendela yang menyala = pelanggan bertanya) dengan
- *           widget ASLI di dalam HP, lalu percakapan yang diputar, alur
- *           pelanggan, kalkulator harga yang memakai mesin harga asli, pengaman,
- *           tiga demo, sisi pemilik, pemasangan, dan kontak.
- * BAGIAN  : 1 Kontak dan data  2 Alat kecil (muncul saat terlihat, salin)
- *           3 Hero 3D dan HP  4 Percakapan malam  5 Alur pelanggan
- *           6 Kalkulator harga  7 Pengaman  8 Tiga demo  9 Sisi pemilik
- *           10 Pemasangan  11 Kontak  12 Halaman
- * KALAU DIMINTA MENGUBAH
- *   - Email, WhatsApp, LinkedIn, website: BAGIAN 1 (CONTACT)
- *   - Alamat widget untuk dipasang di website klien: BAGIAN 1 (WIDGET_URL)
- *   - Teks judul utama: BAGIAN 3
- * ========================================================================== */
 import { render } from "preact";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import { estimate, formatMoney, parseTenant, t, type PriceSelection } from "@frontdesk/core";
@@ -24,7 +6,7 @@ import { mountWidget } from "../widget/mount";
 import { TradeArt } from "./art";
 import "./product.css";
 
-// ===== BAGIAN 1: Contact and data =====
+// Contact and data
 const CONTACT = {
   name: "Leuenaar (Harva Heru)",
   email: "leuenaars@gmail.com",
@@ -70,7 +52,7 @@ function useTenants() {
   return list;
 }
 
-// ===== BAGIAN 2: Small tools =====
+// Small tools
 function useInView<T extends HTMLElement>(threshold = 0.35) {
   const ref = useRef<T>(null);
   const [seen, setSeen] = useState(false);
@@ -120,7 +102,7 @@ const hasWebGL = () => {
   }
 };
 
-// ===== BAGIAN 3: Hero with the 3D night and the live widget =====
+// Hero with the 3D night and the live widget
 function Clock() {
   // The story clock starts at 23:47 Singapore time and runs in real seconds.
   const [s, setS] = useState(0);
@@ -283,7 +265,7 @@ function Hero() {
   );
 }
 
-// ===== BAGIAN 4: The same enquiry, two ways =====
+// The same enquiry, two ways
 function Night() {
   const [ref, seen] = useInView<HTMLDivElement>(0.4);
   return (
@@ -339,7 +321,7 @@ function Night() {
   );
 }
 
-// ===== BAGIAN 5: What the customer does =====
+// What the customer does
 function Flow() {
   return (
     <section class="wrap section" id="how">
@@ -395,7 +377,7 @@ function Flow() {
   );
 }
 
-// ===== BAGIAN 6: Price calculator on the real engine =====
+// Price calculator on the real engine
 function nextDay(dow: number): string {
   const d = new Date();
   d.setDate(d.getDate() + ((dow - d.getDay() + 7) % 7 || 7));
@@ -554,7 +536,7 @@ function Pricing() {
   );
 }
 
-// ===== BAGIAN 7: Three moments where chatbots usually go wrong =====
+// Three moments where chatbots usually go wrong
 /** Built from the real config and texts, so the page shows what the assistant really says. */
 function proofData() {
   const name = TENANT.name;
@@ -623,7 +605,7 @@ function Proof() {
   );
 }
 
-// ===== BAGIAN 8: One engine, three demos =====
+// One engine, three demos
 function Demos() {
   const tenants = useTenants();
   return (
@@ -654,7 +636,7 @@ function Demos() {
   );
 }
 
-// ===== BAGIAN 9: The owner's side =====
+// The owner's side
 function Owner() {
   return (
     <section class="paper">
@@ -719,7 +701,7 @@ function Owner() {
   );
 }
 
-// ===== BAGIAN 10: Setup and upkeep =====
+// Setup and upkeep
 function Setup() {
   return (
     <section class="wrap section">
@@ -747,7 +729,7 @@ function Setup() {
   );
 }
 
-// ===== BAGIAN 11: Contact =====
+// Contact
 function Contact() {
   const subject = encodeURIComponent("Frontdesk for my business");
   const wa = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent("Hi Harva, I saw Frontdesk and would like a demo with my prices.")}`;
@@ -810,7 +792,7 @@ function Contact() {
   );
 }
 
-// ===== BAGIAN 12: Page =====
+// Page
 function Page() {
   return (
     <>

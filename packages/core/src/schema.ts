@@ -1,20 +1,7 @@
-/* ============================================================================
- * PETA FILE
- * FILE    : packages/core/src/schema.ts
- * TUJUAN  : Bentuk resmi config satu bisnis (tenant.json). Server menolak
- *           start kalau config salah, jadi kesalahan ketahuan sebelum
- *           pengunjung melihatnya.
- * BAGIAN  : 1 Teks dan dasar  2 Harga layanan  3 Layanan dan masalah
- *           4 Biaya tambahan dan area  5 Darurat  6 Jam buka
- *           7 Notifikasi, widget, admin  8 Config lengkap dan pemeriksaan silang
- * KALAU DIMINTA MENGUBAH
- *   - Menambah jenis harga baru: BAGIAN 2, lalu pricing.ts
- *   - Menambah kolom config: bagian yang sesuai, lalu isi di tenants/<slug>/tenant.json
- * ========================================================================== */
 import { z } from "zod";
 import { LANGS } from "./text";
 
-// ===== BAGIAN 1: Texts and basics =====
+// Texts and basics
 const lang = z.enum(LANGS);
 const optionalText = z.string().min(1).optional();
 export const ltext = z
@@ -24,7 +11,7 @@ const id = z.string().regex(/^[a-z0-9][a-z0-9_-]{0,39}$/, "ids use lowercase let
 const money = z.number().nonnegative().max(1_000_000);
 const hhmm = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "use HH:MM, 24-hour");
 
-// ===== BAGIAN 2: Service pricing =====
+// Service pricing
 export const pricingSchema = z.discriminatedUnion("type", [
   /** Same price for every unit, cheaper from a quantity tier ("3 or more units: $45 each"). */
   z.object({
@@ -40,7 +27,7 @@ export const pricingSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("inspection"), fee: money, waivedIfProceed: z.boolean().default(false), note: ltext }),
 ]);
 
-// ===== BAGIAN 3: Services and problems =====
+// Services and problems
 export const serviceSchema = z.object({
   id,
   name: ltext,
@@ -76,7 +63,7 @@ export const issueSchema = z.object({
   urgent: z.boolean().default(false),
 });
 
-// ===== BAGIAN 4: Surcharges and areas =====
+// Surcharges and areas
 export const SLOTS = ["morning", "afternoon", "evening"] as const;
 export const WHENS = ["asap", "tomorrow", "this_week", "weekend", "date"] as const;
 
@@ -101,7 +88,7 @@ export const modifierSchema = z.object({
 
 export const areaSchema = z.object({ id, label: ltext });
 
-// ===== BAGIAN 5: Emergencies =====
+// Emergencies
 export const emergencySchema = z.object({
   id,
   /** Words that trigger the safety card, in any language. Matched without accents and case. */
@@ -111,7 +98,7 @@ export const emergencySchema = z.object({
   contacts: z.array(z.object({ label: ltext, phone: z.string().min(3) })).max(4),
 });
 
-// ===== BAGIAN 6: Opening hours =====
+// Opening hours
 const dayHours = z.array(z.tuple([hhmm, hhmm])).max(3);
 export const hoursSchema = z.object({
   mon: dayHours,
@@ -123,7 +110,7 @@ export const hoursSchema = z.object({
   sun: dayHours,
 });
 
-// ===== BAGIAN 7: Notifications, widget, admin =====
+// Notifications, widget, admin
 /** Secrets are never written in the config: the config names the environment variable that holds them. */
 const envName = z.string().regex(/^[A-Z][A-Z0-9_]{2,63}$/, "an environment variable name in CAPITALS");
 export const notifySchema = z
@@ -143,7 +130,7 @@ export const widgetSchema = z.object({
   showPoweredBy: z.boolean().default(true),
 });
 
-// ===== BAGIAN 8: The whole config and cross-checks =====
+// The whole config and cross-checks
 export const tenantSchema = z
   .object({
     slug: z.string().regex(/^[a-z0-9][a-z0-9-]{1,39}$/),

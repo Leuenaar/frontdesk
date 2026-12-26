@@ -1,20 +1,4 @@
-/* ============================================================================
- * PETA FILE
- * FILE    : apps/web/src/widget/widget.css
- * TUJUAN  : Tampilan widget. Hidup di dalam Shadow DOM, jadi tidak
- *           mengubah dan tidak diubah oleh gaya website klien. Warna merek
- *           datang dari config (--fd-brand), sisanya netral supaya cocok di
- *           website mana pun.
- * BAGIAN  : 1 Token warna dan huruf  2 Peluncur dan gelembung ajakan
- *           3 Panel dan header  4 Pesan  5 Pilihan  6 Tiket estimasi
- *           7 Formulir  8 Darurat, sumber, WhatsApp  9 Kotak ketik
- *           10 Pratinjau WhatsApp demo  11 Layar HP dan gerak dikurangi
- * KALAU DIMINTA MENGUBAH
- *   - Lebar dan tinggi panel: BAGIAN 3 (.fd-panel--launcher)
- *   - Warna netral: BAGIAN 1
- * ========================================================================== */
-
-/* ===== BAGIAN 1: Tokens ===== */
+/* Tokens */
 :host {
   all: initial;
 }
@@ -55,7 +39,7 @@
   margin: 0;
 }
 
-/* ===== BAGIAN 2: Launcher and nudge ===== */
+/* Launcher and nudge */
 .fd-root--right,
 .fd-root--left {
   position: fixed;
@@ -167,7 +151,7 @@
   }
 }
 
-/* ===== BAGIAN 3: Panel and header ===== */
+/* Panel and header */
 .fd-panel {
   container-type: inline-size;
   position: relative;
@@ -360,7 +344,7 @@
   font-weight: 650;
 }
 
-/* ===== BAGIAN 4: Messages ===== */
+/* Messages */
 .fd-log {
   position: relative;
   flex: 1;
@@ -495,7 +479,7 @@
   opacity: 0.7;
 }
 
-/* ===== BAGIAN 5: Choices ===== */
+/* Choices */
 .fd-choices {
   display: flex;
   gap: 8px;
@@ -633,7 +617,7 @@
   border: 1px solid var(--fd-line);
 }
 
-/* ===== BAGIAN 6: Estimate ticket ===== */
+/* Estimate ticket */
 .fd-ticket {
   position: relative;
   border: 1px solid var(--fd-line);
@@ -918,7 +902,7 @@
   font-size: 12px;
 }
 
-/* ===== BAGIAN 7: Form ===== */
+/* Form */
 .fd-form {
   display: grid;
   gap: 12px;
@@ -1068,7 +1052,7 @@ textarea.fd-input {
   background: var(--fd-sos-bg);
 }
 
-/* ===== BAGIAN 8: Emergency, sources, WhatsApp ===== */
+/* Emergency, sources, WhatsApp */
 .fd-sos {
   border-radius: 14px;
   padding: 16px;
@@ -1159,7 +1143,7 @@ textarea.fd-input {
   font-size: 14px;
 }
 
-/* ===== BAGIAN 9: Composer and footer ===== */
+/* Composer and footer */
 .fd-compose {
   display: flex;
   align-items: flex-end;
@@ -1219,7 +1203,7 @@ textarea.fd-input {
   font-weight: 600;
 }
 
-/* ===== BAGIAN 10: Demo WhatsApp preview ===== */
+/* Demo WhatsApp preview */
 .fd-sheet {
   position: absolute;
   inset: 0;
@@ -1266,7 +1250,7 @@ textarea.fd-input {
   overflow: auto;
 }
 
-/* ===== BAGIAN 11: Phones and reduced motion ===== */
+/* Phones and reduced motion */
 @media (max-width: 520px) {
   .fd-root--right.is-open,
   .fd-root--left.is-open {

@@ -1,20 +1,8 @@
-/* ============================================================================
- * PETA FILE
- * FILE    : apps/server/src/ai/mock.ts
- * TUJUAN  : "Otak" tanpa AI untuk demo dan tes saat ANTHROPIC_API_KEY
- *           kosong. Memahami pesan dengan kata kunci, menjawab dengan
- *           mengutip potongan halaman yang paling cocok. Alur booking dan
- *           harga tetap bekerja penuh karena tidak bergantung pada AI.
- * BAGIAN  : 1 Kata kunci maksud  2 Menebak bahasa  3 Mengambil layanan,
- *           jumlah, waktu dari teks  4 Otak mock
- * KALAU DIMINTA MENGUBAH
- *   - Kata kunci maksud: BAGIAN 1
- * ========================================================================== */
 import { LANGS, type Lang, type Tenant } from "@frontdesk/core";
 import type { Brain, Intent, Slots } from "./brain";
 import { tokens } from "../knowledge/index";
 
-// ===== BAGIAN 1: Intent keywords =====
+// Intent keywords
 const KEYWORDS: Array<[Intent, RegExp]> = [
   ["human", /\b(human|person|real person|agent|staff|call me|call back|talk to|speak to|orang|manusia|telepon saya)\b|真人|人工|客服/i],
   ["small_talk", /^(hi|hello|hey|hai|halo|hallo|good (morning|afternoon|evening)|thanks?|thank you|terima kasih|you a bot|are you (a )?(bot|human|ai))\b|^(你好|谢谢|வணக்கம்)/i],
@@ -22,7 +10,7 @@ const KEYWORDS: Array<[Intent, RegExp]> = [
   ["price", /\b(quote|quotation|price for|cost for|how much (for|to|would)|estimate|berapa (harga|biaya)|sebut harga)\b|报价|多少钱|விலை/i],
 ];
 
-// ===== BAGIAN 2: Guessing the language =====
+// Guessing the language
 function guessLang(message: string, uiLang: Lang): string {
   if (/[㐀-鿿]/.test(message)) return "zh";
   if (/[஀-௿]/.test(message)) return "ta";
@@ -31,7 +19,7 @@ function guessLang(message: string, uiLang: Lang): string {
   return /^[\x00-\x7F]*$/.test(message) ? "en" : uiLang;
 }
 
-// ===== BAGIAN 3: Picking ids and numbers out of the text =====
+// Picking ids and numbers out of the text
 const meaningful = (w: string) => w.length >= 4 || /[\u3400-\u9fff\u0B80-\u0BFF]/.test(w);
 
 /** The item whose label shares the most meaningful words with the message (in any of its languages). */
@@ -69,7 +57,7 @@ function slotsFrom(tenant: Tenant, message: string): Slots {
   return out;
 }
 
-// ===== BAGIAN 4: The mock brain =====
+// The mock brain
 export function createMockBrain(): Brain {
   return {
     mode: "mock",

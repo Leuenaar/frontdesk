@@ -1,15 +1,7 @@
-/* ============================================================================
- * PETA FILE
- * FILE    : apps/server/src/scripts/jobs.ts
- * TUJUAN  : npm run jobs -- <slug>
- *           Mencetak booking terbaru dan pertanyaan yang tidak terjawab
- *           dari terminal (data lengkap, tanpa penyamaran).
- * BAGIAN  : 1 Cetak
- * ========================================================================== */
 import { formatMoney } from "@frontdesk/core";
 import { setup } from "./cli";
 
-// ===== BAGIAN 1: Print =====
+// Print
 const slug = process.argv[2];
 const { registry, store } = await setup({ quiet: true });
 for (const { tenant } of registry.values()) {

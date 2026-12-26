@@ -1,18 +1,3 @@
-/* ============================================================================
- * PETA FILE
- * FILE    : packages/core/src/intake.ts
- * TUJUAN  : Alur booking langkah demi langkah (masalah, layanan, jumlah
- *           unit, waktu, jam, area, estimasi, kontak). Menentukan langkah
- *           berikutnya, menerapkan tombol yang diklik, dan menyusun blok
- *           yang digambar widget. Tanpa AI: semuanya aturan tetap.
- * BAGIAN  : 1 Urutan langkah  2 Menerapkan aksi  3 Tanggal dan label waktu
- *           4 Selisih harga untuk petunjuk (+S$20)  5 Blok tiap langkah
- *           6 Ringkasan booking  7 Fungsi utama render
- * KALAU DIMINTA MENGUBAH
- *   - Urutan langkah booking: BAGIAN 1 (stepsFor)
- *   - Batas tanggal yang boleh dipilih (60 hari): BAGIAN 3 (MAX_DAYS_AHEAD)
- *   - Tampilan pilihan tiap langkah: BAGIAN 5
- * ========================================================================== */
 import type { Action, Block, Choice, Field, Intake } from "./contract";
 import { addDays, dayOfDate, localTime } from "./hours";
 import { estimate, formatMoney, priceTag, type PriceSelection, type Timing } from "./pricing";
@@ -20,7 +5,7 @@ import type { Service, Slot, Tenant, When } from "./schema";
 import { pick, type Lang } from "./text";
 import { t, type UiKey } from "./ui";
 
-// ===== BAGIAN 1: Step order =====
+// Step order
 export type Step = "issue" | "service" | "qty" | "when" | "weekend" | "date" | "slot" | "area" | "estimate" | "contact" | "done";
 const FIELD_ORDER: Field[] = ["issue", "service", "qty", "when", "date", "slot", "area"];
 
@@ -62,7 +47,7 @@ export function isComplete(tenant: Tenant, s: Intake): boolean {
   return step === "estimate" || step === "contact" || step === "done";
 }
 
-// ===== BAGIAN 2: Applying a tapped button =====
+// Applying a tapped button
 export class IntakeError extends Error {}
 
 function clearFrom(s: Intake, field: Field): Intake {
@@ -162,7 +147,7 @@ function setField(tenant: Tenant, s: Intake, field: Field, value: string | numbe
   }
 }
 
-// ===== BAGIAN 3: Dates and time labels =====
+// Dates and time labels
 export const MAX_DAYS_AHEAD = 60;
 
 const LOCALE: Record<Lang, string> = { en: "en-SG", zh: "zh-SG", ms: "ms-SG", ta: "ta-SG", id: "id-ID" };
@@ -189,7 +174,7 @@ export function timingLabel(s: Intake, lang: Lang): string {
   return [day, slot].filter(Boolean).join(", ");
 }
 
-// ===== BAGIAN 4: Price difference hints ("+S$20") =====
+// Price difference hints ("+S$20")
 function selectionOf(tenant: Tenant, s: Intake): PriceSelection | undefined {
   const service = serviceOf(tenant, s.service);
   if (!service) return undefined;
@@ -207,7 +192,7 @@ function diffHint(tenant: Tenant, candidate: Intake, neutral: Intake, lang: Lang
   return `${diff > 0 ? "+" : "-"}${formatMoney(Math.abs(diff), tenant.locale.currencySymbol)}`;
 }
 
-// ===== BAGIAN 5: Blocks for each step =====
+// Blocks for each step
 const choice = (label: string, action: Action, extra: Partial<Choice> = {}): Choice => ({ label, action, ...extra });
 
 /** The steps the visitor sees counted: day and time are one step, and the estimate is a result, not a step. */
@@ -344,7 +329,7 @@ function areaBlocks(tenant: Tenant, s: Intake, lang: Lang): Block[] {
   ];
 }
 
-// ===== BAGIAN 6: Booking summary =====
+// Booking summary
 export function summaryRows(tenant: Tenant, s: Intake, lang: Lang): Array<{ label: string; value: string }> {
   const service = serviceOf(tenant, s.service);
   const rows: Array<{ label: string; value: string }> = [];
@@ -392,7 +377,7 @@ function estimateBlock(tenant: Tenant, s: Intake, lang: Lang): Block {
   };
 }
 
-// ===== BAGIAN 7: Main render =====
+// Main render
 export interface Rendered {
   step: Step;
   blocks: Block[];

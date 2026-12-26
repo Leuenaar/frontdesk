@@ -1,20 +1,10 @@
-/* ============================================================================
- * PETA FILE
- * FILE    : apps/web/src/widget/mount.tsx
- * TUJUAN  : Memasang widget di halaman mana pun: membuat wadah dengan
- *           Shadow DOM (gaya widget tidak bocor ke website klien dan
- *           sebaliknya), mengambil config bisnis, lalu menggambar widget.
- * BAGIAN  : 1 Opsi  2 Fungsi pasang
- * KALAU DIMINTA MENGUBAH
- *   - Posisi wadah di halaman: BAGIAN 2 (host.style)
- * ========================================================================== */
 import { render } from "preact";
 import type { Lang } from "@frontdesk/core/ui";
 import { createApi } from "./api";
 import css from "./widget.css?inline";
 import { Widget } from "./Widget";
 
-// ===== BAGIAN 1: Options =====
+// Options
 export interface MountOptions {
   tenant: string;
   /** Where the Frontdesk server lives. Defaults to the page's own origin. */
@@ -26,7 +16,7 @@ export interface MountOptions {
   open?: boolean;
 }
 
-// ===== BAGIAN 2: Mounting =====
+// Mounting
 export async function mountWidget(o: MountOptions): Promise<{ destroy: () => void }> {
   const mode = o.mode ?? "launcher";
   const base = o.api ?? window.location.origin;

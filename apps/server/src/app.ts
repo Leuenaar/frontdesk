@@ -1,18 +1,3 @@
-/* ============================================================================
- * PETA FILE
- * FILE    : apps/server/src/app.ts
- * TUJUAN  : Semua jalur HTTP: config widget, chat, booking, dashboard
- *           pemilik, data halaman demo, dan file tampilan (widget.js,
- *           halaman produk, demo, dashboard). Termasuk CORS supaya widget
- *           bisa dipasang di website klien.
- * BAGIAN  : 1 Dependensi  2 CORS per bisnis  3 Kunci dashboard
- *           4 Jalur publik  5 Chat dan booking  6 Dashboard  7 File tampilan
- *           8 Error
- * KALAU DIMINTA MENGUBAH
- *   - Domain klien yang boleh memasang widget: tenant.json (allowedOrigins)
- *   - Batas booking per alamat (5 per jam): BAGIAN 5 (JOB_LIMIT)
- *   - Ukuran maksimal permintaan (32kb): BAGIAN 4
- * ========================================================================== */
 import { timingSafeEqual } from "node:crypto";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
@@ -24,7 +9,7 @@ import { createJob, JobError, type JobDeps } from "./jobs";
 import { JOB_STATUSES, type JobStatus } from "./store/types";
 import { publicConfig, siteData, type LoadedTenant, type Registry } from "./tenants";
 
-// ===== BAGIAN 1: Dependencies =====
+// Dependencies
 export interface AppDeps {
   registry: Registry;
   chat: ChatDeps;
@@ -36,7 +21,7 @@ export interface AppDeps {
   log?: (message: string) => void;
 }
 
-// ===== BAGIAN 2: CORS for each business =====
+// CORS for each business
 function allowOrigin(req: Request, res: Response, tenant: LoadedTenant["tenant"]): void {
   const origin = req.get("origin");
   if (!origin) return;
@@ -57,7 +42,7 @@ function allowOrigin(req: Request, res: Response, tenant: LoadedTenant["tenant"]
   }
 }
 
-// ===== BAGIAN 3: Dashboard key =====
+// Dashboard key
 function safeEqual(a: string, b: string): boolean {
   const x = Buffer.from(a);
   const y = Buffer.from(b);
@@ -82,7 +67,7 @@ export function createApp(deps: AppDeps) {
     next();
   });
 
-  // ===== BAGIAN 4: Public routes =====
+  // Public routes
   app.use("/api", express.json({ limit: "32kb" }));
 
   app.get("/api/health", (_req, res) => {
@@ -124,7 +109,7 @@ export function createApp(deps: AppDeps) {
     res.json(siteData(loaded));
   });
 
-  // ===== BAGIAN 5: Chat and bookings =====
+  // Chat and bookings
   app.post("/api/t/:slug/chat", async (req, res, next) => {
     try {
       const loaded = tenantOf(req, res);
@@ -166,7 +151,7 @@ export function createApp(deps: AppDeps) {
     }
   });
 
-  // ===== BAGIAN 6: Owner dashboard =====
+  // Owner dashboard
   app.get("/api/t/:slug/admin/overview", async (req, res, next) => {
     try {
       const loaded = tenantOf(req, res);
@@ -207,7 +192,7 @@ export function createApp(deps: AppDeps) {
     res.status(404).json({ error: "Not found" });
   });
 
-  // ===== BAGIAN 7: Web pages and the widget script =====
+  // Web pages and the widget script
   const dist = deps.webDist;
   if (dist && existsSync(dist)) {
     const page = (file: string) => (_req: Request, res: Response) => {
@@ -228,7 +213,7 @@ export function createApp(deps: AppDeps) {
     app.use(express.static(dist, { index: false, maxAge: "7d" }));
   }
 
-  // ===== BAGIAN 8: Errors =====
+  // Errors
   app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
     const e = err as { type?: string; status?: number; message?: string };
     if (e?.type === "entity.parse.failed") return void res.status(400).json({ error: "Invalid JSON" });

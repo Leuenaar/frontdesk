@@ -1,21 +1,4 @@
-/* ============================================================================
- * PETA FILE
- * FILE    : apps/web/src/pages/product.css
- * TUJUAN  : Tampilan halaman produk (/). Cerita warna dari malam ke pagi:
- *           hero dan percakapan memakai biru malam dengan lampu jendela
- *           kuning hangat dan satu aksen kuning rompi keselamatan (titik
- *           pesan, jam, tombol utama); bagian setelahnya terang seperti
- *           kertas formulir kerja dengan biru tinta karbon.
- * BAGIAN  : 1 Token  2 Dasar dan tombol  3 Hero, jam, HP  4 Percakapan malam
- *           5 Alur pelanggan  6 Kalkulator harga  7 Pengaman  8 Demo
- *           9 Sisi pemilik  10 Pemasangan  11 Kontak  12 Ilustrasi trade
- *           13 Layar kecil  14 Gerak dikurangi
- * KALAU DIMINTA MENGUBAH
- *   - Warna: BAGIAN 1
- *   - Tinggi hero: BAGIAN 3 (.hero)
- * ========================================================================== */
-
-/* ===== BAGIAN 1: Tokens ===== */
+/* Tokens */
 :root {
   --night-0: #050c14;
   --night-1: #0a1622;
@@ -39,7 +22,7 @@
   color-scheme: light;
 }
 
-/* ===== BAGIAN 2: Base and buttons ===== */
+/* Base and buttons */
 *,
 *::before,
 *::after {
@@ -174,7 +157,7 @@ pre {
   opacity: 1;
 }
 
-/* ===== BAGIAN 3: Hero, clock, phone ===== */
+/* Hero, clock, phone */
 .hero {
   position: relative;
   isolation: isolate;
@@ -433,7 +416,7 @@ pre {
   flex: none;
 }
 
-/* ===== BAGIAN 4: The night thread ===== */
+/* The night thread */
 .night {
   background: linear-gradient(180deg, var(--night-2) 0%, var(--night-1) 100%);
   color: #c4d1dc;
@@ -637,7 +620,7 @@ pre {
   }
 }
 
-/* ===== BAGIAN 5: Customer flow ===== */
+/* Customer flow */
 .flow {
   list-style: none;
   margin: 0;
@@ -786,7 +769,7 @@ pre {
   color: var(--slate);
 }
 
-/* ===== BAGIAN 6: Price calculator ===== */
+/* Price calculator */
 .pricing {
   background: var(--paper);
   padding: 112px 0;
@@ -983,7 +966,7 @@ pre {
   color: var(--slate);
 }
 
-/* ===== BAGIAN 7: Three moments (real replies) ===== */
+/* Three moments (real replies) */
 .paper {
   background: var(--paper);
 }
@@ -1086,7 +1069,7 @@ pre {
   border-top: 1px solid var(--rule);
 }
 
-/* ===== BAGIAN 8: Demos ===== */
+/* Demos */
 .demos {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1175,7 +1158,7 @@ pre {
   transform: translate(4px, -2px) rotate(45deg);
 }
 
-/* ===== BAGIAN 9: Owner ===== */
+/* Owner */
 .owner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -1306,7 +1289,7 @@ pre {
   color: #05351a;
 }
 
-/* ===== BAGIAN 10: Setup ===== */
+/* Setup */
 .setup {
   list-style: none;
   padding: 0;
@@ -1360,7 +1343,7 @@ pre {
   max-width: 76ch;
 }
 
-/* ===== BAGIAN 11: Contact ===== */
+/* Contact */
 .contact {
   background:
     radial-gradient(80% 70% at 85% 0%, rgba(40, 72, 168, 0.55), rgba(40, 72, 168, 0) 70%),
@@ -1435,9 +1418,9 @@ pre {
   outline-color: var(--hivis);
 }
 
-/* ===== BAGIAN 12: Trade art lives in art.css ===== */
+/* Trade art lives in art.css */
 
-/* ===== BAGIAN 13: Small screens ===== */
+/* Small screens */
 @media (max-width: 1040px) {
   .top__links a:not(.top__cta) {
     display: none;
@@ -1524,7 +1507,7 @@ pre {
   }
 }
 
-/* ===== BAGIAN 14: Reduced motion ===== */
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

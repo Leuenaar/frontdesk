@@ -1,18 +1,6 @@
-/* ============================================================================
- * PETA FILE
- * FILE    : apps/server/src/store/types.ts
- * TUJUAN  : Bentuk data yang disimpan (job/booking dan pertanyaan yang
- *           tidak terjawab) dan kontrak penyimpanan. Ada tiga pilihan
- *           penyimpanan (file, Supabase, memori) dengan kontrak yang sama.
- * BAGIAN  : 1 Job  2 Pertanyaan tak terjawab  3 Kontrak penyimpanan
- *           4 Penyamaran data pribadi di log
- * KALAU DIMINTA MENGUBAH
- *   - Status job yang tersedia: BAGIAN 1 (JOB_STATUSES)
- *   - Pola data pribadi yang disamarkan: BAGIAN 4
- * ========================================================================== */
 import type { Intake, Lang } from "@frontdesk/core";
 
-// ===== BAGIAN 1: Jobs =====
+// Jobs
 export const JOB_STATUSES = ["new", "contacted", "booked", "done", "lost"] as const;
 export type JobStatus = (typeof JOB_STATUSES)[number];
 
@@ -35,7 +23,7 @@ export interface JobRecord {
   notify: Record<string, "sent" | "failed" | "off">;
 }
 
-// ===== BAGIAN 2: Unanswered questions =====
+// Unanswered questions
 export interface UnansweredRecord {
   tenant: string;
   createdAt: string;
@@ -44,7 +32,7 @@ export interface UnansweredRecord {
   lang: string;
 }
 
-// ===== BAGIAN 3: Store contract =====
+// Store contract
 export interface Store {
   readonly kind: "file" | "supabase" | "memory";
   addJob(job: JobRecord): Promise<void>;
@@ -56,7 +44,7 @@ export interface Store {
   purge(tenant: string, before: string): Promise<{ jobs: number; unanswered: number }>;
 }
 
-// ===== BAGIAN 4: Masking personal data in logged questions =====
+// Masking personal data in logged questions
 const EMAIL = /[^\s@<>()]+@[^\s@<>()]+\.[^\s@<>()]+/g;
 const PHONE_LIKE = /(?<![\w$])\+?\(?\d[\d\s().-]{5,}\d(?!\w)/g;
 const LONG_DIGITS = /\d{6,}/g;

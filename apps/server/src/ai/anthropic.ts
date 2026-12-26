@@ -1,16 +1,4 @@
-/* ============================================================================
- * PETA FILE
- * FILE    : apps/server/src/ai/anthropic.ts
- * TUJUAN  : Klien kecil Anthropic Messages API lewat fetch biasa (tanpa
- *           SDK), plus pembaca JSON dari jawaban model. Kunci API hanya
- *           ada di server.
- * BAGIAN  : 1 Bentuk hasil  2 Klien  3 Membaca JSON dari teks model
- * KALAU DIMINTA MENGUBAH
- *   - Batas waktu panggilan (20 detik): BAGIAN 2 (TIMEOUT_MS)
- *   - Ganti model: .env (ANTHROPIC_MODEL), bukan di sini
- * ========================================================================== */
-
-// ===== BAGIAN 1: Result =====
+// Result
 export interface Completion {
   text: string;
   stopReason: string;
@@ -24,7 +12,7 @@ export interface ModelClient {
 
 export class ModelError extends Error {}
 
-// ===== BAGIAN 2: Client =====
+// Client
 const API_URL = "https://api.anthropic.com/v1/messages";
 const TIMEOUT_MS = 20_000;
 
@@ -74,7 +62,7 @@ export function metered(client: ModelClient, onTokens: (n: number) => void): Mod
   };
 }
 
-// ===== BAGIAN 3: Reading JSON from the model's text =====
+// Reading JSON from the model's text
 /** Takes the first {...} object in the text, even inside a code fence. Undefined when there is none. */
 export function extractJson(text: string): unknown {
   const start = text.indexOf("{");

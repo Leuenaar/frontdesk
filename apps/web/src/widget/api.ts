@@ -1,16 +1,6 @@
-/* ============================================================================
- * PETA FILE
- * FILE    : apps/web/src/widget/api.ts
- * TUJUAN  : Semua panggilan widget ke server: ambil config bisnis, kirim
- *           pesan atau klik tombol, kirim booking. Termasuk bentuk config
- *           publik yang diterima widget.
- * BAGIAN  : 1 Bentuk config publik  2 Klien API
- * KALAU DIMINTA MENGUBAH
- *   - Batas waktu tunggu (30 detik): BAGIAN 2 (TIMEOUT_MS)
- * ========================================================================== */
 import type { Action, Block, ChatReply, Intake, Lang, LText, Turn } from "@frontdesk/core/types";
 
-// ===== BAGIAN 1: Public config =====
+// Public config
 type Hours = Record<"mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun", Array<[string, string]>>;
 
 export interface PublicConfig {
@@ -37,7 +27,7 @@ export interface ContactInput {
   note?: string;
 }
 
-// ===== BAGIAN 2: API client =====
+// API client
 const TIMEOUT_MS = 30_000;
 
 export class ApiError extends Error {

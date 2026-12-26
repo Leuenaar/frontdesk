@@ -1,16 +1,8 @@
-/* ============================================================================
- * PETA FILE
- * FILE    : apps/server/src/scripts/ask.ts
- * TUJUAN  : npm run ask -- <slug> "pertanyaan"
- *           Mengirim satu pesan lewat jalur yang sama dengan widget dan
- *           mencetak balasannya. Untuk mengetes tanpa membuka browser.
- * BAGIAN  : 1 Kirim dan cetak
- * ========================================================================== */
 import { randomUUID } from "node:crypto";
 import { handleChat } from "../chat";
 import { setup } from "./cli";
 
-// ===== BAGIAN 1: Send and print =====
+// Send and print
 const [slug, ...words] = process.argv.slice(2);
 const message = words.join(" ").trim();
 if (!slug || !message) {

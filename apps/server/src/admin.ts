@@ -1,19 +1,7 @@
-/* ============================================================================
- * PETA FILE
- * FILE    : apps/server/src/admin.ts
- * TUJUAN  : Angka untuk dashboard pemilik: jumlah booking, nilai pipeline,
- *           booking di luar jam kerja, layanan terlaris, bahasa
- *           pengunjung, grafik 14 hari, dan pertanyaan yang belum bisa
- *           dijawab website. Untuk bisnis demo, kontak disamarkan.
- * BAGIAN  : 1 Penyamaran kontak demo  2 Ringkasan dashboard
- *           3 Mengelompokkan pertanyaan tak terjawab
- * KALAU DIMINTA MENGUBAH
- *   - Rentang waktu ringkasan (30 hari, grafik 14 hari): BAGIAN 2
- * ========================================================================== */
 import { addDays, localTime, normalize, type Tenant } from "@frontdesk/core";
 import type { JobRecord, UnansweredRecord } from "./store/types";
 
-// ===== BAGIAN 1: Masking demo contacts =====
+// Masking demo contacts
 export function maskJob(job: JobRecord): JobRecord {
   const digits = job.contact.phone.replace(/\D/g, "");
   return {
@@ -28,7 +16,7 @@ export function maskJob(job: JobRecord): JobRecord {
   };
 }
 
-// ===== BAGIAN 2: Dashboard summary =====
+// Dashboard summary
 export function overview(tenant: Tenant, jobs: JobRecord[], unanswered: UnansweredRecord[], now: Date) {
   const tz = tenant.locale.timezone;
   const today = localTime(now, tz).date;
@@ -64,7 +52,7 @@ export function overview(tenant: Tenant, jobs: JobRecord[], unanswered: Unanswer
   };
 }
 
-// ===== BAGIAN 3: Grouping unanswered questions =====
+// Grouping unanswered questions
 export function groupUnanswered(rows: UnansweredRecord[]) {
   const groups = new Map<string, { question: string; count: number; last: string; reason: UnansweredRecord["reason"] }>();
   for (const r of rows) {

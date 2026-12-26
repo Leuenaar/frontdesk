@@ -1,15 +1,3 @@
-/* ============================================================================
- * PETA FILE
- * FILE    : apps/server/src/store/stores.ts
- * TUJUAN  : Tiga cara menyimpan job dan log: FILE (bawaan, satu file per
- *           bisnis di folder data/), SUPABASE (tabel fd_jobs dan
- *           fd_unanswered lewat PostgREST), dan MEMORI (untuk tes).
- * BAGIAN  : 1 Memori  2 File (JSON per baris)  3 Supabase  4 Pemilih
- * KALAU DIMINTA MENGUBAH
- *   - Pindah ke Supabase: .env STORE=supabase, lalu jalankan
- *     db/migrations/001_frontdesk.sql di Supabase SQL Editor
- *   - Lokasi file data: .env DATA_DIR
- * ========================================================================== */
 import { appendFile, mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
@@ -17,7 +5,7 @@ import type { JobRecord, Store, UnansweredRecord } from "./types";
 
 const newestFirst = <T extends { createdAt: string }>(a: T, b: T) => b.createdAt.localeCompare(a.createdAt);
 
-// ===== BAGIAN 1: Memory =====
+// Memory
 export function createMemoryStore(): Store {
   const jobs: JobRecord[] = [];
   const unanswered: UnansweredRecord[] = [];
@@ -52,7 +40,7 @@ export function createMemoryStore(): Store {
   };
 }
 
-// ===== BAGIAN 2: Files (one JSON object per line) =====
+// Files (one JSON object per line)
 export function createFileStore(dataDir: string): Store {
   // One write at a time per file, so two bookings never interleave.
   const queues = new Map<string, Promise<unknown>>();
@@ -119,7 +107,7 @@ export function createFileStore(dataDir: string): Store {
   };
 }
 
-// ===== BAGIAN 3: Supabase (PostgREST) =====
+// Supabase (PostgREST)
 export function createSupabaseStore(config: { url: string; key: string }, fetchFn: typeof fetch = fetch): Store {
   const headers = { apikey: config.key, authorization: `Bearer ${config.key}`, "content-type": "application/json" };
   async function call(path: string, init: RequestInit & { prefer?: string } = {}): Promise<Response> {
@@ -173,7 +161,7 @@ export function createSupabaseStore(config: { url: string; key: string }, fetchF
   };
 }
 
-// ===== BAGIAN 4: Choosing a store =====
+// Choosing a store
 export function createStore(kind: "file" | "supabase" | "memory", options: { dataDir: string; supabase?: { url: string; key: string } }): Store {
   if (kind === "memory") return createMemoryStore();
   if (kind === "supabase") return createSupabaseStore(options.supabase!);

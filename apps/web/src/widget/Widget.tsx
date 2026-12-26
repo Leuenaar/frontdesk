@@ -1,18 +1,3 @@
-/* ============================================================================
- * PETA FILE
- * FILE    : apps/web/src/widget/Widget.tsx
- * TUJUAN  : Widget chat lengkap: tombol peluncur, gelembung ajakan,
- *           panel chat (header dengan status tim dan progres booking,
- *           daftar pesan, kotak ketik), pilihan bahasa, menu, dan pratinjau
- *           WhatsApp untuk bisnis demo.
- * BAGIAN  : 1 Props dan teks bantu  2 Status tim (buka/tutup)
- *           3 Ingatan dan state  4 Mengirim pesan dan klik  5 Booking
- *           6 Tautan dan WhatsApp  7 Gulir otomatis dan tombol Esc
- *           8 Layar sambutan  9 Tampilan
- * KALAU DIMINTA MENGUBAH
- *   - Teks status saat menunggu ("Checking the price list…"): BAGIAN 4
- *   - Pilihan di layar sambutan: BAGIAN 8
- * ========================================================================== */
 import { isOpen, nextOpening } from "@frontdesk/core/hours";
 import type { Action, Block, ChatReply, Intake } from "@frontdesk/core/types";
 import { LANG_NAMES, pick, t, type Lang } from "@frontdesk/core/ui";
@@ -22,7 +7,7 @@ import { BlockView, type BlockProps } from "./blocks";
 import { IconBack, IconChat, IconClose, IconGlobe, IconMessage, IconMore, IconPhone, IconRestart, IconSend } from "./icons";
 import { brandVars, clear, load, save, uid, type Msg, type Saved } from "./state";
 
-// ===== BAGIAN 1: Props and helpers =====
+// Props and helpers
 export interface WidgetProps {
   api: Api;
   apiBase: string;
@@ -42,7 +27,7 @@ function pickLang(config: PublicConfig, wanted?: string): Lang {
   return (langs as string[]).includes(mapped ?? "") ? (mapped as Lang) : config.locale.defaultLang;
 }
 
-// ===== BAGIAN 2: Team status =====
+// Team status
 function teamStatus(config: PublicConfig, lang: Lang): { online: boolean; text: string } {
   const tenant = { hours: config.hours, locale: config.locale } as Parameters<typeof isOpen>[0];
   if (isOpen(tenant)) return { online: true, text: t(lang, "team_online") };
@@ -53,7 +38,7 @@ function teamStatus(config: PublicConfig, lang: Lang): { online: boolean; text: 
 }
 
 export function Widget({ api, apiBase, config, mode, lang: wantedLang, startOpen }: WidgetProps) {
-  // ===== BAGIAN 3: Memory and state =====
+  // Memory and state
   const slug = config.slug;
   // The inline demo (product page) and the corner widget keep separate conversations.
   const storeKey = mode === "inline" ? `${slug}:inline` : slug;
@@ -103,7 +88,7 @@ export function Widget({ api, apiBase, config, mode, lang: wantedLang, startOpen
     return undefined;
   }, [s.messages, s.left]);
 
-  // ===== BAGIAN 4: Sending messages and taps =====
+  // Sending messages and taps
   function botText(blocks: Block[]): string {
     return blocks
       .map((b) => (b.type === "text" ? b.text : b.type === "estimate" ? `${b.title}: ${b.formatted.total}` : ""))
@@ -170,7 +155,7 @@ export function Widget({ api, apiBase, config, mode, lang: wantedLang, startOpen
   };
   const act = (action: Action, label: string) => void run({ action }, action.type === "edit" ? null : label);
 
-  // ===== BAGIAN 5: Booking =====
+  // Booking
   async function submitContact(c: ContactInput, honeypot: string): Promise<string | undefined> {
     try {
       const res = await api.job({ sessionId: s.sessionId, lang, intake: s.intake, contact: c, consent: true, ...(honeypot ? { website: honeypot } : {}) });
@@ -187,7 +172,7 @@ export function Widget({ api, apiBase, config, mode, lang: wantedLang, startOpen
     }
   }
 
-  // ===== BAGIAN 6: Links and WhatsApp =====
+  // Links and WhatsApp
   const resolve = (url: string) => {
     try {
       return new URL(url, apiBase || window.location.href).toString();
@@ -232,7 +217,7 @@ export function Widget({ api, apiBase, config, mode, lang: wantedLang, startOpen
     return () => window.removeEventListener("frontdesk:open", onOpen);
   });
 
-  // ===== BAGIAN 7: Auto-scroll and Escape =====
+  // Auto-scroll and Escape
   useEffect(() => {
     const box = scroller.current;
     if (!box) return;
@@ -254,7 +239,7 @@ export function Widget({ api, apiBase, config, mode, lang: wantedLang, startOpen
     return () => window.removeEventListener("keydown", onKey);
   }, [mode, open, menu, preview]);
 
-  // ===== BAGIAN 8: Welcome screen =====
+  // Welcome screen
   const lastBotIndex = (() => {
     for (let i = s.messages.length - 1; i >= 0; i--) if (s.messages[i]!.role === "bot") return i;
     return -1;
@@ -266,7 +251,7 @@ export function Widget({ api, apiBase, config, mode, lang: wantedLang, startOpen
   ];
   const props = (active: boolean): BlockProps => ({ lang, active: active && !pending, business: config.name, onAction: act, onLink, onContact: submitContact, resolve });
 
-  // ===== BAGIAN 9: Rendering =====
+  // Rendering
   const style = brandVars(config.brand.color, config.brand.ink);
   const launcherText = s.left > 0 ? (s.left === 1 ? L("resume_one") : L("resume_many", { n: s.left })) : pick(config.widget.launcher, lang);
 

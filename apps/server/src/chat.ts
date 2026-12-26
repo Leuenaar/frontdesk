@@ -1,19 +1,3 @@
-/* ============================================================================
- * PETA FILE
- * FILE    : apps/server/src/chat.ts
- * TUJUAN  : Otak percabangan satu pesan. Tombol yang diklik diproses KODE
- *           (tanpa AI, gratis, instan). Teks bebas: cek darurat dulu, lalu
- *           AI memahami maksudnya, lalu kode memutuskan: lanjut booking,
- *           jawab dari halaman bisnis, serahkan ke WhatsApp, atau tolak
- *           sopan. Aturan intinya: AI memahami, KODE memutuskan.
- * BAGIAN  : 1 Dependensi  2 Bantuan kecil (pilihan awal, WhatsApp)
- *           3 Tombol (aksi)  4 Darurat  5 Pesan teks  6 Jawaban dari
- *           halaman  7 Fungsi utama
- * KALAU DIMINTA MENGUBAH
- *   - Pilihan di layar sambutan: BAGIAN 2 (startChoices)
- *   - Apa yang terjadi per maksud (intent): BAGIAN 5
- *   - Jumlah sumber yang ditampilkan (3): BAGIAN 6
- * ========================================================================== */
 import {
   IntakeError,
   applyAction,
@@ -46,7 +30,7 @@ import type { Store } from "./store/types";
 import { maskPersonal } from "./store/types";
 import type { LoadedTenant } from "./tenants";
 
-// ===== BAGIAN 1: Dependencies =====
+// Dependencies
 export interface ChatDeps {
   brain: Brain;
   /** Used when the AI brain fails, so the visitor still gets a useful reply. */
@@ -57,7 +41,7 @@ export interface ChatDeps {
   log?: (message: string) => void;
 }
 
-// ===== BAGIAN 2: Small helpers =====
+// Small helpers
 /** "left" is filled in by handleChat, which knows the business. */
 const reply = (kind: ReplyKind, lang: Lang, blocks: Block[], intake: Intake): ChatReply => ({ kind, lang, blocks, intake, left: 0 });
 
@@ -93,7 +77,7 @@ function understoodText(tenant: Tenant, before: Intake, after: Intake, lang: Lan
   return rows.length ? t(lang, "understood", { summary: rows.map((r) => r.value).join(", ") }) : undefined;
 }
 
-// ===== BAGIAN 3: Tapped buttons (no AI) =====
+// Tapped buttons (no AI)
 function handleAction(tenant: Tenant, intake: Intake, action: Action, lang: Lang, now: Date): ChatReply {
   if (action.type === "human") return reply("handoff", lang, [handoffBlock(tenant, lang, intake)], intake);
   if (action.type === "start" && action.flow === "question") {
@@ -128,7 +112,7 @@ function withoutBookAction(block: Block): Block {
   return rest;
 }
 
-// ===== BAGIAN 4: Emergencies =====
+// Emergencies
 function quickLang(message: string, fallback: Lang): Lang {
   if (/[㐀-鿿]/.test(message)) return "zh";
   if (/[஀-௿]/.test(message)) return "ta";
@@ -142,7 +126,7 @@ function emergencyReply(tenant: Tenant, e: Emergency | undefined, lang: Lang, in
   return reply("emergency", lang, blocks, intake);
 }
 
-// ===== BAGIAN 5: Typed messages =====
+// Typed messages
 async function handleMessage(deps: ChatDeps, loaded: LoadedTenant, req: ChatRequest, intake: Intake, uiLang: Lang, now: Date): Promise<ChatReply> {
   const { tenant } = loaded;
   const message = req.message!;
@@ -203,7 +187,7 @@ function bookingFromMessage(tenant: Tenant, intake: Intake, u: Understanding, la
   return reply("flow", lang, blocks, next);
 }
 
-// ===== BAGIAN 6: Answers from the business's pages =====
+// Answers from the business's pages
 async function answerQuestion(deps: ChatDeps, loaded: LoadedTenant, req: ChatRequest, intake: Intake, u: Understanding, lang: Lang): Promise<ChatReply> {
   const { tenant, knowledge } = loaded;
   const message = req.message!;
@@ -240,7 +224,7 @@ async function logUnanswered(deps: ChatDeps, tenant: Tenant, message: string, re
   }
 }
 
-// ===== BAGIAN 7: Main function =====
+// Main function
 export async function handleChat(deps: ChatDeps, loaded: LoadedTenant, req: ChatRequest, address: string | undefined): Promise<{ status: number; reply: ChatReply }> {
   const { tenant } = loaded;
   const result = await handleChatInner(deps, loaded, req, address);

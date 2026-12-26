@@ -1,19 +1,6 @@
-/* ============================================================================
- * PETA FILE
- * FILE    : apps/server/src/knowledge/chunk.ts
- * TUJUAN  : Mengubah file markdown bisnis (tenants/<slug>/knowledge/*.md)
- *           menjadi potongan (chunk) per judul ##, dan membuat potongan
- *           daftar harga langsung dari config, supaya harga di jawaban AI
- *           dan di mesin harga selalu sama (satu sumber).
- * BAGIAN  : 1 Bentuk chunk  2 Membaca frontmatter  3 Memotong per judul
- *           4 Chunk daftar harga dari config  5 Chunk masalah dan solusi
- * KALAU DIMINTA MENGUBAH
- *   - Panjang maksimum chunk (1200 huruf): BAGIAN 3 (MAX_CHARS)
- *   - Kalimat daftar harga: BAGIAN 4
- * ========================================================================== */
 import { formatMoney, pick, priceTag, toCents, type Tenant } from "@frontdesk/core";
 
-// ===== BAGIAN 1: Chunk shape =====
+// Chunk shape
 export interface Chunk {
   /** Stable id the model cites, e.g. "faq#how-often-should-i-service-my-aircon". */
   id: string;
@@ -32,7 +19,7 @@ export const slugify = (s: string) =>
     .replace(/^-+|-+$/g, "")
     .slice(0, 60) || "section";
 
-// ===== BAGIAN 2: Frontmatter =====
+// Frontmatter
 export function parseFrontmatter(md: string): { meta: Record<string, string>; body: string } {
   const m = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/.exec(md);
   if (!m) return { meta: {}, body: md };
@@ -50,7 +37,7 @@ function sectionUrl(base: string, heading: string): string {
   return hash >= 0 ? `${base.slice(0, hash)}#${slugify(heading)}` : base;
 }
 
-// ===== BAGIAN 3: Splitting by ## headings =====
+// Splitting by ## headings
 export const MAX_CHARS = 1200;
 
 export function chunkMarkdown(fileId: string, md: string, fallbackUrl: string): Chunk[] {
@@ -93,7 +80,7 @@ function splitLong(text: string): string[] {
   return out;
 }
 
-// ===== BAGIAN 4: Price list chunks, written from the config =====
+// Price list chunks, written from the config
 export function priceChunks(tenant: Tenant): Chunk[] {
   const url = tenant.links.prices ?? tenant.links.website ?? "";
   const sym = tenant.locale.currencySymbol;
@@ -142,7 +129,7 @@ export function priceChunks(tenant: Tenant): Chunk[] {
   return chunks;
 }
 
-// ===== BAGIAN 5: Problems and fixes =====
+// Problems and fixes
 export function issueChunks(tenant: Tenant): Chunk[] {
   return tenant.issues.map((i) => ({
     id: `problems#${i.id}`,

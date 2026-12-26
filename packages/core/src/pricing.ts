@@ -1,24 +1,9 @@
-/* ============================================================================
- * PETA FILE
- * FILE    : packages/core/src/pricing.ts
- * TUJUAN  : Mesin harga. Menghitung estimasi dari daftar harga bisnis
- *           (per unit, harga tetap, harga mulai, biaya kunjungan) plus
- *           biaya tambahan (akhir pekan, malam, area) dan pajak. Semua
- *           angka dihitung KODE dalam sen (bilangan bulat), AI tidak
- *           pernah menghitung harga.
- * BAGIAN  : 1 Bentuk input dan hasil  2 Format uang  3 Harga dasar layanan
- *           4 Biaya tambahan yang berlaku  5 Pajak dan total  6 Fungsi utama
- * KALAU DIMINTA MENGUBAH
- *   - Harga dan biaya tambahan: di tenants/<slug>/tenant.json, bukan di sini
- *   - Cara pembulatan: BAGIAN 2 (toCents)
- *   - Urutan hitung (diskon persen dihitung dari harga dasar): BAGIAN 4
- * ========================================================================== */
 import { dayOfDate } from "./hours";
 import type { Modifier, Service, Slot, Tenant, When } from "./schema";
 import { pick, type Lang } from "./text";
 import { t } from "./ui";
 
-// ===== BAGIAN 1: Input and result =====
+// Input and result
 export interface Timing {
   when: When;
   /** YYYY-MM-DD in the business's time zone. Known for asap, tomorrow, weekend and date. */
@@ -58,7 +43,7 @@ export interface Estimate {
   note: string;
 }
 
-// ===== BAGIAN 2: Money =====
+// Money
 export const toCents = (amount: number) => Math.round(amount * 100);
 
 /** S$1,234.50 or S$50 (no ".00" for whole amounts). */
@@ -76,7 +61,7 @@ export function formatDuration(mins: number, lang: Lang): string {
   return t(lang, "hours_short", { h: Number.isInteger(hours) ? hours : hours.toFixed(1) });
 }
 
-// ===== BAGIAN 3: The service's own price =====
+// The service's own price
 function unitPrice(service: Service, qty: number): number {
   if (service.pricing.type !== "per_unit") return 0;
   let price = service.pricing.tiers[0]!.price;
@@ -106,7 +91,7 @@ function baseLines(service: Service, qty: number, symbol: string, lang: Lang): E
   }
 }
 
-// ===== BAGIAN 4: Which surcharges apply =====
+// Which surcharges apply
 export function modifierApplies(m: Modifier, sel: PriceSelection): boolean {
   const w = m.when;
   if (w.services && !w.services.includes(sel.serviceId)) return false;
@@ -128,7 +113,7 @@ function modifierLine(m: Modifier, baseCents: number, qty: number, lang: Lang): 
   return { label: pick(m.label, lang), amount, kind: "modifier" };
 }
 
-// ===== BAGIAN 5: Tax and total =====
+// Tax and total
 function taxOf(tenant: Tenant, subtotal: number): Estimate["tax"] {
   const { label, rate, included } = tenant.tax;
   if (rate === 0) return null;
@@ -137,7 +122,7 @@ function taxOf(tenant: Tenant, subtotal: number): Estimate["tax"] {
   return { label, rate, amount, included };
 }
 
-// ===== BAGIAN 6: Main function =====
+// Main function
 export class PricingError extends Error {}
 
 export function estimate(tenant: Tenant, sel: PriceSelection, lang: Lang): Estimate {
