@@ -4,7 +4,7 @@ An AI front desk for home-service businesses (aircon, plumbing, renovation and s
 
 One engine runs any number of businesses. Each business is one folder: `tenants/<slug>/tenant.json` (services, prices, surcharges, hours, languages, colours) plus a few Markdown pages (`tenants/<slug>/knowledge/*.md`).
 
-Built by Harva Heru (Leuenaar Labs) with AI-directed development: I designed the system and its rules, directed AI tools to write the code, and tested every flow.
+Built by Leuenaar (Harva Heru, Leuenaar Labs) with AI-directed development: I designed the system and its rules, directed AI tools to write the code, and tested every flow.
 
 ## The problem
 

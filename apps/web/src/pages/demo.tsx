@@ -214,7 +214,7 @@ function Site({ d }: { d: SiteData }) {
               Email: <a href={`mailto:${c.contact.email}`}>{c.contact.email}</a>
             </p>
           )}
-          <p class="site__small">This demo is run by Harva Heru at Leuenaar Labs. Messages to these contacts reach him, not a technician.</p>
+          <p class="site__small">This demo is run by Leuenaar (Harva Heru) at Leuenaar Labs. The contact details are placeholders, so messages reach no one.</p>
         </div>
         <table class="hours">
           <tbody>

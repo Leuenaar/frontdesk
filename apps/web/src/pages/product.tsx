@@ -26,7 +26,7 @@ import "./product.css";
 
 // ===== BAGIAN 1: Contact and data =====
 const CONTACT = {
-  name: "Harva Heru",
+  name: "Leuenaar (Harva Heru)",
   email: "leuenaars@gmail.com",
   whatsapp: "6285179976062",
   phone: "+62 851 7997 6062",
