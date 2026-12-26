@@ -1,0 +1,206 @@
+{
+  "slug": "renovation",
+  "name": "Leuenaar Labs Renovation",
+  "refPrefix": "LR",
+  "vertical": "renovation",
+  "demo": true,
+  "locale": {
+    "timezone": "Asia/Singapore",
+    "currency": "SGD",
+    "currencySymbol": "S$",
+    "defaultLang": "en",
+    "languages": ["en", "zh", "ms", "ta", "id"],
+    "phonePrefix": "+65"
+  },
+  "brand": {
+    "color": "#8A5A2B",
+    "ink": "#1C1510",
+    "initials": "LR",
+    "tagline": {
+      "en": "Kitchens, bathrooms and flooring for HDB, condo and landed homes",
+      "zh": "组屋、公寓及有地住宅的厨房、浴室和地板装修",
+      "ms": "Dapur, bilik air dan lantai untuk rumah HDB, kondo dan landed",
+      "ta": "HDB, காண்டோ மற்றும் தனி வீடுகளுக்கு சமையலறை, குளியலறை, தரை",
+      "id": "Dapur, kamar mandi, dan lantai untuk rumah HDB, kondominium, dan landed"
+    }
+  },
+  "contact": {
+    "whatsapp": "6500000000",
+    "phone": "+65 0000 0000",
+    "email": "hello@example.com",
+    "area": { "en": "All of Singapore", "zh": "新加坡全岛", "ms": "Seluruh Singapura", "ta": "சிங்கப்பூர் முழுவதும்", "id": "Seluruh Singapura" }
+  },
+  "links": { "website": "/demo/renovation", "prices": "/demo/renovation#prices" },
+  "hours": {
+    "mon": [["10:00", "19:00"]],
+    "tue": [["10:00", "19:00"]],
+    "wed": [["10:00", "19:00"]],
+    "thu": [["10:00", "19:00"]],
+    "fri": [["10:00", "19:00"]],
+    "sat": [["10:00", "16:00"]],
+    "sun": []
+  },
+  "replyPromise": {
+    "en": "A designer messages you within one working day to confirm the site visit.",
+    "zh": "设计师会在一个工作日内联系您确认上门勘察时间。",
+    "ms": "Pereka akan menghubungi anda dalam satu hari bekerja untuk mengesahkan lawatan tapak.",
+    "ta": "ஒரு வேலை நாளுக்குள் வடிவமைப்பாளர் உங்களைத் தொடர்புகொண்டு இட வருகையை உறுதிசெய்வார்.",
+    "id": "Desainer menghubungi Anda dalam satu hari kerja untuk konfirmasi kunjungan lokasi."
+  },
+  "trust": [
+    { "en": "Free site visit and 3D sketch", "zh": "免费上门勘察及 3D 草图", "ms": "Lawatan tapak dan lakaran 3D percuma", "ta": "இலவச இட வருகை மற்றும் 3D வரைவு", "id": "Survei lokasi dan sketsa 3D gratis" },
+    { "en": "Itemised quotation, no lump sums", "zh": "逐项报价，不打包", "ms": "Sebut harga terperinci", "ta": "விரிவான மேற்கோள்", "id": "Penawaran rinci per item" },
+    { "en": "12-month defect warranty", "zh": "12 个月保修", "ms": "Waranti kecacatan 12 bulan", "ta": "12 மாத குறைபாடு உத்தரவாதம்", "id": "Garansi cacat 12 bulan" }
+  ],
+  "services": [
+    {
+      "id": "site_visit",
+      "name": { "en": "Site visit and design consult", "zh": "上门勘察及设计咨询", "ms": "Lawatan tapak dan konsultasi reka bentuk", "ta": "இட வருகை மற்றும் வடிவமைப்பு ஆலோசனை", "id": "Survei lokasi dan konsultasi desain" },
+      "description": {
+        "en": "A designer measures, listens and sends a 3D sketch with an itemised quotation.",
+        "zh": "设计师上门测量、了解需求，并提供 3D 草图和逐项报价。",
+        "ms": "Pereka mengukur, mendengar dan menghantar lakaran 3D dengan sebut harga terperinci.",
+        "ta": "வடிவமைப்பாளர் அளந்து, கேட்டு, 3D வரைவுடன் விரிவான மேற்கோளை அனுப்புவார்.",
+        "id": "Desainer mengukur, mendengar kebutuhan, lalu mengirim sketsa 3D dan penawaran rinci."
+      },
+      "pricing": {
+        "type": "inspection",
+        "fee": 0,
+        "waivedIfProceed": false,
+        "note": {
+          "en": "The site visit is free and there is no obligation to go ahead.",
+          "zh": "上门勘察免费，您无需承诺施工。",
+          "ms": "Lawatan tapak percuma dan tiada kewajipan untuk meneruskan.",
+          "ta": "இட வருகை இலவசம், தொடர வேண்டிய கட்டாயம் இல்லை.",
+          "id": "Survei lokasi gratis dan tidak ada kewajiban untuk lanjut."
+        }
+      },
+      "durationMins": 60,
+      "popular": true
+    },
+    {
+      "id": "bathroom",
+      "name": { "en": "Bathroom makeover", "zh": "浴室翻新", "ms": "Ubah suai bilik air", "ta": "குளியலறை புதுப்பித்தல்", "id": "Renovasi kamar mandi" },
+      "description": {
+        "en": "Overlay tiles, new sanitary fittings, vanity and waterproofing for one bathroom.",
+        "zh": "一间浴室的铺贴瓷砖、新卫浴洁具、浴室柜和防水。",
+        "ms": "Jubin tindih, kelengkapan sanitari baharu, kabinet dan kalis air untuk satu bilik air.",
+        "ta": "ஒரு குளியலறைக்கு ஓவர்லே டைல்கள், புதிய சானிட்டரி பொருட்கள், வேனிட்டி மற்றும் நீர்ப்புகாப்பு.",
+        "id": "Keramik lapis, perlengkapan sanitasi baru, kabinet wastafel, dan waterproofing untuk satu kamar mandi."
+      },
+      "pricing": { "type": "per_unit", "tiers": [{ "from": 1, "price": 6800 }, { "from": 2, "price": 6200 }] },
+      "quantity": {
+        "question": { "en": "How many bathrooms?", "zh": "几间浴室？", "ms": "Berapa bilik air?", "ta": "எத்தனை குளியலறைகள்?", "id": "Berapa kamar mandi?" },
+        "unit": { "en": "bathrooms", "zh": "间", "ms": "bilik air", "ta": "குளியலறைகள்", "id": "kamar mandi" },
+        "per": { "en": "bathroom", "zh": "间", "ms": "bilik air", "ta": "குளியலறை", "id": "kamar mandi" },
+        "max": 4,
+        "presets": [1, 2, 3]
+      }
+    },
+    {
+      "id": "kitchen",
+      "name": { "en": "Kitchen cabinets", "zh": "厨房橱柜", "ms": "Kabinet dapur", "ta": "சமையலறை அலமாரிகள்", "id": "Kabinet dapur" },
+      "description": {
+        "en": "Top and bottom cabinets with a quartz countertop, priced per foot run.",
+        "zh": "上下橱柜配石英台面，按尺计价。",
+        "ms": "Kabinet atas dan bawah dengan permukaan kuarza, harga setiap kaki.",
+        "ta": "குவார்ட்ஸ் மேசையுடன் மேல் மற்றும் கீழ் அலமாரிகள், ஒவ்வொரு அடிக்கும் விலை.",
+        "id": "Kabinet atas dan bawah dengan meja quartz, harga per kaki panjang."
+      },
+      "pricing": { "type": "per_unit", "tiers": [{ "from": 1, "price": 420 }, { "from": 15, "price": 390 }], "minCharge": 3000 },
+      "quantity": {
+        "question": { "en": "About how many feet long is the kitchen wall?", "zh": "厨房墙大约多少尺长？", "ms": "Kira-kira berapa kaki panjang dinding dapur?", "ta": "சமையலறைச் சுவர் சுமார் எத்தனை அடி நீளம்?", "id": "Kira-kira berapa kaki panjang dinding dapur?" },
+        "unit": { "en": "ft", "zh": "尺", "ms": "kaki", "ta": "அடி", "id": "kaki" },
+        "max": 40,
+        "presets": [8, 10, 12, 15, 20]
+      }
+    },
+    {
+      "id": "flooring",
+      "name": { "en": "Vinyl flooring", "zh": "乙烯基地板", "ms": "Lantai vinil", "ta": "வினைல் தரை", "id": "Lantai vinyl" },
+      "description": {
+        "en": "Waterproof vinyl laid over existing tiles, with skirting. Priced per square foot.",
+        "zh": "防水乙烯基地板直接铺在现有瓷砖上，含踢脚线。按平方尺计价。",
+        "ms": "Vinil kalis air dipasang atas jubin sedia ada, dengan skirting. Harga setiap kaki persegi.",
+        "ta": "இருக்கும் டைல்கள் மீது நீர்ப்புகா வினைல், ஸ்கர்டிங் உட்பட. ஒவ்வொரு சதுர அடிக்கும் விலை.",
+        "id": "Vinyl tahan air dipasang di atas keramik lama, dengan plint. Harga per kaki persegi."
+      },
+      "pricing": { "type": "per_unit", "tiers": [{ "from": 1, "price": 5.5 }, { "from": 500, "price": 4.8 }], "minCharge": 1200 },
+      "quantity": {
+        "question": { "en": "Roughly how many square feet?", "zh": "大约多少平方尺？", "ms": "Kira-kira berapa kaki persegi?", "ta": "சுமார் எத்தனை சதுர அடி?", "id": "Kira-kira berapa kaki persegi?" },
+        "unit": { "en": "sq ft", "zh": "平方尺", "ms": "kaki persegi", "ta": "சதுர அடி", "id": "kaki persegi" },
+        "max": 3000,
+        "presets": [300, 500, 800, 1000]
+      }
+    },
+    {
+      "id": "painting",
+      "name": { "en": "Whole-home painting", "zh": "全屋油漆", "ms": "Cat seluruh rumah", "ta": "முழு வீடு பெயிண்டிங்", "id": "Cat seluruh rumah" },
+      "description": {
+        "en": "Walls and ceilings, two coats, furniture covered and moved back.",
+        "zh": "墙面和天花板，两层漆，家具遮盖并归位。",
+        "ms": "Dinding dan siling, dua lapis, perabot ditutup dan dialihkan semula.",
+        "ta": "சுவர்கள் மற்றும் கூரைகள், இரண்டு அடுக்கு, தளபாடங்கள் மூடப்பட்டு மீண்டும் வைக்கப்படும்.",
+        "id": "Dinding dan plafon, dua lapis, furnitur ditutup dan dikembalikan."
+      },
+      "pricing": {
+        "type": "from",
+        "price": 1100,
+        "note": {
+          "en": "For a 3-room HDB flat; bigger homes and feature walls cost more.",
+          "zh": "适用于三房式组屋；更大的住宅或特色墙费用更高。",
+          "ms": "Untuk flat HDB 3 bilik; rumah lebih besar dan dinding tema lebih mahal.",
+          "ta": "3 அறை HDB வீட்டுக்கு; பெரிய வீடுகளும் சிறப்புச் சுவர்களும் அதிகம் செலவாகும்.",
+          "id": "Untuk flat HDB 3 kamar; rumah lebih besar dan dinding aksen lebih mahal."
+        }
+      }
+    }
+  ],
+  "issues": [],
+  "modifiers": [
+    {
+      "id": "landed",
+      "label": { "en": "Landed property access and protection", "zh": "有地住宅进出及保护", "ms": "Akses dan perlindungan rumah landed", "ta": "தனி வீட்டு அணுகல் மற்றும் பாதுகாப்பு", "id": "Akses dan proteksi rumah landed" },
+      "kind": "percent",
+      "amount": 8,
+      "when": { "areas": ["landed"], "services": ["bathroom", "kitchen", "flooring"] }
+    }
+  ],
+  "areas": [
+    { "id": "hdb", "label": { "en": "HDB flat", "zh": "组屋", "ms": "Flat HDB", "ta": "HDB வீடு", "id": "Flat HDB" } },
+    { "id": "condo", "label": { "en": "Condo", "zh": "公寓", "ms": "Kondominium", "ta": "காண்டோ", "id": "Kondominium" } },
+    { "id": "landed", "label": { "en": "Landed house", "zh": "有地住宅", "ms": "Rumah landed", "ta": "தனி வீடு", "id": "Rumah landed" } }
+  ],
+  "areaQuestion": { "en": "What type of home is it?", "zh": "是哪种住宅？", "ms": "Jenis rumah apa?", "ta": "எந்த வகை வீடு?", "id": "Jenis rumahnya apa?" },
+  "tax": { "label": "GST", "rate": 0.09, "included": false },
+  "emergencies": [],
+  "widget": {
+    "launcher": { "en": "Estimate my reno", "zh": "估算装修费", "ms": "Anggar kos ubah suai", "ta": "புதுப்பித்தல் மதிப்பீடு", "id": "Hitung biaya renovasi" },
+    "greeting": {
+      "en": "Hi! I'm Leuenaar Labs Renovation's AI assistant. I can give you a ballpark for your renovation in under a minute and book a free site visit.",
+      "zh": "您好！我是 Leuenaar Labs Renovation 的 AI 助理。我可以在一分钟内给您装修预算，并预约免费上门勘察。",
+      "ms": "Hai! Saya pembantu AI Leuenaar Labs Renovation. Saya boleh beri anggaran kasar ubah suai dalam kurang seminit dan menempah lawatan tapak percuma.",
+      "ta": "வணக்கம்! நான் Leuenaar Labs Renovation-இன் AI உதவியாளர். ஒரு நிமிடத்திற்குள் உங்கள் புதுப்பித்தலுக்கு தோராய மதிப்பீடு தந்து, இலவச இட வருகையை முன்பதிவு செய்ய முடியும்.",
+      "id": "Halo! Saya asisten AI Leuenaar Labs Renovation. Saya bisa kasih perkiraan biaya renovasi dalam kurang dari semenit dan pesan survei lokasi gratis."
+    },
+    "nudge": {
+      "text": {
+        "en": "Planning a reno? See a ballpark price before you meet anyone.",
+        "zh": "计划装修？见面前先看看大概价格。",
+        "ms": "Merancang ubah suai? Lihat anggaran harga sebelum berjumpa sesiapa.",
+        "ta": "புதுப்பிக்கத் திட்டமா? யாரையும் சந்திப்பதற்கு முன் தோராய விலையைப் பாருங்கள்.",
+        "id": "Mau renovasi? Lihat perkiraan harga sebelum bertemu siapa pun."
+      },
+      "delaySeconds": 10
+    },
+    "position": "right",
+    "showPoweredBy": true
+  },
+  "notify": {
+    "email": { "toEnv": "RENOVATION_NOTIFY_EMAIL" },
+    "webhook": { "urlEnv": "RENOVATION_WEBHOOK_URL", "secretEnv": "RENOVATION_WEBHOOK_SECRET" }
+  },
+  "allowedOrigins": [],
+  "admin": { "tokenEnv": "RENOVATION_ADMIN_TOKEN" },
+  "retentionDays": 1
+}

@@ -1,0 +1,397 @@
+{
+  "slug": "aircon",
+  "name": "Leuenaar Labs Aircon",
+  "refPrefix": "LA",
+  "vertical": "aircon",
+  "demo": true,
+  "locale": {
+    "timezone": "Asia/Singapore",
+    "currency": "SGD",
+    "currencySymbol": "S$",
+    "defaultLang": "en",
+    "languages": ["en", "zh", "ms", "ta", "id"],
+    "phonePrefix": "+65"
+  },
+  "brand": {
+    "color": "#0F6E8C",
+    "ink": "#0E1A22",
+    "initials": "LA",
+    "tagline": {
+      "en": "Aircon servicing and repair across Singapore",
+      "zh": "新加坡全岛冷气保养与维修",
+      "ms": "Servis dan pembaikan aircon di seluruh Singapura",
+      "ta": "சிங்கப்பூர் முழுவதும் ஏர்கான் சர்வீஸ் மற்றும் பழுதுபார்ப்பு",
+      "id": "Servis dan perbaikan AC di seluruh Singapura"
+    }
+  },
+  "contact": {
+    "whatsapp": "6500000000",
+    "phone": "+65 0000 0000",
+    "email": "hello@example.com",
+    "area": { "en": "All of Singapore", "zh": "新加坡全岛", "ms": "Seluruh Singapura", "ta": "சிங்கப்பூர் முழுவதும்", "id": "Seluruh Singapura" }
+  },
+  "links": { "website": "/demo/aircon", "prices": "/demo/aircon#prices" },
+  "hours": {
+    "mon": [["09:00", "19:00"]],
+    "tue": [["09:00", "19:00"]],
+    "wed": [["09:00", "19:00"]],
+    "thu": [["09:00", "19:00"]],
+    "fri": [["09:00", "19:00"]],
+    "sat": [["09:00", "17:00"]],
+    "sun": []
+  },
+  "replyPromise": {
+    "en": "The team confirms your slot on WhatsApp within 30 minutes during opening hours.",
+    "zh": "营业时间内，团队会在 30 分钟内通过 WhatsApp 确认您的时间。",
+    "ms": "Pasukan mengesahkan slot anda di WhatsApp dalam 30 minit semasa waktu operasi.",
+    "ta": "திறந்திருக்கும் நேரத்தில் 30 நிமிடங்களுக்குள் குழு WhatsApp-இல் உங்கள் நேரத்தை உறுதிசெய்யும்.",
+    "id": "Tim mengonfirmasi jadwal Anda di WhatsApp dalam 30 menit selama jam operasional."
+  },
+  "trust": [
+    { "en": "90-day workmanship warranty", "zh": "90 天施工保修", "ms": "Waranti kerja 90 hari", "ta": "90 நாள் வேலை உத்தரவாதம்", "id": "Garansi pengerjaan 90 hari" },
+    { "en": "Price confirmed before any work", "zh": "开工前确认价格", "ms": "Harga disahkan sebelum kerja", "ta": "வேலைக்கு முன் விலை உறுதி", "id": "Harga dipastikan sebelum kerja" },
+    { "en": "All brands serviced", "zh": "所有品牌均可保养", "ms": "Semua jenama", "ta": "அனைத்து பிராண்டுகளும்", "id": "Semua merek" }
+  ],
+  "services": [
+    {
+      "id": "general_servicing",
+      "name": { "en": "General servicing", "zh": "常规保养", "ms": "Servis am", "ta": "பொது சர்வீஸ்", "id": "Servis rutin" },
+      "description": {
+        "en": "Filter, coil and drain cleaning. Every 3 to 4 months if you use the aircon daily.",
+        "zh": "清洗滤网、盘管和排水管。每天使用的话，建议每 3 至 4 个月一次。",
+        "ms": "Cuci penapis, gegelung dan saluran air. Setiap 3 hingga 4 bulan jika digunakan setiap hari.",
+        "ta": "ஃபில்டர், காயில், வடிகால் சுத்தம். தினமும் பயன்படுத்தினால் 3 முதல் 4 மாதங்களுக்கு ஒருமுறை.",
+        "id": "Cuci filter, koil, dan saluran air. Tiap 3 sampai 4 bulan jika AC dipakai setiap hari."
+      },
+      "pricing": { "type": "per_unit", "tiers": [{ "from": 1, "price": 50 }, { "from": 3, "price": 40 }, { "from": 5, "price": 35 }] },
+      "quantity": {
+        "question": { "en": "How many aircon units?", "zh": "有几台冷气？", "ms": "Berapa unit aircon?", "ta": "எத்தனை ஏர்கான் யூனிட்கள்?", "id": "Berapa unit AC?" },
+        "unit": { "en": "units", "zh": "台", "ms": "unit", "ta": "யூனிட்", "id": "unit" },
+        "per": { "en": "unit", "zh": "台", "ms": "unit", "ta": "யூனிட்", "id": "unit" },
+        "max": 20,
+        "presets": [1, 2, 3, 4, 5]
+      },
+      "durationMins": 30,
+      "popular": true
+    },
+    {
+      "id": "chemical_wash",
+      "name": { "en": "Chemical wash", "zh": "化学清洗", "ms": "Cucian kimia", "ta": "கெமிக்கல் வாஷ்", "id": "Cuci kimia" },
+      "description": {
+        "en": "Deep clean of the coil and blower with a cleaning solution. Fixes weak cooling, smell and dripping caused by dirt.",
+        "zh": "用清洗液深层清洁盘管和风轮。解决因污垢造成的制冷弱、异味和滴水。",
+        "ms": "Cucian mendalam gegelung dan kipas dengan larutan pembersih. Membaiki sejuk lemah, bau dan titisan akibat kotoran.",
+        "ta": "காயில் மற்றும் ப்ளோயரை சுத்திகரிப்புக் கரைசலால் ஆழமாகச் சுத்தம். அழுக்கால் வரும் குறைந்த குளிர்ச்சி, வாசனை, சொட்டுதலைச் சரிசெய்யும்.",
+        "id": "Pembersihan mendalam koil dan blower dengan cairan khusus. Mengatasi dingin lemah, bau, dan tetesan karena kotoran."
+      },
+      "pricing": { "type": "per_unit", "tiers": [{ "from": 1, "price": 90 }, { "from": 3, "price": 80 }] },
+      "quantity": {
+        "question": { "en": "How many units need a chemical wash?", "zh": "有几台需要化学清洗？", "ms": "Berapa unit perlu cucian kimia?", "ta": "எத்தனை யூனிட்களுக்கு கெமிக்கல் வாஷ் தேவை?", "id": "Berapa unit yang perlu cuci kimia?" },
+        "unit": { "en": "units", "zh": "台", "ms": "unit", "ta": "யூனிட்", "id": "unit" },
+        "per": { "en": "unit", "zh": "台", "ms": "unit", "ta": "யூனிட்", "id": "unit" },
+        "max": 20,
+        "presets": [1, 2, 3, 4]
+      },
+      "durationMins": 60
+    },
+    {
+      "id": "chemical_overhaul",
+      "name": { "en": "Chemical overhaul", "zh": "拆洗大保养", "ms": "Baik pulih kimia", "ta": "கெமிக்கல் ஓவர்ஹால்", "id": "Overhaul kimia" },
+      "description": {
+        "en": "The unit is taken apart and every part is soaked and cleaned. For units that smell or leak even after a wash.",
+        "zh": "整机拆开，每个部件浸泡清洗。适合清洗后仍有异味或漏水的冷气。",
+        "ms": "Unit dibuka dan setiap bahagian direndam dan dicuci. Untuk unit yang masih berbau atau bocor selepas dicuci.",
+        "ta": "யூனிட் பிரிக்கப்பட்டு ஒவ்வொரு பாகமும் ஊறவைத்துச் சுத்தம் செய்யப்படும். கழுவிய பிறகும் வாசனை அல்லது கசிவு இருந்தால்.",
+        "id": "Unit dibongkar dan setiap bagian direndam lalu dicuci. Untuk AC yang tetap bau atau bocor setelah dicuci."
+      },
+      "pricing": { "type": "per_unit", "tiers": [{ "from": 1, "price": 160 }, { "from": 3, "price": 150 }] },
+      "quantity": {
+        "question": { "en": "How many units need an overhaul?", "zh": "有几台需要拆洗？", "ms": "Berapa unit perlu baik pulih?", "ta": "எத்தனை யூனிட்களுக்கு ஓவர்ஹால் தேவை?", "id": "Berapa unit yang perlu di-overhaul?" },
+        "unit": { "en": "units", "zh": "台", "ms": "unit", "ta": "யூனிட்", "id": "unit" },
+        "per": { "en": "unit", "zh": "台", "ms": "unit", "ta": "யூனிட்", "id": "unit" },
+        "max": 12,
+        "presets": [1, 2, 3, 4]
+      },
+      "durationMins": 120
+    },
+    {
+      "id": "gas_topup",
+      "name": { "en": "Gas top-up", "zh": "加冷气雪种", "ms": "Tambah gas", "ta": "கேஸ் நிரப்புதல்", "id": "Isi freon" },
+      "description": {
+        "en": "Pressure check and refrigerant top-up for units that blow air but do not cool.",
+        "zh": "为有风但不冷的冷气检查压力并补充雪种。",
+        "ms": "Semakan tekanan dan tambah gas untuk unit yang meniup angin tetapi tidak sejuk.",
+        "ta": "காற்று வந்தும் குளிராத யூனிட்களுக்கு அழுத்தச் சோதனையும் கேஸ் நிரப்புதலும்.",
+        "id": "Cek tekanan dan isi freon untuk AC yang keluar angin tapi tidak dingin."
+      },
+      "pricing": {
+        "type": "from",
+        "price": 70,
+        "note": {
+          "en": "The final price depends on how much gas the unit needs and its gas type.",
+          "zh": "最终价格取决于所需雪种的分量和类型。",
+          "ms": "Harga akhir bergantung pada jumlah dan jenis gas yang diperlukan.",
+          "ta": "இறுதி விலை தேவைப்படும் கேஸின் அளவு மற்றும் வகையைப் பொறுத்தது.",
+          "id": "Harga akhir tergantung jumlah dan jenis freon yang dibutuhkan."
+        }
+      },
+      "durationMins": 45
+    },
+    {
+      "id": "repair_check",
+      "name": { "en": "Repair visit", "zh": "上门检修", "ms": "Lawatan pembaikan", "ta": "பழுதுபார்ப்பு வருகை", "id": "Kunjungan perbaikan" },
+      "description": {
+        "en": "A technician finds the fault and quotes the repair on the spot. You decide before any work.",
+        "zh": "技术员现场找出故障并报价，由您决定是否维修。",
+        "ms": "Juruteknik mencari kerosakan dan memberi harga di lokasi. Anda yang membuat keputusan.",
+        "ta": "தொழில்நுட்பர் கோளாறைக் கண்டறிந்து இடத்திலேயே விலை சொல்வார். நீங்களே முடிவு செய்யலாம்.",
+        "id": "Teknisi mencari kerusakan dan memberi harga perbaikan di tempat. Anda yang memutuskan."
+      },
+      "pricing": {
+        "type": "inspection",
+        "fee": 60,
+        "waivedIfProceed": true,
+        "note": {
+          "en": "The visit fee is waived if you go ahead with the repair.",
+          "zh": "如果您决定维修，上门费全免。",
+          "ms": "Caj lawatan dikecualikan jika anda meneruskan pembaikan.",
+          "ta": "பழுதுபார்ப்பைத் தொடர்ந்தால் வருகைக் கட்டணம் தள்ளுபடி.",
+          "id": "Biaya kunjungan digratiskan jika Anda lanjut perbaikan."
+        }
+      },
+      "durationMins": 45
+    },
+    {
+      "id": "installation",
+      "name": { "en": "New aircon installation", "zh": "安装新冷气", "ms": "Pemasangan aircon baharu", "ta": "புதிய ஏர்கான் பொருத்துதல்", "id": "Pemasangan AC baru" },
+      "description": {
+        "en": "Supply and install, or install a unit you already bought. Includes a free site check.",
+        "zh": "供货及安装，或安装您已购买的冷气。包括免费现场勘察。",
+        "ms": "Bekal dan pasang, atau pasang unit yang anda sudah beli. Termasuk semakan tapak percuma.",
+        "ta": "வழங்கி பொருத்துதல், அல்லது நீங்கள் வாங்கிய யூனிட்டைப் பொருத்துதல். இலவச இடச் சோதனை உட்பட.",
+        "id": "Pengadaan dan pemasangan, atau pasang unit yang sudah Anda beli. Termasuk cek lokasi gratis."
+      },
+      "pricing": {
+        "type": "from",
+        "price": 380,
+        "note": {
+          "en": "Installation labour for one wall unit; the model and pipe length set the final price.",
+          "zh": "此为一台挂壁机的安装人工费；型号和铜管长度决定最终价格。",
+          "ms": "Upah pemasangan untuk satu unit dinding; model dan panjang paip menentukan harga akhir.",
+          "ta": "ஒரு சுவர் யூனிட்டுக்கான பொருத்தும் கூலி; மாடல் மற்றும் குழாய் நீளம் இறுதி விலையை நிர்ணயிக்கும்.",
+          "id": "Ongkos pasang untuk satu unit dinding; model dan panjang pipa menentukan harga akhir."
+        }
+      },
+      "durationMins": 240
+    }
+  ],
+  "issues": [
+    {
+      "id": "not_cold",
+      "label": { "en": "Not cold enough", "zh": "不够冷", "ms": "Tidak cukup sejuk", "ta": "போதுமான குளிர் இல்லை", "id": "Kurang dingin" },
+      "likely": {
+        "en": "usually a dirty coil, or the unit is low on gas.",
+        "zh": "通常是盘管太脏，或雪种不足。",
+        "ms": "biasanya gegelung kotor, atau gas unit rendah.",
+        "ta": "பொதுவாக அழுக்கான காயில், அல்லது கேஸ் குறைவு.",
+        "id": "biasanya koil kotor, atau freon kurang."
+      },
+      "recommend": ["chemical_wash", "gas_topup", "repair_check"]
+    },
+    {
+      "id": "leaking",
+      "label": { "en": "Leaking water", "zh": "漏水", "ms": "Bocor air", "ta": "தண்ணீர் கசிவு", "id": "Bocor air" },
+      "likely": {
+        "en": "usually a blocked drain pipe or an overflowing drain tray.",
+        "zh": "通常是排水管堵塞或接水盘满溢。",
+        "ms": "biasanya paip saliran tersumbat atau dulang air melimpah.",
+        "ta": "பொதுவாக அடைபட்ட வடிகால் குழாய் அல்லது நிரம்பி வழியும் தட்டு.",
+        "id": "biasanya pipa pembuangan tersumbat atau baki air meluap."
+      },
+      "recommend": ["chemical_wash", "general_servicing", "repair_check"],
+      "urgent": true
+    },
+    {
+      "id": "smell",
+      "label": { "en": "Bad smell", "zh": "有异味", "ms": "Berbau", "ta": "துர்நாற்றம்", "id": "Bau tidak sedap" },
+      "likely": {
+        "en": "usually mould or bacteria growing inside the unit.",
+        "zh": "通常是机内滋生霉菌或细菌。",
+        "ms": "biasanya kulat atau bakteria di dalam unit.",
+        "ta": "பொதுவாக யூனிட்டுக்குள் பூஞ்சை அல்லது பாக்டீரியா.",
+        "id": "biasanya jamur atau bakteri di dalam unit."
+      },
+      "recommend": ["chemical_wash", "chemical_overhaul"]
+    },
+    {
+      "id": "noisy",
+      "label": { "en": "Strange noise", "zh": "有怪声", "ms": "Bunyi pelik", "ta": "விசித்திரமான சத்தம்", "id": "Bunyi aneh" },
+      "likely": {
+        "en": "often a loose part or a dirty fan, sometimes the compressor.",
+        "zh": "常见原因是零件松动或风轮脏，有时是压缩机。",
+        "ms": "selalunya bahagian longgar atau kipas kotor, kadang-kadang pemampat.",
+        "ta": "பெரும்பாலும் தளர்வான பாகம் அல்லது அழுக்கு மின்விசிறி, சில நேரம் கம்ப்ரஸர்.",
+        "id": "sering karena bagian longgar atau kipas kotor, kadang kompresor."
+      },
+      "recommend": ["repair_check", "general_servicing"]
+    },
+    {
+      "id": "wont_start",
+      "label": { "en": "Won't turn on", "zh": "开不了机", "ms": "Tidak boleh hidup", "ta": "இயங்கவில்லை", "id": "Tidak mau menyala" },
+      "likely": {
+        "en": "can be the power supply, the remote or a faulty board. A technician needs to check it.",
+        "zh": "可能是电源、遥控器或电路板故障，需要技术员检查。",
+        "ms": "mungkin bekalan kuasa, alat kawalan jauh atau papan litar rosak. Juruteknik perlu memeriksa.",
+        "ta": "மின் இணைப்பு, ரிமோட் அல்லது பழுதான போர்டாக இருக்கலாம். தொழில்நுட்பர் சோதிக்க வேண்டும்.",
+        "id": "bisa karena listrik, remote, atau board rusak. Perlu dicek teknisi."
+      },
+      "recommend": ["repair_check"]
+    },
+    {
+      "id": "burning",
+      "label": { "en": "Burning smell or sparks", "zh": "烧焦味或火花", "ms": "Bau terbakar atau percikan api", "ta": "எரியும் வாசனை அல்லது தீப்பொறி", "id": "Bau gosong atau percikan api" },
+      "likely": {
+        "en": "an electrical fault. Switch the unit off first; a technician must check it before it is used again.",
+        "zh": "电路故障。请先关机；再次使用前必须由技术员检查。",
+        "ms": "kerosakan elektrik. Matikan unit dahulu; juruteknik mesti memeriksanya sebelum digunakan semula.",
+        "ta": "மின் கோளாறு. முதலில் யூனிட்டை அணைக்கவும்; மீண்டும் பயன்படுத்தும் முன் தொழில்நுட்பர் சோதிக்க வேண்டும்.",
+        "id": "gangguan listrik. Matikan unit dulu; teknisi harus mengeceknya sebelum dipakai lagi."
+      },
+      "recommend": ["repair_check"],
+      "emergency": "electrical",
+      "urgent": true
+    },
+    {
+      "id": "due",
+      "label": { "en": "Just due for servicing", "zh": "到期保养", "ms": "Sudah tiba masa servis", "ta": "சர்வீஸ் நேரம் வந்துவிட்டது", "id": "Sudah waktunya servis" },
+      "likely": {
+        "en": "regular servicing keeps cooling strong and power bills lower.",
+        "zh": "定期保养让冷气保持强劲，电费更省。",
+        "ms": "servis berkala mengekalkan kesejukan dan mengurangkan bil elektrik.",
+        "ta": "தொடர் சர்வீஸ் குளிர்ச்சியை வலுவாகவும் மின் கட்டணத்தைக் குறைவாகவும் வைக்கும்.",
+        "id": "servis rutin menjaga AC tetap dingin dan tagihan listrik lebih rendah."
+      },
+      "recommend": ["general_servicing", "chemical_wash"]
+    }
+  ],
+  "modifiers": [
+    {
+      "id": "same_day",
+      "label": { "en": "Same-day visit", "zh": "当天上门", "ms": "Lawatan hari yang sama", "ta": "அதே நாள் வருகை", "id": "Kunjungan hari yang sama" },
+      "kind": "flat",
+      "amount": 30,
+      "when": { "timing": ["asap"] }
+    },
+    {
+      "id": "weekend",
+      "label": { "en": "Weekend visit", "zh": "周末上门", "ms": "Lawatan hujung minggu", "ta": "வார இறுதி வருகை", "id": "Kunjungan akhir pekan" },
+      "kind": "flat",
+      "amount": 20,
+      "when": { "days": [0, 6] }
+    },
+    {
+      "id": "evening",
+      "label": { "en": "Evening slot", "zh": "晚间时段", "ms": "Slot malam", "ta": "மாலை நேரம்", "id": "Slot sore/malam" },
+      "kind": "flat",
+      "amount": 15,
+      "when": { "slots": ["evening"] }
+    },
+    {
+      "id": "single_unit",
+      "label": { "en": "Single-unit call-out fee", "zh": "单台上门费", "ms": "Caj panggilan satu unit", "ta": "ஒற்றை யூனிட் அழைப்புக் கட்டணம்", "id": "Biaya panggilan 1 unit" },
+      "kind": "flat",
+      "amount": 20,
+      "when": { "unitsBelow": 2, "services": ["general_servicing", "chemical_wash"] }
+    },
+    {
+      "id": "cbd",
+      "label": { "en": "CBD / Sentosa access", "zh": "市中心/圣淘沙附加费", "ms": "Akses CBD / Sentosa", "ta": "CBD / செந்தோசா அணுகல்", "id": "Akses CBD / Sentosa" },
+      "kind": "flat",
+      "amount": 10,
+      "when": { "areas": ["cbd"] }
+    }
+  ],
+  "areas": [
+    { "id": "north", "label": { "en": "North", "zh": "北部", "ms": "Utara", "ta": "வடக்கு", "id": "Utara" } },
+    { "id": "east", "label": { "en": "East", "zh": "东部", "ms": "Timur", "ta": "கிழக்கு", "id": "Timur" } },
+    { "id": "west", "label": { "en": "West", "zh": "西部", "ms": "Barat", "ta": "மேற்கு", "id": "Barat" } },
+    { "id": "central", "label": { "en": "Central", "zh": "中部", "ms": "Tengah", "ta": "மத்திய", "id": "Tengah" } },
+    { "id": "cbd", "label": { "en": "CBD or Sentosa", "zh": "市中心或圣淘沙", "ms": "CBD atau Sentosa", "ta": "CBD அல்லது செந்தோசா", "id": "CBD atau Sentosa" } }
+  ],
+  "tax": { "label": "GST", "rate": 0.09, "included": false },
+  "emergencies": [
+    {
+      "id": "electrical",
+      "phrases": [
+        "spark", "sparks", "sparking", "burning smell", "smell burning", "smoke", "smoking", "electric shock", "short circuit", "on fire", "fire",
+        "火花", "烧焦", "冒烟", "触电", "短路", "着火",
+        "percikan api", "bau terbakar", "berasap", "renjatan elektrik", "litar pintas", "terbakar",
+        "bau gosong", "korsleting", "kesetrum", "kebakaran",
+        "தீப்பொறி", "புகை", "மின்சார அதிர்ச்சி", "தீ"
+      ],
+      "title": {
+        "en": "Possible electrical danger: safety first",
+        "zh": "可能有触电危险：安全第一",
+        "ms": "Mungkin bahaya elektrik: utamakan keselamatan",
+        "ta": "மின் ஆபத்து இருக்கலாம்: முதலில் பாதுகாப்பு",
+        "id": "Kemungkinan bahaya listrik: utamakan keselamatan"
+      },
+      "steps": [
+        {
+          "en": "Switch the aircon off at the wall switch or main breaker, only if you can reach it safely and your hands are dry.",
+          "zh": "如果能安全触及且双手干燥，请在墙上开关或总闸关闭冷气。",
+          "ms": "Matikan aircon di suis dinding atau pemutus utama, hanya jika selamat dan tangan anda kering.",
+          "ta": "பாதுகாப்பாக அணுக முடிந்தால் மட்டும், கைகள் உலர்ந்த நிலையில், சுவர் சுவிட்ச் அல்லது மெயின் பிரேக்கரில் ஏர்கானை அணைக்கவும்.",
+          "id": "Matikan AC di saklar dinding atau MCB utama, hanya jika aman dijangkau dan tangan kering."
+        },
+        {
+          "en": "Do not touch the unit, its cables or any wet area under it.",
+          "zh": "不要触碰机器、电线或下方的潮湿处。",
+          "ms": "Jangan sentuh unit, kabelnya atau kawasan basah di bawahnya.",
+          "ta": "யூனிட், அதன் கம்பிகள் அல்லது அதன் கீழுள்ள ஈரமான இடத்தைத் தொடாதீர்கள்.",
+          "id": "Jangan sentuh unit, kabelnya, atau area basah di bawahnya."
+        },
+        {
+          "en": "If you see flames or thick smoke, leave the room, close the door and call 995.",
+          "zh": "如看到火焰或浓烟，请离开房间、关上门并拨打 995。",
+          "ms": "Jika nampak api atau asap tebal, keluar dari bilik, tutup pintu dan hubungi 995.",
+          "ta": "தீ அல்லது அடர்த்தியான புகை தெரிந்தால், அறையை விட்டு வெளியேறி, கதவை மூடி 995 அழைக்கவும்.",
+          "id": "Jika ada api atau asap tebal, keluar ruangan, tutup pintu, dan telepon 995."
+        }
+      ],
+      "contacts": [
+        { "label": { "en": "SCDF (fire, ambulance)", "zh": "民防部队（火警、救护车）", "ms": "SCDF (kebakaran, ambulans)", "ta": "SCDF (தீ, ஆம்புலன்ஸ்)", "id": "SCDF (kebakaran, ambulans)" }, "phone": "995" }
+      ]
+    }
+  ],
+  "widget": {
+    "launcher": { "en": "Price in 30 seconds", "zh": "30 秒报价", "ms": "Harga dalam 30 saat", "ta": "30 நொடியில் விலை", "id": "Harga dalam 30 detik" },
+    "greeting": {
+      "en": "Hi! I'm Leuenaar Labs Aircon's AI assistant. Tell me what's wrong with your aircon, or get a price in about 30 seconds.",
+      "zh": "您好！我是 Leuenaar Labs Aircon 的 AI 助理。告诉我冷气出了什么问题，或在约 30 秒内获取报价。",
+      "ms": "Hai! Saya pembantu AI Leuenaar Labs Aircon. Beritahu saya masalah aircon anda, atau dapatkan harga dalam kira-kira 30 saat.",
+      "ta": "வணக்கம்! நான் Leuenaar Labs Aircon-இன் AI உதவியாளர். உங்கள் ஏர்கானில் என்ன பிரச்சினை என்று சொல்லுங்கள், அல்லது சுமார் 30 நொடியில் விலை அறியுங்கள்.",
+      "id": "Halo! Saya asisten AI Leuenaar Labs Aircon. Ceritakan masalah AC Anda, atau cek harga dalam sekitar 30 detik."
+    },
+    "nudge": {
+      "text": {
+        "en": "Aircon leaking or not cold? I can tell you the likely fix and the price.",
+        "zh": "冷气漏水或不冷？我可以告诉您可能的解决方法和价格。",
+        "ms": "Aircon bocor atau tidak sejuk? Saya boleh beritahu cara baiki dan harganya.",
+        "ta": "ஏர்கான் கசிகிறதா அல்லது குளிரவில்லையா? சாத்தியமான தீர்வையும் விலையையும் சொல்கிறேன்.",
+        "id": "AC bocor atau kurang dingin? Saya bisa kasih tahu kemungkinan solusi dan harganya."
+      },
+      "delaySeconds": 8
+    },
+    "position": "right",
+    "showPoweredBy": true
+  },
+  "notify": {
+    "telegram": { "botTokenEnv": "AIRCON_TELEGRAM_BOT_TOKEN", "chatIdEnv": "AIRCON_TELEGRAM_CHAT_ID" },
+    "email": { "toEnv": "AIRCON_NOTIFY_EMAIL" },
+    "webhook": { "urlEnv": "AIRCON_WEBHOOK_URL", "secretEnv": "AIRCON_WEBHOOK_SECRET" }
+  },
+  "allowedOrigins": [],
+  "admin": { "tokenEnv": "AIRCON_ADMIN_TOKEN" },
+  "retentionDays": 1
+}

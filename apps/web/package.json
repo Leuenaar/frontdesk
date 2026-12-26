@@ -1,0 +1,24 @@
+{
+  "name": "@frontdesk/web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit -p tsconfig.json && vite build && vite build -c vite.widget.config.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node --import tsx --test \"src/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@frontdesk/core": "*",
+    "@types/three": "^0.169.0",
+    "preact": "^10.26.0",
+    "three": "^0.169.0"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.0",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "vite": "^6.4.4"
+  }
+}

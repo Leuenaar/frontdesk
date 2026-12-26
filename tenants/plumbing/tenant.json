@@ -1,0 +1,313 @@
+{
+  "slug": "plumbing",
+  "name": "Leuenaar Labs Plumbing",
+  "refPrefix": "LP",
+  "vertical": "plumbing",
+  "demo": true,
+  "locale": {
+    "timezone": "Asia/Singapore",
+    "currency": "SGD",
+    "currencySymbol": "S$",
+    "defaultLang": "en",
+    "languages": ["en", "zh", "ms", "ta", "id"],
+    "phonePrefix": "+65"
+  },
+  "brand": {
+    "color": "#1F5FBF",
+    "ink": "#0D1526",
+    "initials": "LP",
+    "tagline": {
+      "en": "Licensed plumbers for chokes, leaks and water heaters",
+      "zh": "持牌水喉工：疏通、漏水、热水器",
+      "ms": "Tukang paip berlesen untuk sumbatan, kebocoran dan pemanas air",
+      "ta": "அடைப்பு, கசிவு, வாட்டர் ஹீட்டருக்கு உரிமம் பெற்ற பிளம்பர்கள்",
+      "id": "Tukang ledeng berlisensi untuk mampet, bocor, dan water heater"
+    }
+  },
+  "contact": {
+    "whatsapp": "6500000000",
+    "phone": "+65 0000 0000",
+    "email": "hello@example.com",
+    "area": { "en": "All of Singapore", "zh": "新加坡全岛", "ms": "Seluruh Singapura", "ta": "சிங்கப்பூர் முழுவதும்", "id": "Seluruh Singapura" }
+  },
+  "links": { "website": "/demo/plumbing", "prices": "/demo/plumbing#prices" },
+  "hours": {
+    "mon": [["08:00", "22:00"]],
+    "tue": [["08:00", "22:00"]],
+    "wed": [["08:00", "22:00"]],
+    "thu": [["08:00", "22:00"]],
+    "fri": [["08:00", "22:00"]],
+    "sat": [["08:00", "22:00"]],
+    "sun": [["09:00", "18:00"]]
+  },
+  "replyPromise": {
+    "en": "A plumber calls or messages you within 20 minutes during opening hours.",
+    "zh": "营业时间内，水喉工会在 20 分钟内致电或发信息给您。",
+    "ms": "Tukang paip menghubungi anda dalam 20 minit semasa waktu operasi.",
+    "ta": "திறந்திருக்கும் நேரத்தில் 20 நிமிடங்களுக்குள் பிளம்பர் உங்களைத் தொடர்புகொள்வார்.",
+    "id": "Tukang ledeng menghubungi Anda dalam 20 menit selama jam operasional."
+  },
+  "trust": [
+    { "en": "PUB-licensed plumbers", "zh": "公用事业局持牌水喉工", "ms": "Tukang paip berlesen PUB", "ta": "PUB உரிமம் பெற்ற பிளம்பர்கள்", "id": "Tukang ledeng berlisensi PUB" },
+    { "en": "Prices include GST", "zh": "价格已含消费税", "ms": "Harga termasuk GST", "ta": "விலையில் GST உட்பட", "id": "Harga sudah termasuk GST" },
+    { "en": "30-day workmanship warranty", "zh": "30 天施工保修", "ms": "Waranti kerja 30 hari", "ta": "30 நாள் வேலை உத்தரவாதம்", "id": "Garansi pengerjaan 30 hari" }
+  ],
+  "services": [
+    {
+      "id": "choke",
+      "name": { "en": "Choke clearing", "zh": "疏通堵塞", "ms": "Buang sumbatan", "ta": "அடைப்பு நீக்கம்", "id": "Atasi saluran mampet" },
+      "description": {
+        "en": "Sink, toilet bowl, floor trap or basin. Price per choke point.",
+        "zh": "洗碗盆、马桶、地漏或洗手盆。按每个堵塞点计价。",
+        "ms": "Sinki, mangkuk tandas, perangkap lantai atau besen. Harga setiap titik sumbatan.",
+        "ta": "சிங்க், கழிப்பறை, தரை வடிகால் அல்லது பேசின். ஒவ்வொரு அடைப்புக்கும் விலை.",
+        "id": "Wastafel, kloset, floor drain, atau bak cuci. Harga per titik mampet."
+      },
+      "pricing": { "type": "per_unit", "tiers": [{ "from": 1, "price": 90 }, { "from": 2, "price": 75 }] },
+      "quantity": {
+        "question": { "en": "How many places are choked?", "zh": "有几处堵塞？", "ms": "Berapa tempat yang tersumbat?", "ta": "எத்தனை இடங்களில் அடைப்பு?", "id": "Berapa titik yang mampet?" },
+        "unit": { "en": "points", "zh": "处", "ms": "titik", "ta": "இடங்கள்", "id": "titik" },
+        "per": { "en": "point", "zh": "处", "ms": "titik", "ta": "இடம்", "id": "titik" },
+        "max": 6,
+        "presets": [1, 2, 3]
+      },
+      "durationMins": 45,
+      "popular": true
+    },
+    {
+      "id": "leak_check",
+      "name": { "en": "Leak detection visit", "zh": "上门查漏", "ms": "Lawatan kesan kebocoran", "ta": "கசிவு கண்டறிதல் வருகை", "id": "Kunjungan cek kebocoran" },
+      "description": {
+        "en": "We find where the water is coming from and quote the fix on the spot.",
+        "zh": "找出漏水来源，并现场报价维修。",
+        "ms": "Kami cari punca air dan beri harga pembaikan di lokasi.",
+        "ta": "தண்ணீர் எங்கிருந்து வருகிறது என்று கண்டறிந்து, இடத்திலேயே விலை சொல்வோம்.",
+        "id": "Kami cari sumber air dan beri harga perbaikan di tempat."
+      },
+      "pricing": {
+        "type": "inspection",
+        "fee": 80,
+        "waivedIfProceed": true,
+        "note": {
+          "en": "The visit fee is waived if you go ahead with the repair.",
+          "zh": "如果您决定维修，上门费全免。",
+          "ms": "Caj lawatan dikecualikan jika anda meneruskan pembaikan.",
+          "ta": "பழுதுபார்ப்பைத் தொடர்ந்தால் வருகைக் கட்டணம் தள்ளுபடி.",
+          "id": "Biaya kunjungan digratiskan jika Anda lanjut perbaikan."
+        }
+      },
+      "durationMins": 60
+    },
+    {
+      "id": "tap",
+      "name": { "en": "Tap or mixer replacement", "zh": "更换水龙头或混水阀", "ms": "Tukar paip air atau mixer", "ta": "குழாய் அல்லது மிக்ஸர் மாற்றம்", "id": "Ganti keran atau mixer" },
+      "description": {
+        "en": "Labour to remove the old tap and fit yours or ours. Parts are extra if we supply them.",
+        "zh": "拆除旧龙头并安装您或我们提供的新龙头的人工费。由我们供货则另计零件费。",
+        "ms": "Upah tanggal paip lama dan pasang yang baharu. Alat ganti dikenakan caj jika kami bekalkan.",
+        "ta": "பழைய குழாயை அகற்றி புதியதைப் பொருத்தும் கூலி. நாங்கள் வழங்கினால் பாகங்களுக்குத் தனிக் கட்டணம்.",
+        "id": "Ongkos bongkar keran lama dan pasang yang baru. Suku cadang dari kami dihitung terpisah."
+      },
+      "pricing": { "type": "per_unit", "tiers": [{ "from": 1, "price": 60 }, { "from": 3, "price": 50 }] },
+      "quantity": {
+        "question": { "en": "How many taps?", "zh": "几个水龙头？", "ms": "Berapa paip air?", "ta": "எத்தனை குழாய்கள்?", "id": "Berapa keran?" },
+        "unit": { "en": "taps", "zh": "个", "ms": "paip", "ta": "குழாய்கள்", "id": "keran" },
+        "per": { "en": "tap", "zh": "个", "ms": "paip", "ta": "குழாய்", "id": "keran" },
+        "max": 10,
+        "presets": [1, 2, 3, 4]
+      },
+      "durationMins": 30
+    },
+    {
+      "id": "water_heater",
+      "name": { "en": "Water heater installation", "zh": "安装热水器", "ms": "Pemasangan pemanas air", "ta": "வாட்டர் ஹீட்டர் பொருத்துதல்", "id": "Pasang water heater" },
+      "description": {
+        "en": "Storage or instant heater, including removal of the old one.",
+        "zh": "储水式或即热式热水器，包括拆除旧机。",
+        "ms": "Pemanas simpanan atau segera, termasuk tanggal yang lama.",
+        "ta": "சேமிப்பு அல்லது உடனடி ஹீட்டர், பழையதை அகற்றுவது உட்பட.",
+        "id": "Water heater tabung atau instan, termasuk bongkar yang lama."
+      },
+      "pricing": {
+        "type": "from",
+        "price": 150,
+        "note": {
+          "en": "Labour only; the heater model and pipe changes set the final price.",
+          "zh": "仅人工费；热水器型号和水管改动决定最终价格。",
+          "ms": "Upah sahaja; model pemanas dan perubahan paip menentukan harga akhir.",
+          "ta": "கூலி மட்டும்; ஹீட்டர் மாடல் மற்றும் குழாய் மாற்றம் இறுதி விலையை நிர்ணயிக்கும்.",
+          "id": "Ongkos saja; model heater dan perubahan pipa menentukan harga akhir."
+        }
+      },
+      "durationMins": 120
+    },
+    {
+      "id": "toilet",
+      "name": { "en": "Toilet bowl replacement", "zh": "更换马桶", "ms": "Tukar mangkuk tandas", "ta": "கழிப்பறைக் கோப்பை மாற்றம்", "id": "Ganti kloset" },
+      "description": {
+        "en": "Remove and dispose of the old bowl and fit a new one.",
+        "zh": "拆除并处理旧马桶，安装新马桶。",
+        "ms": "Tanggal dan buang mangkuk lama, pasang yang baharu.",
+        "ta": "பழைய கோப்பையை அகற்றி அப்புறப்படுத்தி, புதியதைப் பொருத்துதல்.",
+        "id": "Bongkar dan buang kloset lama, pasang yang baru."
+      },
+      "pricing": { "type": "fixed", "price": 280 },
+      "durationMins": 150
+    }
+  ],
+  "issues": [
+    {
+      "id": "choked",
+      "label": { "en": "Choked sink or toilet", "zh": "水槽或马桶堵塞", "ms": "Sinki atau tandas tersumbat", "ta": "சிங்க் அல்லது கழிப்பறை அடைப்பு", "id": "Wastafel atau kloset mampet" },
+      "likely": {
+        "en": "grease, hair or an object stuck in the pipe or trap.",
+        "zh": "油脂、头发或异物卡在水管或存水弯里。",
+        "ms": "minyak, rambut atau objek tersekat dalam paip.",
+        "ta": "குழாயில் கிரீஸ், முடி அல்லது பொருள் சிக்கியிருக்கும்.",
+        "id": "lemak, rambut, atau benda yang tersangkut di pipa."
+      },
+      "recommend": ["choke"],
+      "urgent": true
+    },
+    {
+      "id": "leak",
+      "label": { "en": "Leak or water stain", "zh": "漏水或水渍", "ms": "Bocor atau kesan air", "ta": "கசிவு அல்லது நீர்க் கறை", "id": "Bocor atau noda air" },
+      "likely": {
+        "en": "a worn seal, a cracked pipe, or a leak from the unit above.",
+        "zh": "密封件老化、水管裂缝，或楼上单位渗漏。",
+        "ms": "pengedap haus, paip retak, atau kebocoran dari unit di atas.",
+        "ta": "தேய்ந்த சீல், விரிசல் குழாய், அல்லது மேல் வீட்டிலிருந்து கசிவு.",
+        "id": "seal aus, pipa retak, atau rembesan dari unit di atas."
+      },
+      "recommend": ["leak_check"]
+    },
+    {
+      "id": "flooding",
+      "label": { "en": "Burst pipe or flooding", "zh": "爆管或淹水", "ms": "Paip pecah atau banjir", "ta": "குழாய் வெடிப்பு அல்லது வெள்ளம்", "id": "Pipa pecah atau banjir" },
+      "likely": {
+        "en": "a burst pipe or failed fitting. Turn off the main water valve first.",
+        "zh": "水管爆裂或接头失效。请先关闭总水阀。",
+        "ms": "paip pecah atau sambungan rosak. Tutup injap air utama dahulu.",
+        "ta": "குழாய் வெடிப்பு அல்லது இணைப்பு பழுது. முதலில் பிரதான நீர் வால்வை மூடுங்கள்.",
+        "id": "pipa pecah atau sambungan rusak. Tutup katup air utama dulu."
+      },
+      "recommend": ["leak_check"],
+      "emergency": "flood",
+      "urgent": true
+    },
+    {
+      "id": "no_hot_water",
+      "label": { "en": "No hot water", "zh": "没有热水", "ms": "Tiada air panas", "ta": "சூடான நீர் இல்லை", "id": "Air panas tidak keluar" },
+      "likely": {
+        "en": "a tripped heater, a failed element, or an old heater that needs replacing.",
+        "zh": "热水器跳闸、发热管损坏，或热水器老化需更换。",
+        "ms": "pemanas terpelantik, elemen rosak, atau pemanas lama yang perlu ditukar.",
+        "ta": "ஹீட்டர் ட்ரிப் ஆனது, எலிமென்ட் பழுது, அல்லது மாற்ற வேண்டிய பழைய ஹீட்டர்.",
+        "id": "heater turun/trip, elemen rusak, atau heater tua yang perlu diganti."
+      },
+      "recommend": ["leak_check", "water_heater"]
+    },
+    {
+      "id": "gas_smell",
+      "label": { "en": "Smell of gas", "zh": "闻到煤气味", "ms": "Bau gas", "ta": "கேஸ் வாசனை", "id": "Bau gas" },
+      "likely": {
+        "en": "a possible gas leak. Leave the area and call the gas emergency line before anything else.",
+        "zh": "可能是煤气泄漏。请先离开现场并拨打煤气紧急热线。",
+        "ms": "mungkin kebocoran gas. Tinggalkan kawasan dan hubungi talian kecemasan gas dahulu.",
+        "ta": "கேஸ் கசிவாக இருக்கலாம். முதலில் அந்த இடத்தை விட்டு வெளியேறி கேஸ் அவசர எண்ணை அழைக்கவும்.",
+        "id": "kemungkinan kebocoran gas. Tinggalkan area dan telepon nomor darurat gas lebih dulu."
+      },
+      "recommend": ["leak_check"],
+      "emergency": "gas",
+      "urgent": true
+    }
+  ],
+  "modifiers": [
+    {
+      "id": "late",
+      "label": { "en": "After 6pm", "zh": "晚上 6 点后", "ms": "Selepas 6 petang", "ta": "மாலை 6 மணிக்குப் பின்", "id": "Setelah pukul 18.00" },
+      "kind": "flat",
+      "amount": 30,
+      "when": { "slots": ["evening"] }
+    },
+    {
+      "id": "sunday",
+      "label": { "en": "Sunday visit", "zh": "星期日上门", "ms": "Lawatan hari Ahad", "ta": "ஞாயிறு வருகை", "id": "Kunjungan hari Minggu" },
+      "kind": "flat",
+      "amount": 25,
+      "when": { "days": [0] }
+    },
+    {
+      "id": "urgent",
+      "label": { "en": "Urgent same-day visit", "zh": "当天紧急上门", "ms": "Lawatan segera hari sama", "ta": "அவசர அதே நாள் வருகை", "id": "Kunjungan darurat hari ini" },
+      "kind": "flat",
+      "amount": 40,
+      "when": { "timing": ["asap"] }
+    }
+  ],
+  "areas": [],
+  "tax": { "label": "GST", "rate": 0.09, "included": true },
+  "emergencies": [
+    {
+      "id": "flood",
+      "phrases": [
+        "burst pipe", "pipe burst", "flooding", "flooded", "water everywhere", "gushing",
+        "爆管", "水管爆", "淹水", "水浸",
+        "paip pecah", "banjir", "air melimpah",
+        "pipa pecah", "air meluap",
+        "குழாய் வெடிப்பு", "வெள்ளம்"
+      ],
+      "title": { "en": "Water is escaping: stop it first", "zh": "正在漏水：先止水", "ms": "Air sedang keluar: hentikan dahulu", "ta": "தண்ணீர் வெளியேறுகிறது: முதலில் நிறுத்துங்கள்", "id": "Air terus keluar: hentikan dulu" },
+      "steps": [
+        { "en": "Turn off the main water valve. In most HDB flats it is near the water meter outside the main door.", "zh": "关闭总水阀。大多数组屋的总水阀在大门外的水表旁。", "ms": "Tutup injap air utama. Di kebanyakan flat HDB ia berhampiran meter air di luar pintu utama.", "ta": "பிரதான நீர் வால்வை மூடுங்கள். பெரும்பாலான HDB வீடுகளில் அது முன் கதவுக்கு வெளியே நீர் மீட்டர் அருகில் இருக்கும்.", "id": "Tutup katup air utama. Di kebanyakan flat HDB letaknya dekat meteran air di luar pintu utama." },
+        { "en": "If water is near sockets or appliances, switch off the power at the main breaker if it is safe to do so.", "zh": "如果水接近插座或电器，在安全的情况下关闭总电闸。", "ms": "Jika air dekat soket atau perkakas, matikan kuasa di pemutus utama jika selamat.", "ta": "சாக்கெட்டுகள் அல்லது சாதனங்கள் அருகில் தண்ணீர் இருந்தால், பாதுகாப்பாக இருந்தால் மெயின் பிரேக்கரில் மின்சாரத்தை அணைக்கவும்.", "id": "Jika air dekat stopkontak atau peralatan listrik, matikan listrik di MCB utama bila aman." },
+        { "en": "Move valuables away and take photos for your insurer.", "zh": "移开贵重物品，并拍照留作保险用途。", "ms": "Alihkan barang berharga dan ambil gambar untuk insurans.", "ta": "மதிப்புள்ள பொருட்களை அகற்றி, காப்பீட்டுக்காகப் புகைப்படம் எடுங்கள்.", "id": "Pindahkan barang berharga dan ambil foto untuk asuransi." }
+      ],
+      "contacts": [
+        { "label": { "en": "PUB water service", "zh": "公用事业局供水服务", "ms": "Perkhidmatan air PUB", "ta": "PUB நீர் சேவை", "id": "Layanan air PUB" }, "phone": "1800 2255 782" }
+      ]
+    },
+    {
+      "id": "gas",
+      "phrases": ["gas leak", "smell gas", "smell of gas", "gas smell", "煤气味", "煤气泄漏", "bau gas", "kebocoran gas", "gas bocor", "கேஸ் கசிவு", "கேஸ் வாசனை"],
+      "title": { "en": "Possible gas leak: leave and call", "zh": "可能煤气泄漏：离开并报警", "ms": "Mungkin kebocoran gas: keluar dan hubungi", "ta": "கேஸ் கசிவு இருக்கலாம்: வெளியேறி அழைக்கவும்", "id": "Kemungkinan bocor gas: keluar dan telepon" },
+      "steps": [
+        { "en": "Do not switch lights or appliances on or off, and do not use a lighter.", "zh": "不要开关电灯或电器，也不要使用打火机。", "ms": "Jangan hidupkan atau matikan lampu atau perkakas, dan jangan guna pemetik api.", "ta": "விளக்குகள் அல்லது சாதனங்களை ஆன்/ஆஃப் செய்யாதீர்கள், லைட்டர் பயன்படுத்தாதீர்கள்.", "id": "Jangan menyalakan atau mematikan lampu atau alat listrik, dan jangan pakai korek api." },
+        { "en": "Open the windows and leave the flat.", "zh": "打开窗户，离开住所。", "ms": "Buka tingkap dan keluar dari rumah.", "ta": "ஜன்னல்களைத் திறந்து வீட்டை விட்டு வெளியேறுங்கள்.", "id": "Buka jendela dan keluar dari rumah." },
+        { "en": "From outside, call the gas emergency line. Call 995 if anyone feels unwell.", "zh": "到室外后拨打煤气紧急热线。如有人身体不适，请拨打 995。", "ms": "Dari luar, hubungi talian kecemasan gas. Hubungi 995 jika ada yang tidak sihat.", "ta": "வெளியே சென்று கேஸ் அவசர எண்ணை அழைக்கவும். யாருக்காவது உடல்நலக் குறைவு இருந்தால் 995 அழைக்கவும்.", "id": "Dari luar, telepon nomor darurat gas. Telepon 995 jika ada yang merasa tidak enak badan." }
+      ],
+      "contacts": [
+        { "label": { "en": "Gas emergency line", "zh": "煤气紧急热线", "ms": "Talian kecemasan gas", "ta": "கேஸ் அவசர எண்", "id": "Nomor darurat gas" }, "phone": "1800 752 1800" },
+        { "label": { "en": "SCDF (fire, ambulance)", "zh": "民防部队（火警、救护车）", "ms": "SCDF (kebakaran, ambulans)", "ta": "SCDF (தீ, ஆம்புலன்ஸ்)", "id": "SCDF (kebakaran, ambulans)" }, "phone": "995" }
+      ]
+    }
+  ],
+  "widget": {
+    "launcher": { "en": "Plumber price now", "zh": "立即报价", "ms": "Harga tukang paip", "ta": "இப்போதே விலை", "id": "Cek harga tukang" },
+    "greeting": {
+      "en": "Hi! I'm Leuenaar Labs Plumbing's AI assistant. Choked, leaking or no hot water? Tell me what's happening and I'll price it.",
+      "zh": "您好！我是 Leuenaar Labs Plumbing 的 AI 助理。堵塞、漏水或没有热水？告诉我情况，我来报价。",
+      "ms": "Hai! Saya pembantu AI Leuenaar Labs Plumbing. Tersumbat, bocor atau tiada air panas? Beritahu saya dan saya beri harga.",
+      "ta": "வணக்கம்! நான் Leuenaar Labs Plumbing-இன் AI உதவியாளர். அடைப்பு, கசிவு அல்லது சூடான நீர் இல்லையா? சொல்லுங்கள், விலை சொல்கிறேன்.",
+      "id": "Halo! Saya asisten AI Leuenaar Labs Plumbing. Mampet, bocor, atau air panas mati? Ceritakan, nanti saya hitungkan harganya."
+    },
+    "nudge": {
+      "text": {
+        "en": "Something choked or leaking? Get the price before anyone comes.",
+        "zh": "有堵塞或漏水？上门前先知道价格。",
+        "ms": "Ada yang tersumbat atau bocor? Ketahui harga sebelum sesiapa datang.",
+        "ta": "அடைப்பு அல்லது கசிவா? யாரும் வருவதற்கு முன் விலையை அறியுங்கள்.",
+        "id": "Ada yang mampet atau bocor? Ketahui harganya sebelum tukang datang."
+      },
+      "delaySeconds": 8
+    },
+    "position": "right",
+    "showPoweredBy": true
+  },
+  "notify": {
+    "telegram": { "botTokenEnv": "PLUMBING_TELEGRAM_BOT_TOKEN", "chatIdEnv": "PLUMBING_TELEGRAM_CHAT_ID" }
+  },
+  "allowedOrigins": [],
+  "admin": { "tokenEnv": "PLUMBING_ADMIN_TOKEN" },
+  "retentionDays": 1
+}

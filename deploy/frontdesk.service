@@ -1,0 +1,24 @@
+# systemd unit for Frontdesk. Copy to /etc/systemd/system/frontdesk.service
+[Unit]
+Description=Frontdesk AI front desk
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=frontdesk
+Group=frontdesk
+WorkingDirectory=/opt/frontdesk/app/apps/server
+Environment=NODE_ENV=production
+Environment=FRONTDESK_ENV=/opt/frontdesk/.env
+ExecStart=/usr/local/bin/node --import tsx src/server.ts
+Restart=on-failure
+RestartSec=5
+# Hardening: the service can only write to its data folder.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/frontdesk/app/data
+
+[Install]
+WantedBy=multi-user.target
