@@ -4,10 +4,8 @@ import { useState } from "preact/hooks";
 import type { ContactInput } from "./api";
 import { IconAlert, IconCheck, IconLink, IconMessage, IconMinus, IconPhone, IconPlus } from "./icons";
 
-// Shared props
 export interface BlockProps {
   lang: Lang;
-  /** Only the newest reply's buttons can be used; older ones stay visible but inactive. */
   active: boolean;
   business: string;
   onAction: (action: Action, label: string) => void;
@@ -16,7 +14,6 @@ export interface BlockProps {
   resolve: (url: string) => string;
 }
 
-// Text
 function Paragraphs({ text }: { text: string }) {
   return (
     <>
@@ -27,7 +24,6 @@ function Paragraphs({ text }: { text: string }) {
   );
 }
 
-// Choices
 function ChoiceButton({ c, p, layout }: { c: Choice; p: BlockProps; layout: "grid" | "list" | "pills" }) {
   return (
     <button
@@ -56,7 +52,6 @@ function Choices({ b, p }: { b: Extract<Block, { type: "choices" }>; p: BlockPro
   );
 }
 
-// Quantity
 function Qty({ b, p }: { b: Extract<Block, { type: "qty" }>; p: BlockProps }) {
   const [custom, setCustom] = useState(false);
   const [n, setN] = useState(Math.min(b.max, (b.presets[b.presets.length - 1] ?? 1) + 1));
@@ -106,7 +101,6 @@ function Qty({ b, p }: { b: Extract<Block, { type: "qty" }>; p: BlockProps }) {
   );
 }
 
-// Date
 function DatePick({ b, p }: { b: Extract<Block, { type: "date" }>; p: BlockProps }) {
   const [value, setValue] = useState(b.min);
   return (
@@ -124,7 +118,6 @@ function DatePick({ b, p }: { b: Extract<Block, { type: "date" }>; p: BlockProps
   );
 }
 
-// Estimate (a job ticket)
 function Estimate({ b, p }: { b: Extract<Block, { type: "estimate" }>; p: BlockProps }) {
   const f = b.formatted;
   return (
@@ -179,7 +172,6 @@ function Estimate({ b, p }: { b: Extract<Block, { type: "estimate" }>; p: BlockP
   );
 }
 
-// Contact form
 function Contact({ b, p }: { b: Extract<Block, { type: "contact" }>; p: BlockProps }) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -263,7 +255,6 @@ function Contact({ b, p }: { b: Extract<Block, { type: "contact" }>; p: BlockPro
           + {L("contact_more")}
         </button>
       )}
-      {/* People never see or fill this field; simple bots do. */}
       <input class="fd-trap" tabIndex={-1} autoComplete="off" aria-hidden="true" name="website" value={trap} onInput={(e) => setTrap((e.target as HTMLInputElement).value)} />
       <label class="fd-consent">
         <input type="checkbox" checked={consent} onChange={(e) => setConsent((e.target as HTMLInputElement).checked)} aria-invalid={!!errors.consent} />
@@ -278,7 +269,6 @@ function Contact({ b, p }: { b: Extract<Block, { type: "contact" }>; p: BlockPro
   );
 }
 
-// Request sent
 function Job({ b, p }: { b: Extract<Block, { type: "job" }>; p: BlockProps }) {
   return (
     <section class="fd-ticket fd-ticket--done" aria-label={b.title}>
@@ -313,7 +303,6 @@ function Job({ b, p }: { b: Extract<Block, { type: "job" }>; p: BlockProps }) {
   );
 }
 
-// Emergency
 function Emergency({ b, p }: { b: Extract<Block, { type: "emergency" }>; p: BlockProps }) {
   return (
     <section class="fd-sos" role="alert">
@@ -347,7 +336,6 @@ function Emergency({ b, p }: { b: Extract<Block, { type: "emergency" }>; p: Bloc
   );
 }
 
-// Sources and WhatsApp
 function Sources({ b, p }: { b: Extract<Block, { type: "sources" }>; p: BlockProps }) {
   return (
     <div class="fd-sources">
@@ -374,7 +362,6 @@ function Handoff({ b, p }: { b: Extract<Block, { type: "handoff" }>; p: BlockPro
   );
 }
 
-// Picking the renderer
 export function BlockView({ block, p }: { block: Block; p: BlockProps }) {
   switch (block.type) {
     case "text":
@@ -402,6 +389,6 @@ export function BlockView({ block, p }: { block: Block; p: BlockProps }) {
     case "handoff":
       return <Handoff b={block} p={p} />;
     case "progress":
-      return null; // shown in the header
+      return null;
   }
 }

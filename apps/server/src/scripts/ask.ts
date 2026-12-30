@@ -2,7 +2,6 @@ import { randomUUID } from "node:crypto";
 import { handleChat } from "../chat";
 import { setup } from "./cli";
 
-// Send and print
 const [slug, ...words] = process.argv.slice(2);
 const message = words.join(" ").trim();
 if (!slug || !message) {

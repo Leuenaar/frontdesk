@@ -30,10 +30,8 @@ import type { Store } from "./store/types";
 import { maskPersonal } from "./store/types";
 import type { LoadedTenant } from "./tenants";
 
-// Dependencies
 export interface ChatDeps {
   brain: Brain;
-  /** Used when the AI brain fails, so the visitor still gets a useful reply. */
   fallbackBrain: Brain;
   store: Store;
   limiter: Limiter;
@@ -41,8 +39,6 @@ export interface ChatDeps {
   log?: (message: string) => void;
 }
 
-// Small helpers
-/** "left" is filled in by handleChat, which knows the business. */
 const reply = (kind: ReplyKind, lang: Lang, blocks: Block[], intake: Intake): ChatReply => ({ kind, lang, blocks, intake, left: 0 });
 
 export function startChoices(tenant: Tenant, lang: Lang): Choice[] {
@@ -71,13 +67,11 @@ function followUps(tenant: Tenant, lang: Lang, intake: Intake): Block {
   return { type: "choices", layout: "pills", options };
 }
 
-/** "Got it: Chemical wash × 2 units, Tomorrow." from what the visitor's message filled in. */
 function understoodText(tenant: Tenant, before: Intake, after: Intake, lang: Lang): string | undefined {
   const rows = summaryRows(tenant, after, lang).filter((r) => !summaryRows(tenant, before, lang).some((b) => b.value === r.value));
   return rows.length ? t(lang, "understood", { summary: rows.map((r) => r.value).join(", ") }) : undefined;
 }
 
-// Tapped buttons (no AI)
 function handleAction(tenant: Tenant, intake: Intake, action: Action, lang: Lang, now: Date): ChatReply {
   if (action.type === "human") return reply("handoff", lang, [handoffBlock(tenant, lang, intake)], intake);
   if (action.type === "start" && action.flow === "question") {
@@ -95,7 +89,6 @@ function handleAction(tenant: Tenant, intake: Intake, action: Action, lang: Lang
   if (action.type === "restart") {
     return reply("flow", lang, [{ type: "text", text: pick(tenant.widget.greeting, lang) }, { type: "choices", layout: "grid", options: startChoices(tenant, lang) }], next);
   }
-  // A problem that can be dangerous shows the safety card before anything else.
   if (action.type === "set" && action.field === "issue") {
     const issue = tenant.issues.find((i) => i.id === next.issue);
     const emergency = issue?.emergency ? tenant.emergencies.find((e) => e.id === issue.emergency) : undefined;
@@ -105,14 +98,12 @@ function handleAction(tenant: Tenant, intake: Intake, action: Action, lang: Lang
   return reply("flow", lang, blocks, next);
 }
 
-/** Inside the booking flow the safety card does not need its own "book" button. */
 function withoutBookAction(block: Block): Block {
   if (block.type !== "emergency") return block;
   const { action: _drop, ...rest } = block;
   return rest;
 }
 
-// Emergencies
 function quickLang(message: string, fallback: Lang): Lang {
   if (/[㐀-鿿]/.test(message)) return "zh";
   if (/[஀-௿]/.test(message)) return "ta";
@@ -126,7 +117,6 @@ function emergencyReply(tenant: Tenant, e: Emergency | undefined, lang: Lang, in
   return reply("emergency", lang, blocks, intake);
 }
 
-// Typed messages
 async function handleMessage(deps: ChatDeps, loaded: LoadedTenant, req: ChatRequest, intake: Intake, uiLang: Lang, now: Date): Promise<ChatReply> {
   const { tenant } = loaded;
   const message = req.message!;
@@ -165,7 +155,6 @@ async function handleMessage(deps: ChatDeps, loaded: LoadedTenant, req: ChatRequ
 
 function bookingFromMessage(tenant: Tenant, intake: Intake, u: Understanding, lang: Lang, now: Date): ChatReply {
   const hasSlots = Object.keys(u.slots).length > 0;
-  // A new request starts a fresh booking unless the message only adds details to the current one.
   let next: Intake = intake.flow && intake.flow !== "question" && !u.slots.service && !u.slots.issue ? { ...intake, stage: "collect" } : {};
   if (!next.flow) next = applyAction(tenant, {}, { type: "start", flow: u.intent === "problem" || (u.slots.issue && !u.slots.service) ? "problem" : u.intent === "book" ? "book" : "price" }, now);
   const order: Array<keyof Slots> = ["issue", "service", "qty", "when", "slot", "area"];
@@ -175,7 +164,7 @@ function bookingFromMessage(tenant: Tenant, intake: Intake, u: Understanding, la
     try {
       next = applyAction(tenant, next, { type: "set", field, value }, now);
     } catch (e) {
-      if (!(e instanceof IntakeError)) throw e; // a value that does not fit (too many units) is simply asked again
+      if (!(e instanceof IntakeError)) throw e;
     }
   }
   const blocks: Block[] = [];
@@ -188,7 +177,6 @@ function bookingFromMessage(tenant: Tenant, intake: Intake, u: Understanding, la
   return reply("flow", lang, blocks, next);
 }
 
-// Answers from the business's pages
 async function answerQuestion(deps: ChatDeps, loaded: LoadedTenant, req: ChatRequest, intake: Intake, u: Understanding, lang: Lang): Promise<ChatReply> {
   const { tenant, knowledge } = loaded;
   const message = req.message!;
@@ -225,7 +213,6 @@ async function logUnanswered(deps: ChatDeps, tenant: Tenant, message: string, re
   }
 }
 
-// Main function
 export async function handleChat(deps: ChatDeps, loaded: LoadedTenant, req: ChatRequest, address: string | undefined): Promise<{ status: number; reply: ChatReply }> {
   const { tenant } = loaded;
   const result = await handleChatInner(deps, loaded, req, address);
@@ -245,7 +232,6 @@ async function handleChatInner(deps: ChatDeps, loaded: LoadedTenant, req: ChatRe
     return { status: 200, reply: handleAction(tenant, intake, req.action, uiLang, now) };
   }
 
-  // Danger first: matched by fixed phrases, answered by fixed text, never blocked by the limits.
   const danger = matchEmergency(tenant, req.message!);
   if (danger) {
     deps.limiter.admit(`${tenant.slug}:${address ?? "unknown"}`, "emergency");

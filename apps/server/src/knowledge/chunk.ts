@@ -1,10 +1,7 @@
 import { formatMoney, pick, priceTag, toCents, type Tenant } from "@frontdesk/core";
 
-// Chunk shape
 export interface Chunk {
-  /** Stable id the model cites, e.g. "faq#how-often-should-i-service-my-aircon". */
   id: string;
-  /** Page and section, shown as the source title. */
   title: string;
   url: string;
   text: string;
@@ -19,7 +16,6 @@ export const slugify = (s: string) =>
     .replace(/^-+|-+$/g, "")
     .slice(0, 60) || "section";
 
-// Frontmatter
 export function parseFrontmatter(md: string): { meta: Record<string, string>; body: string } {
   const m = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/.exec(md);
   if (!m) return { meta: {}, body: md };
@@ -31,13 +27,11 @@ export function parseFrontmatter(md: string): { meta: Record<string, string>; bo
   return { meta, body: md.slice(m[0].length) };
 }
 
-/** A url ending in "#..." gets one anchor per section; any other url is used as it is. */
 function sectionUrl(base: string, heading: string): string {
   const hash = base.indexOf("#");
   return hash >= 0 ? `${base.slice(0, hash)}#${slugify(heading)}` : base;
 }
 
-// Splitting by ## headings
 export const MAX_CHARS = 1200;
 
 export function chunkMarkdown(fileId: string, md: string, fallbackUrl: string): Chunk[] {
@@ -80,7 +74,6 @@ function splitLong(text: string): string[] {
   return out;
 }
 
-// Price list chunks, written from the config
 export function priceChunks(tenant: Tenant): Chunk[] {
   const url = tenant.links.prices ?? tenant.links.website ?? "";
   const sym = tenant.locale.currencySymbol;
@@ -129,7 +122,6 @@ export function priceChunks(tenant: Tenant): Chunk[] {
   return chunks;
 }
 
-// Problems and fixes
 export function issueChunks(tenant: Tenant): Chunk[] {
   return tenant.issues.map((i) => ({
     id: `problems#${i.id}`,

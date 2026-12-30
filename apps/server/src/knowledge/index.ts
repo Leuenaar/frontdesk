@@ -5,7 +5,6 @@ import type { Tenant } from "@frontdesk/core";
 import { cosine, type Embedder } from "@frontdesk/embed";
 import { chunkMarkdown, issueChunks, priceChunks, type Chunk } from "./chunk";
 
-// Search result
 export interface Hit {
   chunk: Chunk;
   score: number;
@@ -17,12 +16,10 @@ export interface KnowledgeIndex {
   byId(id: string): Chunk | undefined;
 }
 
-// Keyword scoring (a small BM25)
 const STOP = new Set("a an the is are do does i my me you your we our of to in on for and or it this that be can how what when with at as by from".split(" "));
 export function tokens(text: string): string[] {
   const lower = text.toLowerCase().normalize("NFKD").replace(/\p{M}/gu, "");
   const words = lower.split(/[^\p{L}\p{N}$]+/u).filter((w) => w && !STOP.has(w));
-  // Chinese has no spaces: use pairs of characters as words.
   const cjk = [...lower.matchAll(/[㐀-鿿]+/g)].flatMap((m) => {
     const s = m[0];
     return s.length === 1 ? [s] : Array.from({ length: s.length - 1 }, (_, i) => s.slice(i, i + 2));
@@ -50,7 +47,6 @@ function bm25(chunks: Chunk[]) {
   };
 }
 
-// Vector cache
 const hashOf = (s: string) => createHash("sha256").update(s).digest("hex").slice(0, 24);
 
 function readCache(file: string): Record<string, number[]> {
@@ -61,7 +57,6 @@ function readCache(file: string): Record<string, number[]> {
   }
 }
 
-// Building the index
 export function loadChunks(tenant: Tenant, tenantDir: string): Chunk[] {
   const dir = join(tenantDir, "knowledge");
   const files = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".md")).sort() : [];
@@ -78,7 +73,6 @@ export async function buildIndex(tenant: Tenant, tenantDir: string, embedder: Em
   if (missing.length) {
     const vectors = await embedder.embedPassages(missing.map((c) => `${c.title}\n${c.text}`));
     missing.forEach((c, i) => (cache[hashOf(`${c.title}\n${c.text}`)] = vectors[i]!));
-    // Keep only vectors still in use, so the file does not grow forever.
     const fresh = Object.fromEntries(keys.map((k) => [k, cache[k]!]));
     mkdirSync(cacheDir, { recursive: true });
     writeFileSync(cacheFile, JSON.stringify(fresh));
@@ -91,7 +85,6 @@ export async function buildIndex(tenant: Tenant, tenantDir: string, embedder: Em
     chunks,
     byId: (id) => byId.get(id),
 
-    // Searching and merging (RRF)
     async search(queries, topK = TOP_K) {
       const unique = [...new Set(queries.map((q) => q.trim()).filter(Boolean))];
       const fused = new Map<number, number>();

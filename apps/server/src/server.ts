@@ -6,12 +6,10 @@ import { ROOT, loadEnvFile, loadSettings } from "./settings";
 const log = (m: string) => console.log(`[frontdesk] ${m}`);
 
 async function main() {
-  // Settings
   const envFile = process.env.FRONTDESK_ENV ?? join(ROOT, ".env");
   if (loadEnvFile(envFile)) log(`settings read from ${envFile}`);
   const settings = loadSettings(process.env);
 
-  // Assemble and listen
   const started = Date.now();
   const b = await boot(settings, process.env, log);
   const app = createApp({
@@ -33,7 +31,6 @@ async function main() {
   });
 }
 
-// Startup failure
 main().catch((e) => {
   console.error(`[frontdesk] could not start: ${e instanceof Error ? e.message : String(e)}`);
   process.exit(1);

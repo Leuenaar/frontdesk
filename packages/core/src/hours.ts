@@ -2,13 +2,9 @@ import type { DayKey, Tenant } from "./schema";
 
 const DAY_KEYS: DayKey[] = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
 
-// Local time in the business's time zone
 export interface LocalTime {
-  /** 0 = Sunday ... 6 = Saturday */
   day: number;
-  /** YYYY-MM-DD */
   date: string;
-  /** Minutes since local midnight. */
   minutes: number;
 }
 
@@ -34,19 +30,15 @@ export function localTime(now: Date, timeZone: string): LocalTime {
 
 const toMinutes = (hhmm: string) => Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5));
 
-// Is the team working right now?
 export function isOpen(tenant: Pick<Tenant, "hours" | "locale">, now: Date = new Date()): boolean {
   const t = localTime(now, tenant.locale.timezone);
   const ranges = tenant.hours[DAY_KEYS[t.day]!];
   return ranges.some(([from, to]) => t.minutes >= toMinutes(from) && t.minutes < toMinutes(to));
 }
 
-// When does the team start again?
 export interface NextOpening {
-  /** 0 = Sunday ... 6 = Saturday */
   day: number;
   time: string;
-  /** 0 = later today, 1 = tomorrow, ... */
   inDays: number;
 }
 
@@ -62,13 +54,11 @@ export function nextOpening(tenant: Pick<Tenant, "hours" | "locale">, now: Date 
   return undefined;
 }
 
-/** Day of the week (0 = Sunday) of a YYYY-MM-DD date, independent of any time zone. */
 export function dayOfDate(date: string): number {
   const [y, m, d] = date.split("-").map(Number);
   return new Date(Date.UTC(y!, (m ?? 1) - 1, d ?? 1)).getUTCDay();
 }
 
-/** YYYY-MM-DD plus a number of days. */
 export function addDays(date: string, days: number): string {
   const [y, m, d] = date.split("-").map(Number);
   const next = new Date(Date.UTC(y!, (m ?? 1) - 1, (d ?? 1) + days));

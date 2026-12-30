@@ -2,7 +2,6 @@ import { LANGS, type Lang, type Tenant } from "@frontdesk/core";
 import type { Brain, Intent, Slots } from "./brain";
 import { tokens } from "../knowledge/index";
 
-// Intent keywords
 const KEYWORDS: Array<[Intent, RegExp]> = [
   ["human", /\b(human|person|real person|agent|staff|call me|call back|talk to|speak to|orang|manusia|telepon saya)\b|真人|人工|客服/i],
   ["small_talk", /^(hi|hello|hey|hai|halo|hallo|good (morning|afternoon|evening)|thanks?|thank you|terima kasih|you a bot|are you (a )?(bot|human|ai))\b|^(你好|谢谢|வணக்கம்)/i],
@@ -10,7 +9,6 @@ const KEYWORDS: Array<[Intent, RegExp]> = [
   ["price", /\b(quote|quotation|price for|cost for|how much (for|to|would)|estimate|berapa (harga|biaya)|sebut harga)\b|报价|多少钱|விலை/i],
 ];
 
-// Guessing the language
 function guessLang(message: string, uiLang: Lang): string {
   if (/[㐀-鿿]/.test(message)) return "zh";
   if (/[஀-௿]/.test(message)) return "ta";
@@ -19,10 +17,8 @@ function guessLang(message: string, uiLang: Lang): string {
   return /^[\x00-\x7F]*$/.test(message) ? "en" : uiLang;
 }
 
-// Picking ids and numbers out of the text
 const meaningful = (w: string) => w.length >= 4 || /[\u3400-\u9fff\u0B80-\u0BFF]/.test(w);
 
-/** The item whose label shares the most meaningful words with the message (in any of its languages). */
 function bestByWords<T extends { id: string }>(items: T[], labels: (x: T) => string[], text: string): { item: T; score: number } | undefined {
   const words = new Set(tokens(text).filter(meaningful));
   let best: { item: T; score: number } | undefined;
@@ -38,7 +34,6 @@ function slotsFrom(tenant: Tenant, message: string): Slots {
   const allLangs = (t: Partial<Record<Lang, string>>) => LANGS.map((l) => t[l]).filter((x): x is string => !!x);
   const issue = bestByWords(tenant.issues, (i) => allLangs(i.label), message);
   const service = bestByWords(tenant.services, (s) => allLangs(s.name), message);
-  // A named service ("general servicing") beats a problem that merely shares a word with it.
   if (service && (!issue || service.score >= issue.score)) out.service = service.item.id;
   else if (issue) out.issue = issue.item.id;
   const qty = /(\d{1,4})\s*(units?|aircons?|taps?|points?|places?|rooms?|bathrooms?|ft|feet|sq ?ft|台|处|个|unit|buah|titik)/i.exec(message);
@@ -57,7 +52,6 @@ function slotsFrom(tenant: Tenant, message: string): Slots {
   return out;
 }
 
-// The mock brain
 export function createMockBrain(): Brain {
   return {
     mode: "mock",
@@ -82,7 +76,6 @@ export function createMockBrain(): Brain {
         .sort((a, b) => b.overlap - a.overlap);
       const best = scored[0]?.h;
       if (!best || !q.size) return { found: false, text: "", used: [] };
-      // Quote the first two sentences of the best section (no generation in mock mode).
       const body = best.chunk.text.split("\n").slice(1).join(" ").trim() || best.chunk.text;
       const sentences = body.match(/[^.!?。]+[.!?。]+/g) ?? [body];
       return { found: true, text: sentences.slice(0, 2).join(" ").trim(), used: [best.chunk.id] };

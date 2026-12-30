@@ -1,6 +1,5 @@
 import "./art.css";
 
-// Aircon (wall unit, cool air, a drip at the tray)
 function Aircon() {
   return (
     <svg class="art art--aircon" viewBox="0 0 240 160" role="img" aria-label="Wall aircon unit blowing cool air">
@@ -20,7 +19,6 @@ function Aircon() {
   );
 }
 
-// Plumbing (sink trap with water running through)
 function Plumbing() {
   return (
     <svg class="art art--plumbing" viewBox="0 0 240 160" role="img" aria-label="Sink with water draining through the pipe trap">
@@ -42,7 +40,6 @@ function Plumbing() {
   );
 }
 
-// Renovation (tiles laid row by row, a tape measure)
 function Renovation() {
   const tiles = [];
   for (let r = 0; r < 3; r++) for (let c = 0; c < 6; c++) tiles.push({ x: 24 + c * 32 + (r % 2) * 8, y: 54 + r * 26, d: (r * 6 + c) * 0.12 });
@@ -63,7 +60,6 @@ function Renovation() {
   );
 }
 
-// Picker
 export function TradeArt({ vertical }: { vertical: string }) {
   if (vertical === "plumbing") return <Plumbing />;
   if (vertical === "renovation") return <Renovation />;

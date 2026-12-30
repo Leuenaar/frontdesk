@@ -1,4 +1,3 @@
-// Exports
 export * from "./text";
 export * from "./schema";
 export * from "./hours";

@@ -6,7 +6,6 @@ import { mountWidget } from "../widget/mount";
 import { TradeArt } from "./art";
 import "./product.css";
 
-// Contact and data
 const CONTACT = {
   name: "Leuenaar (Harva Heru)",
   email: "leuenaars@gmail.com",
@@ -17,7 +16,6 @@ const CONTACT = {
   site: "https://www.leuenaar.my.id/",
   siteLabel: "leuenaar.my.id",
 };
-// The widget is served by the same Frontdesk server that serves this page.
 const WIDGET_URL = `${typeof window !== "undefined" ? window.location.origin : "https://frontdesk.example.com"}/widget.js`;
 const SNIPPET = `<script src="${WIDGET_URL}" data-tenant="aircon" defer></script>`;
 const TENANT = parseTenant(aircon);
@@ -52,7 +50,6 @@ function useTenants() {
   return list;
 }
 
-// Small tools
 function useInView<T extends HTMLElement>(threshold = 0.35) {
   const ref = useRef<T>(null);
   const [seen, setSeen] = useState(false);
@@ -102,9 +99,7 @@ const hasWebGL = () => {
   }
 };
 
-// Hero with the 3D night and the live widget
 function Clock() {
-  // The story clock starts at 23:47 Singapore time and runs in real seconds.
   const [s, setS] = useState(0);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -265,7 +260,6 @@ function Hero() {
   );
 }
 
-// The same enquiry, two ways
 function Night() {
   const [ref, seen] = useInView<HTMLDivElement>(0.4);
   return (
@@ -321,7 +315,6 @@ function Night() {
   );
 }
 
-// What the customer does
 function Flow() {
   return (
     <section class="wrap section" id="how">
@@ -377,7 +370,6 @@ function Flow() {
   );
 }
 
-// Price calculator on the real engine
 function nextDay(dow: number): string {
   const d = new Date();
   d.setDate(d.getDate() + ((dow - d.getDay() + 7) % 7 || 7));
@@ -536,8 +528,6 @@ function Pricing() {
   );
 }
 
-// Three moments where chatbots usually go wrong
-/** Built from the real config and texts, so the page shows what the assistant really says. */
 function proofData() {
   const name = TENANT.name;
   const wash = TENANT.services.find((x) => x.id === "chemical_wash")!;
@@ -605,7 +595,6 @@ function Proof() {
   );
 }
 
-// One engine, three demos
 function Demos() {
   const tenants = useTenants();
   return (
@@ -636,7 +625,6 @@ function Demos() {
   );
 }
 
-// The owner's side
 function Owner() {
   return (
     <section class="paper">
@@ -701,7 +689,6 @@ function Owner() {
   );
 }
 
-// Setup and upkeep
 function Setup() {
   return (
     <section class="wrap section">
@@ -729,7 +716,6 @@ function Setup() {
   );
 }
 
-// Contact
 function Contact() {
   const subject = encodeURIComponent("Frontdesk for my business");
   const wa = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent("Hi Harva, I saw Frontdesk and would like a demo with my prices.")}`;
@@ -792,7 +778,6 @@ function Contact() {
   );
 }
 
-// Page
 function Page() {
   return (
     <>

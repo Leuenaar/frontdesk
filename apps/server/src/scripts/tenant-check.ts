@@ -1,7 +1,6 @@
 import { estimate, formatMoney, isOpen, pick, priceTag } from "@frontdesk/core";
 import { arg, setup } from "./cli";
 
-// Check
 const { registry } = await setup({ quiet: true });
 const only = process.argv[2] && !process.argv[2].startsWith("--") ? process.argv[2] : arg("tenant");
 for (const { tenant: t, knowledge } of registry.values()) {

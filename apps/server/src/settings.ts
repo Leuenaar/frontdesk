@@ -2,11 +2,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, isAbsolute, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-/** The repository root (two folders above apps/server). */
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 
-// Reading a .env file
-/** Minimal KEY=value reader. Values already in the environment win, so systemd or the shell can override the file. */
 export function loadEnvFile(path: string, env: NodeJS.ProcessEnv = process.env): boolean {
   if (!existsSync(path)) return false;
   for (const raw of readFileSync(path, "utf8").split(/\r?\n/)) {
@@ -22,7 +19,6 @@ export function loadEnvFile(path: string, env: NodeJS.ProcessEnv = process.env):
   return true;
 }
 
-// Reading numbers
 function int(env: Record<string, string | undefined>, name: string, fallback: number, min: number, max: number): number {
   const raw = env[name]?.trim();
   if (!raw) return fallback;
@@ -38,14 +34,12 @@ function oneOf<T extends string>(env: Record<string, string | undefined>, name: 
   return raw as T;
 }
 
-// Settings shape
 export interface Settings {
   port: number;
   host: string;
   trustProxy: number;
   tenantsDir: string;
   dataDir: string;
-  /** Where the embedding model files are kept (about 118 MB, downloaded once). */
   modelCacheDir: string;
   webDist: string;
   store: "file" | "supabase" | "memory";
@@ -57,7 +51,6 @@ export interface Settings {
   limits: { perWindow: number; actionsPerWindow: number; perDay: number; dailyTokens: number; maxConcurrent: number };
 }
 
-// Main function
 export function loadSettings(env: Record<string, string | undefined> = process.env): Settings {
   const path = (value: string | undefined, fallback: string) => {
     const p = value?.trim() || fallback;

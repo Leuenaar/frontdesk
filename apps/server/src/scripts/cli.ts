@@ -2,7 +2,6 @@ import { join } from "node:path";
 import { boot } from "../boot";
 import { ROOT, loadEnvFile, loadSettings } from "../settings";
 
-// Setup
 export async function setup(options: { quiet?: boolean } = {}) {
   loadEnvFile(process.env.FRONTDESK_ENV ?? join(ROOT, ".env"));
   const settings = loadSettings(process.env);

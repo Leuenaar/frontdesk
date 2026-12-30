@@ -5,12 +5,10 @@ import type { Emergency, Tenant } from "./schema";
 import { pick, type Lang } from "./text";
 import { t } from "./ui";
 
-// WhatsApp link
 export function whatsappUrl(number: string, text: string): string {
   return `https://wa.me/${number.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;
 }
 
-// Summary lines
 export function bookingLines(tenant: Tenant, s: Intake, lang: Lang): string[] {
   const lines = summaryRows(tenant, s, lang).map((r) => `${r.label}: ${r.value}`);
   const est = estimateFor(tenant, s, lang);
@@ -18,7 +16,6 @@ export function bookingLines(tenant: Tenant, s: Intake, lang: Lang): string[] {
   return lines;
 }
 
-// The visitor's WhatsApp message
 export interface ContactInfo {
   name: string;
   phone: string;
@@ -39,7 +36,6 @@ export function questionWhatsappText(tenant: Tenant, question: string, lang: Lan
   return `${t(lang, "wa_question", { business: tenant.name })}\n${question.slice(0, 300)}`;
 }
 
-// The owner's summary (always in the business's own language)
 export interface JobSummaryInput {
   ref: string;
   intake: Intake;
@@ -62,8 +58,6 @@ export function ownerText(tenant: Tenant, job: JobSummaryInput): string {
   return [head, "", ...(issue ? [`Problem: ${pick(issue.label, lang)}`] : []), ...bookingLines(tenant, job.intake, lang), "", ...contact].join("\n");
 }
 
-// Emergencies
-/** Lowercase, no accents, single spaces: "GAS  Leak!" and "gas leak" match the same phrase. */
 export function normalize(text: string): string {
   return text
     .normalize("NFKD")
@@ -78,7 +72,6 @@ export function matchEmergency(tenant: Tenant, text: string): Emergency | undefi
   return tenant.emergencies.find((e) =>
     e.phrases.some((p) => {
       const needle = normalize(p);
-      // Scripts without spaces (Chinese) match anywhere; others match whole words.
       return /[㐀-鿿]/.test(needle) ? hay.includes(needle) : hay.includes(` ${needle} `);
     }),
   );
@@ -95,8 +88,7 @@ export function emergencyBlock(tenant: Tenant, e: Emergency, lang: Lang): Block 
   };
 }
 
-// Reference numbers
-const ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"; // no 0/O, 1/I: easy to read out on the phone
+const ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
 
 export function makeRef(prefix: string, random: () => number = Math.random): string {
   let code = "";

@@ -1,4 +1,3 @@
-// Result
 export interface Completion {
   text: string;
   stopReason: string;
@@ -12,7 +11,6 @@ export interface ModelClient {
 
 export class ModelError extends Error {}
 
-// Client
 const API_URL = "https://api.anthropic.com/v1/messages";
 const TIMEOUT_MS = 20_000;
 
@@ -51,7 +49,6 @@ export function createAnthropicClient(config: { apiKey: string; model: string },
   };
 }
 
-/** Wraps a client so every call reports its tokens (for the daily budget). */
 export function metered(client: ModelClient, onTokens: (n: number) => void): ModelClient {
   return {
     async complete(input) {
@@ -62,8 +59,6 @@ export function metered(client: ModelClient, onTokens: (n: number) => void): Mod
   };
 }
 
-// Reading JSON from the model's text
-/** Takes the first {...} object in the text, even inside a code fence. Undefined when there is none. */
 export function extractJson(text: string): unknown {
   const start = text.indexOf("{");
   const end = text.lastIndexOf("}");

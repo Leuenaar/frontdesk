@@ -1,7 +1,6 @@
 import { formatMoney } from "@frontdesk/core";
 import { setup } from "./cli";
 
-// Print
 const slug = process.argv[2];
 const { registry, store } = await setup({ quiet: true });
 for (const { tenant } of registry.values()) {

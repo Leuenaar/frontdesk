@@ -1,7 +1,6 @@
 import { z } from "zod";
 import { LANGS } from "./text";
 
-// Texts and basics
 const lang = z.enum(LANGS);
 const optionalText = z.string().min(1).optional();
 export const ltext = z
@@ -11,41 +10,31 @@ const id = z.string().regex(/^[a-z0-9][a-z0-9_-]{0,39}$/, "ids use lowercase let
 const money = z.number().nonnegative().max(1_000_000);
 const hhmm = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "use HH:MM, 24-hour");
 
-// Service pricing
 export const pricingSchema = z.discriminatedUnion("type", [
-  /** Same price for every unit, cheaper from a quantity tier ("3 or more units: $45 each"). */
   z.object({
     type: z.literal("per_unit"),
     tiers: z.array(z.object({ from: z.number().int().min(1), price: money })).min(1),
     minCharge: money.optional(),
   }),
-  /** One price for the whole job. */
   z.object({ type: z.literal("fixed"), price: money }),
-  /** A starting price; the final price is set after the technician sees the job. */
   z.object({ type: z.literal("from"), price: money, note: ltext }),
-  /** A paid inspection or site visit; the work itself is quoted on site. */
   z.object({ type: z.literal("inspection"), fee: money, waivedIfProceed: z.boolean().default(false), note: ltext }),
 ]);
 
-// Services and problems
 export const serviceSchema = z.object({
   id,
   name: ltext,
   description: ltext,
   pricing: pricingSchema,
-  /** Asked only for per-unit services. */
   quantity: z
     .object({
       question: ltext,
-      /** Plural, as in "3 units". */
       unit: ltext,
-      /** Singular, as in "S$40 / unit". Defaults to unit. */
       per: ltext.optional(),
       max: z.number().int().min(1).max(10000).default(20),
       presets: z.array(z.number().int().min(1)).min(1).max(6).default([1, 2, 3, 4]),
     })
     .optional(),
-  /** Rough time on site, shown to the visitor ("about 1.5 h"). For per_unit services this is the time PER UNIT. */
   durationMins: z.number().int().min(10).max(60 * 24 * 60).optional(),
   popular: z.boolean().default(false),
 });
@@ -53,17 +42,12 @@ export const serviceSchema = z.object({
 export const issueSchema = z.object({
   id,
   label: ltext,
-  /** One short sentence on the likely cause, written by the business. Shown as "what this usually means". */
   likely: ltext,
-  /** Services that fix this problem, best first. */
   recommend: z.array(id).min(1).max(4),
-  /** When set, picking this problem shows the safety card first. */
   emergency: id.optional(),
-  /** Same-day jobs are suggested first. */
   urgent: z.boolean().default(false),
 });
 
-// Surcharges and areas
 export const SLOTS = ["morning", "afternoon", "evening"] as const;
 export const WHENS = ["asap", "tomorrow", "this_week", "weekend", "date"] as const;
 
@@ -72,14 +56,12 @@ export const modifierSchema = z.object({
   label: ltext,
   kind: z.enum(["flat", "per_unit", "percent"]),
   amount: z.number().min(-1_000_000).max(1_000_000),
-  /** Every condition that is set must match. 0 = Sunday ... 6 = Saturday. */
   when: z
     .object({
       days: z.array(z.number().int().min(0).max(6)).min(1).optional(),
       slots: z.array(z.enum(SLOTS)).min(1).optional(),
       timing: z.array(z.enum(WHENS)).min(1).optional(),
       areas: z.array(id).min(1).optional(),
-      /** Applies when fewer units than this are booked (a call-out fee for small jobs). */
       unitsBelow: z.number().int().min(2).optional(),
       services: z.array(id).min(1).optional(),
     })
@@ -88,17 +70,14 @@ export const modifierSchema = z.object({
 
 export const areaSchema = z.object({ id, label: ltext });
 
-// Emergencies
 export const emergencySchema = z.object({
   id,
-  /** Words that trigger the safety card, in any language. Matched without accents and case. */
   phrases: z.array(z.string().min(2)).min(1),
   title: ltext,
   steps: z.array(ltext).min(1).max(6),
   contacts: z.array(z.object({ label: ltext, phone: z.string().min(3) })).max(4),
 });
 
-// Opening hours
 const dayHours = z.array(z.tuple([hhmm, hhmm])).max(3);
 export const hoursSchema = z.object({
   mon: dayHours,
@@ -110,8 +89,6 @@ export const hoursSchema = z.object({
   sun: dayHours,
 });
 
-// Notifications, widget, admin
-/** Secrets are never written in the config: the config names the environment variable that holds them. */
 const envName = z.string().regex(/^[A-Z][A-Z0-9_]{2,63}$/, "an environment variable name in CAPITALS");
 export const notifySchema = z
   .object({
@@ -124,21 +101,17 @@ export const notifySchema = z
 export const widgetSchema = z.object({
   launcher: ltext,
   greeting: ltext,
-  /** A small bubble next to the launcher, shown once per visit. */
   nudge: z.object({ text: ltext, delaySeconds: z.number().int().min(3).max(120).default(8) }).optional(),
   position: z.enum(["right", "left"]).default("right"),
   showPoweredBy: z.boolean().default(true),
 });
 
-// The whole config and cross-checks
 export const tenantSchema = z
   .object({
     slug: z.string().regex(/^[a-z0-9][a-z0-9-]{1,39}$/),
     name: z.string().min(2).max(60),
-    /** Short prefix for job reference numbers, e.g. NG-4K7P. */
     refPrefix: z.string().regex(/^[A-Z]{2,4}$/),
     vertical: z.enum(["aircon", "plumbing", "electrical", "renovation", "cleaning", "pest", "other"]),
-    /** A fictional business used for demos: contact details are masked in the dashboard and jobs are deleted after a day. */
     demo: z.boolean().default(false),
     locale: z.object({
       timezone: z.string().min(3),
@@ -155,23 +128,19 @@ export const tenantSchema = z
       tagline: ltext,
     }),
     contact: z.object({
-      /** Digits only, with country code, as wa.me expects it. */
       whatsapp: z.string().regex(/^\d{8,15}$/),
       phone: z.string().min(6),
       email: z.string().email().optional(),
       area: ltext,
     }),
-    /** Where the business's own pages live. Sources and the price list link here. A path ("/demo/x#prices") or a full URL. */
     links: z.object({ website: z.string().min(1).optional(), prices: z.string().min(1).optional() }).default({}),
     hours: hoursSchema,
-    /** What happens after a booking, in the business's own words. */
     replyPromise: ltext,
     trust: z.array(ltext).max(3).default([]),
     services: z.array(serviceSchema).min(1).max(30),
     issues: z.array(issueSchema).max(12).default([]),
     modifiers: z.array(modifierSchema).max(20).default([]),
     areas: z.array(areaSchema).max(12).default([]),
-    /** The question for the areas step, when "Where is the job?" does not fit (e.g. "What type of home?"). */
     areaQuestion: ltext.optional(),
     tax: z.object({ label: z.string().min(2).max(12), rate: z.number().min(0).max(0.5), included: z.boolean() }),
     emergencies: z.array(emergencySchema).max(6).default([]),

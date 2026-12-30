@@ -5,7 +5,6 @@ import type { Embedder } from "@frontdesk/embed";
 import { parseFrontmatter, slugify } from "./knowledge/chunk";
 import { buildIndex, type KnowledgeIndex } from "./knowledge/index";
 
-// A loaded business
 export interface LoadedTenant {
   tenant: Tenant;
   dir: string;
@@ -14,7 +13,6 @@ export interface LoadedTenant {
 
 export type Registry = Map<string, LoadedTenant>;
 
-// Loading every business
 export async function loadTenants(tenantsDir: string, embedder: Embedder, cacheDir: string, log: (m: string) => void = () => {}): Promise<Registry> {
   if (!existsSync(tenantsDir)) throw new Error(`Tenants folder not found: ${tenantsDir}`);
   const registry: Registry = new Map();
@@ -38,8 +36,6 @@ export async function loadTenants(tenantsDir: string, embedder: Embedder, cacheD
   return registry;
 }
 
-// Public config for the widget
-/** Everything the widget needs. Never includes notification or admin settings. */
 export function publicConfig(t: Tenant) {
   return {
     slug: t.slug,
@@ -59,7 +55,6 @@ export function publicConfig(t: Tenant) {
 }
 export type PublicConfig = ReturnType<typeof publicConfig>;
 
-// Data for the demo website
 export function siteData(loaded: LoadedTenant) {
   const { tenant: t, dir } = loaded;
   const kdir = join(dir, "knowledge");

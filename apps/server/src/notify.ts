@@ -3,7 +3,6 @@ import nodemailer from "nodemailer";
 import { ownerText, type Tenant } from "@frontdesk/core";
 import type { JobRecord } from "./store/types";
 
-// Sender shape
 const TIMEOUT_MS = 8000;
 type Outcome = "sent" | "failed" | "off";
 
@@ -11,13 +10,11 @@ export interface NotifyDeps {
   env: Record<string, string | undefined>;
   fetchFn?: typeof fetch;
   smtp?: { host: string; port: number; user?: string; pass?: string; from: string };
-  /** Replaces the SMTP sender in tests. */
   sendMail?: (msg: { from: string; to: string; subject: string; text: string }) => Promise<void>;
   publicUrl?: string;
   log?: (message: string) => void;
 }
 
-// Telegram
 async function telegram(token: string, chatId: string, text: string, fetchFn: typeof fetch): Promise<void> {
   const res = await fetchFn(`https://api.telegram.org/bot${token}/sendMessage`, {
     method: "POST",
@@ -28,7 +25,6 @@ async function telegram(token: string, chatId: string, text: string, fetchFn: ty
   if (!res.ok) throw new Error(`Telegram HTTP ${res.status}`);
 }
 
-// Email
 async function email(deps: NotifyDeps, to: string, subject: string, text: string): Promise<void> {
   if (deps.sendMail) return deps.sendMail({ from: deps.smtp?.from ?? "test", to, subject, text });
   if (!deps.smtp) throw new Error("SMTP is not configured (SMTP_HOST)");
@@ -42,7 +38,6 @@ async function email(deps: NotifyDeps, to: string, subject: string, text: string
   await transport.sendMail({ from: deps.smtp.from, to, subject, text });
 }
 
-// Webhook with an HMAC signature
 export function signBody(body: string, secret: string): string {
   return `sha256=${createHmac("sha256", secret).update(body).digest("hex")}`;
 }
@@ -58,7 +53,6 @@ async function webhook(url: string, secret: string | undefined, payload: unknown
   if (!res.ok) throw new Error(`Webhook HTTP ${res.status}`);
 }
 
-// Sending to every channel
 export async function notifyOwner(tenant: Tenant, job: JobRecord, deps: NotifyDeps): Promise<Record<string, Outcome>> {
   const fetchFn = deps.fetchFn ?? fetch;
   const log = deps.log ?? (() => {});
@@ -90,7 +84,6 @@ export async function notifyOwner(tenant: Tenant, job: JobRecord, deps: NotifyDe
         await run();
         return [name, "sent"];
       } catch (e) {
-        // The reason is logged without the job's personal details.
         log(`notify ${tenant.slug} ${job.ref} ${name} failed: ${e instanceof Error ? e.message : String(e)}`);
         return [name, "failed"];
       }

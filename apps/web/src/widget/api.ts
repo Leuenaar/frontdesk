@@ -1,6 +1,5 @@
 import type { Action, Block, ChatReply, Intake, Lang, LText, Turn } from "@frontdesk/core/types";
 
-// Public config
 type Hours = Record<"mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun", Array<[string, string]>>;
 
 export interface PublicConfig {
@@ -27,7 +26,6 @@ export interface ContactInput {
   note?: string;
 }
 
-// API client
 const TIMEOUT_MS = 30_000;
 
 export class ApiError extends Error {
@@ -50,7 +48,6 @@ export function createApi(base: string, slug: string) {
       throw new ApiError("network", 0);
     }
     const body = (await res.json().catch(() => undefined)) as T & { error?: string };
-    // Rate-limited chat replies still carry blocks to show.
     if (!res.ok) throw new ApiError(body?.error ?? `HTTP ${res.status}`, res.status, (body as unknown as ChatReply)?.blocks ? (body as unknown as ChatReply) : undefined);
     return body;
   }

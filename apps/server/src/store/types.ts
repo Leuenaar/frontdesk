@@ -1,6 +1,5 @@
 import type { Intake, Lang } from "@frontdesk/core";
 
-// Jobs
 export const JOB_STATUSES = ["new", "contacted", "booked", "done", "lost"] as const;
 export type JobStatus = (typeof JOB_STATUSES)[number];
 
@@ -13,9 +12,7 @@ export interface JobRecord {
   lang: Lang;
   intake: Intake;
   serviceName: string;
-  /** The booking in the business's own language ("When: Sat, 31 Oct, Afternoon"), for the dashboard and exports. */
   summary: string[];
-  /** In cents; for "from" and visit-fee services this is the starting amount. */
   estimateTotal: number;
   estimateKind: "exact" | "from" | "inspection";
   currency: string;
@@ -23,7 +20,6 @@ export interface JobRecord {
   notify: Record<string, "sent" | "failed" | "off">;
 }
 
-// Unanswered questions
 export interface UnansweredRecord {
   tenant: string;
   createdAt: string;
@@ -32,7 +28,6 @@ export interface UnansweredRecord {
   lang: string;
 }
 
-// Store contract
 export interface Store {
   readonly kind: "file" | "supabase" | "memory";
   addJob(job: JobRecord): Promise<void>;
@@ -40,11 +35,9 @@ export interface Store {
   updateJob(tenant: string, ref: string, patch: Partial<Pick<JobRecord, "status" | "notify">>): Promise<JobRecord | undefined>;
   addUnanswered(entry: UnansweredRecord): Promise<void>;
   listUnanswered(tenant: string, limit?: number): Promise<UnansweredRecord[]>;
-  /** Deletes records created before the given time. Returns how many were deleted. */
   purge(tenant: string, before: string): Promise<{ jobs: number; unanswered: number }>;
 }
 
-// Masking personal data in logged questions
 const EMAIL = /[^\s@<>()]+@[^\s@<>()]+\.[^\s@<>()]+/g;
 const PHONE_LIKE = /(?<![\w$])\+?\(?\d[\d\s().-]{5,}\d(?!\w)/g;
 const LONG_DIGITS = /\d{6,}/g;

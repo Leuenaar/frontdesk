@@ -1,4 +1,3 @@
-/** Scale a vector to length 1, so the dot product of two vectors is their cosine similarity. */
 export function l2normalize(v: ArrayLike<number>): number[] {
   let sum = 0;
   for (let i = 0; i < v.length; i++) sum += v[i]! * v[i]!;
@@ -21,7 +20,6 @@ export function cosine(a: number[], b: number[]): number {
   return na === 0 || nb === 0 ? 0 : dot / Math.sqrt(na * nb);
 }
 
-/** The text form pgvector accepts: "[0.1,0.2,...]". Six decimals are plenty for cosine search and keep rows small. */
 export function toPgVector(v: number[]): string {
   return `[${v.map((x) => (Number.isFinite(x) ? Number(x.toFixed(6)) : 0)).join(",")}]`;
 }

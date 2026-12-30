@@ -9,7 +9,6 @@ import { createJob, JobError, type JobDeps } from "./jobs";
 import { JOB_STATUSES, type JobStatus } from "./store/types";
 import { publicConfig, siteData, type LoadedTenant, type Registry } from "./tenants";
 
-// Dependencies
 export interface AppDeps {
   registry: Registry;
   chat: ChatDeps;
@@ -21,7 +20,6 @@ export interface AppDeps {
   log?: (message: string) => void;
 }
 
-// CORS for each business
 function allowOrigin(req: Request, res: Response, tenant: LoadedTenant["tenant"]): void {
   const origin = req.get("origin");
   if (!origin) return;
@@ -32,7 +30,6 @@ function allowOrigin(req: Request, res: Response, tenant: LoadedTenant["tenant"]
       return false;
     }
   })();
-  // Demo businesses can be previewed on any website; real ones only on the domains in their config.
   if (sameHost || tenant.demo || tenant.allowedOrigins.includes(origin)) {
     res.set("access-control-allow-origin", origin);
     res.set("vary", "Origin");
@@ -42,14 +39,12 @@ function allowOrigin(req: Request, res: Response, tenant: LoadedTenant["tenant"]
   }
 }
 
-// Dashboard key
 function safeEqual(a: string, b: string): boolean {
   const x = Buffer.from(a);
   const y = Buffer.from(b);
   return x.length === y.length && timingSafeEqual(x, y);
 }
 
-/** Real businesses need their token. Demo businesses are open, with contacts masked. */
 function adminAccess(req: Request, tenant: LoadedTenant["tenant"], env: AppDeps["env"]): "full" | "demo" | "denied" {
   const token = env[tenant.admin.tokenEnv];
   const given = (req.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
@@ -67,7 +62,6 @@ export function createApp(deps: AppDeps) {
     next();
   });
 
-  // Public routes
   app.use("/api", express.json({ limit: "32kb" }));
 
   app.get("/api/health", (_req, res) => {
@@ -75,7 +69,6 @@ export function createApp(deps: AppDeps) {
   });
 
   app.get("/api/tenants", (_req, res) => {
-    // Only demo businesses are listed (for the product page's switcher).
     res.json(
       [...deps.registry.values()]
         .filter((l) => l.tenant.demo)
@@ -109,7 +102,6 @@ export function createApp(deps: AppDeps) {
     res.json(siteData(loaded));
   });
 
-  // Chat and bookings
   app.post("/api/t/:slug/chat", async (req, res, next) => {
     try {
       const loaded = tenantOf(req, res);
@@ -133,7 +125,6 @@ export function createApp(deps: AppDeps) {
       allowOrigin(req, res, loaded.tenant);
       const parsed = jobRequestSchema.safeParse(req.body);
       if (!parsed.success) return void res.status(400).json({ error: "Please check the form", issues: parsed.error.issues.slice(0, 3).map((i) => `${i.path.join(".")}: ${i.message}`) });
-      // The hidden field was filled: a bot. Answer like a success so it learns nothing, store nothing.
       if (parsed.data.website) return void res.json({ ok: true, ref: "OK", block: null });
       const key = `${loaded.tenant.slug}:${req.ip ?? "unknown"}`;
       const now = Date.now();
@@ -151,7 +142,6 @@ export function createApp(deps: AppDeps) {
     }
   });
 
-  // Owner dashboard
   app.get("/api/t/:slug/admin/overview", async (req, res, next) => {
     try {
       const loaded = tenantOf(req, res);
@@ -192,7 +182,6 @@ export function createApp(deps: AppDeps) {
     res.status(404).json({ error: "Not found" });
   });
 
-  // Web pages and the widget script
   const dist = deps.webDist;
   if (dist && existsSync(dist)) {
     const page = (file: string) => (_req: Request, res: Response) => {
@@ -213,7 +202,6 @@ export function createApp(deps: AppDeps) {
     app.use(express.static(dist, { index: false, maxAge: "7d" }));
   }
 
-  // Errors
   app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
     const e = err as { type?: string; status?: number; message?: string };
     if (e?.type === "entity.parse.failed") return void res.status(400).json({ error: "Invalid JSON" });

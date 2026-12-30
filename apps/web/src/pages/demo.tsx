@@ -6,7 +6,6 @@ import { mountWidget } from "../widget/mount";
 import { TradeArt } from "./art";
 import "./pages.css";
 
-// Data shape
 interface SiteData {
   config: PublicConfig;
   pages: Array<{ id: string; title: string; sections: Array<{ id: string; heading: string; body: string }> }>;
@@ -34,7 +33,6 @@ const DAYS: Array<[keyof PublicConfig["hours"], string]> = [
   ["sun", "Sunday"],
 ];
 
-// Demo strip
 function DemoBar({ current }: { current: string }) {
   const [list, setList] = useState<DemoTenant[]>([]);
   useEffect(() => {
@@ -61,7 +59,6 @@ function DemoBar({ current }: { current: string }) {
   );
 }
 
-// Site content
 function Body({ text }: { text: string }) {
   return (
     <>
@@ -218,7 +215,6 @@ function Site({ d }: { d: SiteData }) {
   );
 }
 
-// Loading
 function Page() {
   const [d, setD] = useState<SiteData>();
   const [error, setError] = useState(false);
@@ -229,7 +225,6 @@ function Page() {
         setD(data);
         document.title = `${data.config.name} (demo)`;
         void mountWidget({ tenant: slug });
-        // Opened from a source link: show the section.
         if (window.location.hash) setTimeout(() => document.getElementById(window.location.hash.slice(1))?.scrollIntoView(), 50);
       })
       .catch(() => setError(true));

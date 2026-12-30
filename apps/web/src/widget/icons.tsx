@@ -1,6 +1,5 @@
 import type { JSX } from "preact";
 
-// Icons
 type P = { size?: number };
 const svg = (size: number, children: JSX.Element | JSX.Element[], fill = false) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill={fill ? "currentColor" : "none"} stroke={fill ? "none" : "currentColor"} stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

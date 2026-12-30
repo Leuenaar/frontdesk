@@ -5,7 +5,6 @@ import type { JobRecord, Store, UnansweredRecord } from "./types";
 
 const newestFirst = <T extends { createdAt: string }>(a: T, b: T) => b.createdAt.localeCompare(a.createdAt);
 
-// Memory
 export function createMemoryStore(): Store {
   const jobs: JobRecord[] = [];
   const unanswered: UnansweredRecord[] = [];
@@ -40,9 +39,7 @@ export function createMemoryStore(): Store {
   };
 }
 
-// Files (one JSON object per line)
 export function createFileStore(dataDir: string): Store {
-  // One write at a time per file, so two bookings never interleave.
   const queues = new Map<string, Promise<unknown>>();
   const serial = <T>(file: string, task: () => Promise<T>): Promise<T> => {
     const prev = queues.get(file) ?? Promise.resolve();
@@ -59,7 +56,6 @@ export function createFileStore(dataDir: string): Store {
       try {
         out.push(JSON.parse(line) as T);
       } catch {
-        // A half-written line (power cut) is skipped instead of breaking the dashboard.
       }
     }
     return out;
@@ -107,7 +103,6 @@ export function createFileStore(dataDir: string): Store {
   };
 }
 
-// Supabase (PostgREST)
 export function createSupabaseStore(config: { url: string; key: string }, fetchFn: typeof fetch = fetch): Store {
   const headers = { apikey: config.key, authorization: `Bearer ${config.key}`, "content-type": "application/json" };
   async function call(path: string, init: RequestInit & { prefer?: string } = {}): Promise<Response> {
@@ -161,7 +156,6 @@ export function createSupabaseStore(config: { url: string; key: string }, fetchF
   };
 }
 
-// Choosing a store
 export function createStore(kind: "file" | "supabase" | "memory", options: { dataDir: string; supabase?: { url: string; key: string } }): Store {
   if (kind === "memory") return createMemoryStore();
   if (kind === "supabase") return createSupabaseStore(options.supabase!);

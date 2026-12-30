@@ -1,6 +1,5 @@
 import { createHash, randomBytes } from "node:crypto";
 
-// Result
 export type LimitReason = "burst" | "daily" | "budget" | "busy";
 export type Admission = { ok: true; release: () => void } | { ok: false; reason: LimitReason; retryAfterSec: number };
 
@@ -15,13 +14,11 @@ export interface LimiterOptions {
 }
 
 export interface Limiter {
-  /** kind "message" may call the model; "action" is a tapped button (no model call); "emergency" always passes. */
   admit(address: string | undefined, kind: "message" | "action" | "emergency"): Admission;
   addTokens(n: number): void;
   stats(): { day: string; tokens: number; inFlight: number };
 }
 
-// Building the limiter
 export function createLimiter(o: LimiterOptions): Limiter {
   const windowMs = o.windowMs ?? 10 * 60_000;
   const now = o.now ?? Date.now;
@@ -33,11 +30,9 @@ export function createLimiter(o: LimiterOptions): Limiter {
 
   const dayOf = (ms: number) => new Date(ms).toISOString().slice(0, 10);
   const toMidnight = (ms: number) => Math.max(1, Math.ceil((86_400_000 - (ms % 86_400_000)) / 1000));
-  // Addresses are hashed with a random salt: the limiter never keeps a readable IP.
   const keyOf = (a: string | undefined) => createHash("sha256").update(salt).update(a ?? "unknown").digest("hex").slice(0, 16);
 
   return {
-    // Checking one request
     admit(address, kind) {
       const ms = now();
       if (dayOf(ms) !== day) {
@@ -81,7 +76,6 @@ export function createLimiter(o: LimiterOptions): Limiter {
       };
     },
 
-    // Tokens
     addTokens(n) {
       if (Number.isFinite(n) && n > 0) tokens += n;
     },

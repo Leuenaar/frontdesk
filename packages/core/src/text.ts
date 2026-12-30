@@ -1,5 +1,3 @@
-// Supported interface languages
-/** Languages the fixed interface texts are written in. Singapore's four official languages plus Indonesian. */
 export const LANGS = ["en", "zh", "ms", "ta", "id"] as const;
 export type Lang = (typeof LANGS)[number];
 
@@ -15,27 +13,21 @@ export function isLang(value: unknown): value is Lang {
   return typeof value === "string" && (LANGS as readonly string[]).includes(value);
 }
 
-/** Maps any BCP-47 tag ("zh-Hans-SG", "ms-MY", "in") to a supported language, or undefined. */
 export function toLang(tag: string | undefined | null): Lang | undefined {
   if (!tag) return undefined;
   const base = tag.toLowerCase().split(/[-_]/)[0] ?? "";
-  if (base === "in") return "id"; // legacy code for Indonesian
+  if (base === "in") return "id";
   return isLang(base) ? base : undefined;
 }
 
-// Localized text
-/** A text in several languages. English is required, every other language is optional and falls back to English. */
 export type LText = { en: string } & Partial<Record<Lang, string>>;
 
-// Picking the right language
 export function pick(text: LText | string | undefined, lang: Lang): string {
   if (text === undefined) return "";
   if (typeof text === "string") return text;
   return text[lang] ?? text.en;
 }
 
-// Filling {placeholders}
-/** Replaces {name} placeholders. Unknown placeholders are left as they are, so a missing value is visible in tests. */
 export function fill(template: string, values: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (all, key: string) => (key in values ? String(values[key]) : all));
 }

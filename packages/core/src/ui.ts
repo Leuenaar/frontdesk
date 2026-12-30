@@ -1,6 +1,5 @@
 import { fill, type Lang } from "./text";
 
-// English (the master copy)
 const en = {
   ai_assistant: "AI assistant",
   replies_fast: "Replies in seconds",
@@ -144,7 +143,6 @@ const en = {
 export type UiKey = keyof typeof en;
 type UiTable = Partial<Record<UiKey, string>>;
 
-// 中文 (Simplified Chinese)
 const zh: UiTable = {
   ai_assistant: "AI 助理",
   replies_fast: "几秒内回复",
@@ -285,7 +283,6 @@ const zh: UiTable = {
   demo_label: "演示用商家",
 };
 
-// Bahasa Melayu
 const ms: UiTable = {
   ai_assistant: "Pembantu AI",
   replies_fast: "Membalas dalam beberapa saat",
@@ -426,7 +423,6 @@ const ms: UiTable = {
   demo_label: "Perniagaan demo",
 };
 
-// தமிழ் (Tamil)
 const ta: UiTable = {
   ai_assistant: "AI உதவியாளர்",
   replies_fast: "சில நொடிகளில் பதில்",
@@ -567,7 +563,6 @@ const ta: UiTable = {
   demo_label: "டெமோ வணிகம்",
 };
 
-// Bahasa Indonesia
 const id: UiTable = {
   ai_assistant: "Asisten AI",
   replies_fast: "Membalas dalam hitungan detik",
@@ -708,15 +703,12 @@ const id: UiTable = {
   demo_label: "Bisnis demo",
 };
 
-// Getting a text
 const TABLES: Record<Lang, UiTable> = { en, zh, ms, ta, id };
 
-/** The text for a key in a language, with {placeholders} filled. Falls back to English. */
 export function t(lang: Lang, key: UiKey, values: Record<string, string | number> = {}): string {
   return fill(TABLES[lang][key] ?? en[key], values);
 }
 
-/** Keys that a language has not translated yet (used by a test so no language silently falls behind). */
 export function missingKeys(lang: Lang): UiKey[] {
   return (Object.keys(en) as UiKey[]).filter((k) => TABLES[lang][k] === undefined);
 }

@@ -1,7 +1,6 @@
 import { addDays, localTime, normalize, type Tenant } from "@frontdesk/core";
 import type { JobRecord, UnansweredRecord } from "./store/types";
 
-// Masking demo contacts
 export function maskJob(job: JobRecord): JobRecord {
   const digits = job.contact.phone.replace(/\D/g, "");
   return {
@@ -16,7 +15,6 @@ export function maskJob(job: JobRecord): JobRecord {
   };
 }
 
-// Dashboard summary
 export function overview(tenant: Tenant, jobs: JobRecord[], unanswered: UnansweredRecord[], now: Date) {
   const tz = tenant.locale.timezone;
   const today = localTime(now, tz).date;
@@ -52,7 +50,6 @@ export function overview(tenant: Tenant, jobs: JobRecord[], unanswered: Unanswer
   };
 }
 
-// Grouping unanswered questions
 export function groupUnanswered(rows: UnansweredRecord[]) {
   const groups = new Map<string, { question: string; count: number; last: string; reason: UnansweredRecord["reason"] }>();
   for (const r of rows) {

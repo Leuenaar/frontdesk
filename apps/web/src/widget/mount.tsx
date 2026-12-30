@@ -4,19 +4,15 @@ import { createApi } from "./api";
 import css from "./widget.css?inline";
 import { Widget } from "./Widget";
 
-// Options
 export interface MountOptions {
   tenant: string;
-  /** Where the Frontdesk server lives. Defaults to the page's own origin. */
   api?: string;
   mode?: "launcher" | "inline";
-  /** For inline mode: the element the chat is drawn into. */
   target?: HTMLElement;
   lang?: Lang;
   open?: boolean;
 }
 
-// Mounting
 export async function mountWidget(o: MountOptions): Promise<{ destroy: () => void }> {
   const mode = o.mode ?? "launcher";
   const base = o.api ?? window.location.origin;
@@ -35,7 +31,6 @@ export async function mountWidget(o: MountOptions): Promise<{ destroy: () => voi
   style.textContent = css;
   root.appendChild(style);
   const mountPoint = document.createElement("div");
-  // Inline mode fills its container, so the message list scrolls inside it.
   if (mode === "inline") mountPoint.style.cssText = "height:100%;";
   root.appendChild(mountPoint);
   const config = await api.config();

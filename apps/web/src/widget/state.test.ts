@@ -2,14 +2,12 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { brandVars, load, save } from "./state";
 
-// Colours
 test("text on the brand colour is white on dark brands and ink on light brands", () => {
   assert.equal(brandVars("#0F6E8C", "#0E1A22")["--fd-on-brand"], "#ffffff");
   assert.equal(brandVars("#FFC21A", "#14181F")["--fd-on-brand"], "#14181F");
   assert.match(brandVars("#1F5FBF", "#000000")["--fd-tint"]!, /^#[0-9a-f]{6}$/);
 });
 
-// Memory
 test("saved state survives a round trip and broken storage is ignored", () => {
   const mem = new Map<string, string>();
   (globalThis as { sessionStorage?: unknown }).sessionStorage = {

@@ -1,23 +1,18 @@
-# Dependencies and builds
 node_modules/
 dist/
 *.tsbuildinfo
 .vite/
 coverage/
 
-# Secrets: only .env.example belongs in git
 .env
 .env.*
 !.env.example
 
-# Runtime data: bookings, logs, cached search vectors and the downloaded model
 data/
 
-# Logs
 *.log
 npm-debug.log*
 
-# OS and editor files
 .DS_Store
 Thumbs.db
 .idea/

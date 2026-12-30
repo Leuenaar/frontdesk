@@ -18,7 +18,6 @@ import {
 import { notifyOwner, type NotifyDeps } from "./notify";
 import type { JobRecord, Store } from "./store/types";
 
-// Dependencies
 export interface JobDeps {
   store: Store;
   notify: NotifyDeps;
@@ -28,7 +27,6 @@ export interface JobDeps {
 
 export class JobError extends Error {}
 
-// The "request sent" card
 function openingText(tenant: Tenant, lang: Lang, now: Date): string {
   const next = nextOpening(tenant, now);
   if (!next) return "";
@@ -53,13 +51,11 @@ export function jobBlock(tenant: Tenant, job: JobRecord, now: Date): Block {
   };
 }
 
-// Main function
 export async function createJob(deps: JobDeps, tenant: Tenant, req: JobRequest): Promise<{ job: JobRecord; block: Block; notified: Promise<void> }> {
   const now = deps.now?.() ?? new Date();
   const intake = sanitizeIntake(tenant, req.intake, now);
   if (!isComplete(tenant, { ...intake, stage: "collect" })) throw new JobError("The booking is missing a choice. Please go back one step.");
   const lang: Lang = tenant.locale.languages.includes(req.lang) ? req.lang : tenant.locale.defaultLang;
-  // The price is computed again here from the config; nothing the browser sends can change it.
   const est = estimateFor(tenant, intake, lang)!;
   const job: JobRecord = {
     ref: makeRef(tenant.refPrefix, deps.random),
@@ -84,7 +80,6 @@ export async function createJob(deps: JobDeps, tenant: Tenant, req: JobRequest):
     notify: {},
   };
   await deps.store.addJob(job);
-  // Notifications run after the visitor already has the answer; their outcome is written to the job.
   const notified = notifyOwner(tenant, job, deps.notify)
     .then(async (result) => {
       if (Object.keys(result).length) await deps.store.updateJob(tenant.slug, job.ref, { notify: result });

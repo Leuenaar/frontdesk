@@ -7,7 +7,6 @@ import { BlockView, type BlockProps } from "./blocks";
 import { IconBack, IconChat, IconClose, IconGlobe, IconMessage, IconMore, IconPhone, IconRestart, IconSend } from "./icons";
 import { brandVars, clear, load, save, uid, type Msg, type Saved } from "./state";
 
-// Props and helpers
 export interface WidgetProps {
   api: Api;
   apiBase: string;
@@ -27,7 +26,6 @@ function pickLang(config: PublicConfig, wanted?: string): Lang {
   return (langs as string[]).includes(mapped ?? "") ? (mapped as Lang) : config.locale.defaultLang;
 }
 
-// Team status
 function teamStatus(config: PublicConfig, lang: Lang): { online: boolean; text: string } {
   const tenant = { hours: config.hours, locale: config.locale } as Parameters<typeof isOpen>[0];
   if (isOpen(tenant)) return { online: true, text: t(lang, "team_online") };
@@ -38,9 +36,7 @@ function teamStatus(config: PublicConfig, lang: Lang): { online: boolean; text: 
 }
 
 export function Widget({ api, apiBase, config, mode, lang: wantedLang, startOpen }: WidgetProps) {
-  // Memory and state
   const slug = config.slug;
-  // The inline demo (product page) and the corner widget keep separate conversations.
   const storeKey = mode === "inline" ? `${slug}:inline` : slug;
   const [s, setS] = useState<Saved>(
     () =>
@@ -71,7 +67,6 @@ export function Widget({ api, apiBase, config, mode, lang: wantedLang, startOpen
   useEffect(() => save(storeKey, s), [s, storeKey]);
   const update = (patch: Partial<Saved> | ((prev: Saved) => Partial<Saved>)) => setS((prev) => ({ ...prev, ...(typeof patch === "function" ? patch(prev) : patch) }));
 
-  // The nudge bubble appears once per visit, only while the chat is closed.
   useEffect(() => {
     if (mode !== "launcher" || open || s.nudgeDone || !config.widget.nudge) return;
     const timer = setTimeout(() => setNudge(true), config.widget.nudge.delaySeconds * 1000);
@@ -88,7 +83,6 @@ export function Widget({ api, apiBase, config, mode, lang: wantedLang, startOpen
     return undefined;
   }, [s.messages, s.left]);
 
-  // Sending messages and taps
   function botText(blocks: Block[]): string {
     return blocks
       .map((b) => (b.type === "text" ? b.text : b.type === "estimate" ? `${b.title}: ${b.formatted.total}` : ""))
@@ -122,7 +116,6 @@ export function Widget({ api, apiBase, config, mode, lang: wantedLang, startOpen
     const started = Date.now();
     try {
       reply = await api.chat({ sessionId: s.sessionId, lang, ...body, intake: s.intake, history: s.history.slice(-8) });
-      // A typed message gets a short visible "working" moment, so an instant reply does not feel canned.
       if (body.message && Date.now() - started < 700) await new Promise((r) => setTimeout(r, 700 - (Date.now() - started)));
     } catch (e) {
       reply = e instanceof ApiError ? e.reply : undefined;
@@ -141,7 +134,6 @@ export function Widget({ api, apiBase, config, mode, lang: wantedLang, startOpen
       messages: [...p.messages, { id: uid(), role: "bot", kind: r.kind, blocks: r.blocks }],
       intake: r.intake,
       left: r.left,
-      // A reply in another supported language switches the interface to it.
       lang: (config.locale.languages as string[]).includes(r.lang) ? r.lang : p.lang,
       history: said ? [...history, { role: "assistant", text: said }] : history,
     }));
@@ -155,7 +147,6 @@ export function Widget({ api, apiBase, config, mode, lang: wantedLang, startOpen
   };
   const act = (action: Action, label: string) => void run({ action }, action.type === "edit" ? null : label);
 
-  // Booking
   async function submitContact(c: ContactInput, honeypot: string): Promise<string | undefined> {
     try {
       const res = await api.job({ sessionId: s.sessionId, lang, intake: s.intake, contact: c, consent: true, ...(honeypot ? { website: honeypot } : {}) });
@@ -172,7 +163,6 @@ export function Widget({ api, apiBase, config, mode, lang: wantedLang, startOpen
     }
   }
 
-  // Links and WhatsApp
   const resolve = (url: string) => {
     try {
       return new URL(url, apiBase || window.location.href).toString();
@@ -182,7 +172,6 @@ export function Widget({ api, apiBase, config, mode, lang: wantedLang, startOpen
   };
   function onLink(url: string, kind: "whatsapp" | "page" | "tel") {
     if (kind === "whatsapp" && config.demo) {
-      // Demo businesses have no real WhatsApp number: show the message that would be sent.
       const text = decodeURIComponent(new URL(url).searchParams.get("text") ?? "");
       setPreview(text);
       return;
@@ -199,11 +188,9 @@ export function Widget({ api, apiBase, config, mode, lang: wantedLang, startOpen
   function setLang(next: Lang) {
     setMenu("");
     update({ lang: next });
-    // Re-draw the current booking question in the new language.
     if (s.left > 0) setTimeout(() => void run({ action: { type: "edit" } }, null), 0);
   }
 
-  // Pages can open the chat and start a flow: window.dispatchEvent(new CustomEvent("frontdesk:open", { detail: { flow: "price" } }))
   useEffect(() => {
     const onOpen = (e: Event) => {
       const d = (e as CustomEvent<{ tenant?: string; flow?: "price" | "problem" | "question" }>).detail ?? {};
@@ -217,7 +204,6 @@ export function Widget({ api, apiBase, config, mode, lang: wantedLang, startOpen
     return () => window.removeEventListener("frontdesk:open", onOpen);
   });
 
-  // Auto-scroll and Escape
   useEffect(() => {
     const box = scroller.current;
     if (!box) return;
@@ -239,7 +225,6 @@ export function Widget({ api, apiBase, config, mode, lang: wantedLang, startOpen
     return () => window.removeEventListener("keydown", onKey);
   }, [mode, open, menu, preview]);
 
-  // Welcome screen
   const lastBotIndex = (() => {
     for (let i = s.messages.length - 1; i >= 0; i--) if (s.messages[i]!.role === "bot") return i;
     return -1;
@@ -251,7 +236,6 @@ export function Widget({ api, apiBase, config, mode, lang: wantedLang, startOpen
   ];
   const props = (active: boolean): BlockProps => ({ lang, active: active && !pending, business: config.name, onAction: act, onLink, onContact: submitContact, resolve });
 
-  // Rendering
   const style = brandVars(config.brand.color, config.brand.ink);
   const launcherText = s.left > 0 ? (s.left === 1 ? L("resume_one") : L("resume_many", { n: s.left })) : pick(config.widget.launcher, lang);
 

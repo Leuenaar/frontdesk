@@ -5,20 +5,17 @@ import type { Service, Slot, Tenant, When } from "./schema";
 import { pick, type Lang } from "./text";
 import { t, type UiKey } from "./ui";
 
-// Step order
 export type Step = "issue" | "service" | "qty" | "when" | "weekend" | "date" | "slot" | "area" | "estimate" | "contact" | "done";
 const FIELD_ORDER: Field[] = ["issue", "service", "qty", "when", "date", "slot", "area"];
 
 const serviceOf = (tenant: Tenant, id?: string) => tenant.services.find((s) => s.id === id);
 const needsQty = (service?: Service) => service?.pricing.type === "per_unit";
 
-/** The steps this booking goes through, in order (used for the progress bar). */
 export function stepsFor(tenant: Tenant, s: Intake): Step[] {
   const steps: Step[] = [];
   if (s.flow === "problem" || s.issue) steps.push("issue");
   steps.push("service");
   const service = serviceOf(tenant, s.service);
-  // Before a service is chosen, count the quantity step if most services need one, so the bar does not jump back.
   const qtyLikely = service ? needsQty(service) : tenant.services.filter(needsQty).length * 2 >= tenant.services.length;
   if (qtyLikely) steps.push("qty");
   steps.push("when", "slot");
@@ -47,7 +44,6 @@ export function isComplete(tenant: Tenant, s: Intake): boolean {
   return step === "estimate" || step === "contact" || step === "done";
 }
 
-// Applying a tapped button
 export class IntakeError extends Error {}
 
 function clearFrom(s: Intake, field: Field): Intake {
@@ -72,7 +68,6 @@ export function applyAction(tenant: Tenant, s: Intake, action: Action, now: Date
       const filled = FIELD_ORDER.filter((f) => s[f] !== undefined);
       const last = filled[filled.length - 1];
       if (!last) return { ...s, flow: undefined };
-      // when + date are one question for the visitor: going back from slot clears both.
       if (last === "date" && (s.when === "asap" || s.when === "tomorrow")) return clearFrom(s, "when");
       return clearFrom(s, last);
     }
@@ -86,7 +81,6 @@ export function applyAction(tenant: Tenant, s: Intake, action: Action, now: Date
   }
 }
 
-/** Only answers that depend on the changed one are cleared: a new service keeps the chosen day and area. */
 function clearDependents(s: Intake, field: Field): Intake {
   const next: Intake = { ...s, stage: "collect" };
   if (field === "issue") delete next.service;
@@ -101,7 +95,6 @@ function setField(tenant: Tenant, s: Intake, field: Field, value: string | numbe
       const issue = tenant.issues.find((i) => i.id === value);
       if (!issue) throw new IntakeError(`unknown problem "${value}"`);
       const next: Intake = { ...base, flow: base.flow ?? "problem", issue: issue.id };
-      // Only one service fixes it: choose it for the visitor and skip a step.
       if (issue.recommend.length === 1) next.service = issue.recommend[0];
       return next;
     }
@@ -109,12 +102,10 @@ function setField(tenant: Tenant, s: Intake, field: Field, value: string | numbe
       const service = serviceOf(tenant, String(value));
       if (!service) throw new IntakeError(`unknown service "${value}"`);
       const next: Intake = { ...base, flow: base.flow ?? "book", service: service.id };
-      // A quantity given earlier is kept only if it fits the new service.
       if (next.qty !== undefined && (!needsQty(service) || next.qty > (service.quantity?.max ?? 1))) delete next.qty;
       return next;
     }
     case "qty": {
-      // Before a service is chosen, a quantity from a typed message is kept and checked once the service is known.
       const service = serviceOf(tenant, s.service);
       const max = service ? (service.quantity?.max ?? 1) : 10000;
       const qty = Number(value);
@@ -134,7 +125,6 @@ function setField(tenant: Tenant, s: Intake, field: Field, value: string | numbe
         throw new IntakeError("pick a date from today up to two months ahead");
       }
       if (date === today) return { ...base, when: "asap", date };
-      // A date keeps an earlier "weekend" choice; otherwise it becomes a picked date.
       return { ...base, when: s.when === "weekend" ? "weekend" : "date", date };
     }
     case "slot": {
@@ -148,7 +138,6 @@ function setField(tenant: Tenant, s: Intake, field: Field, value: string | numbe
   }
 }
 
-// Dates and time labels
 export const MAX_DAYS_AHEAD = 60;
 
 const LOCALE: Record<Lang, string> = { en: "en-SG", zh: "zh-SG", ms: "ms-SG", ta: "ta-SG", id: "id-ID" };
@@ -164,7 +153,6 @@ function nextWeekendDates(today: string): { sat: string; sun: string } {
   const day = dayOfDate(today);
   const toSat = (6 - day + 7) % 7;
   const sat = addDays(today, toSat);
-  // On a Sunday, "this weekend" means today (Sunday) and the coming Saturday.
   const sun = day === 0 ? today : addDays(sat, 1);
   return { sat, sun };
 }
@@ -175,7 +163,6 @@ export function timingLabel(s: Intake, lang: Lang): string {
   return [day, slot].filter(Boolean).join(", ");
 }
 
-// Price difference hints ("+S$20")
 function selectionOf(tenant: Tenant, s: Intake): PriceSelection | undefined {
   const service = serviceOf(tenant, s.service);
   if (!service) return undefined;
@@ -183,7 +170,6 @@ function selectionOf(tenant: Tenant, s: Intake): PriceSelection | undefined {
   return { serviceId: service.id, qty: s.qty ?? 1, ...(timing ? { timing } : {}), ...(s.area ? { areaId: s.area } : {}) };
 }
 
-/** "+S$20" when choosing this option costs more than the neutral choice, "" otherwise. Before tax, so it matches the surcharge line. */
 function diffHint(tenant: Tenant, candidate: Intake, neutral: Intake, lang: Lang): string {
   const a = selectionOf(tenant, candidate);
   const b = selectionOf(tenant, neutral);
@@ -193,10 +179,8 @@ function diffHint(tenant: Tenant, candidate: Intake, neutral: Intake, lang: Lang
   return `${diff > 0 ? "+" : "-"}${formatMoney(Math.abs(diff), tenant.locale.currencySymbol)}`;
 }
 
-// Blocks for each step
 const choice = (label: string, action: Action, extra: Partial<Choice> = {}): Choice => ({ label, action, ...extra });
 
-/** The steps the visitor sees counted: day and time are one step, and the estimate is a result, not a step. */
 function progressSteps(tenant: Tenant, s: Intake): Step[] {
   return stepsFor(tenant, s).filter((x) => x !== "slot" && x !== "estimate");
 }
@@ -209,7 +193,6 @@ function progressBlock(tenant: Tenant, s: Intake, step: Step, lang: Lang): Block
   const steps = progressSteps(tenant, s);
   const key = progressKey(step);
   const index = Math.max(0, steps.indexOf(key));
-  // The bar starts a little filled (the visitor already started), the text stays exact.
   const fill = Math.min(1, (index + 0.5) / steps.length);
   return { type: "progress", n: index + 1, total: steps.length, label: t(lang, "progress", { n: index + 1, total: steps.length }), fill };
 }
@@ -330,7 +313,6 @@ function areaBlocks(tenant: Tenant, s: Intake, lang: Lang): Block[] {
   ];
 }
 
-// Booking summary
 export function summaryRows(tenant: Tenant, s: Intake, lang: Lang): Array<{ label: string; value: string }> {
   const service = serviceOf(tenant, s.service);
   const rows: Array<{ label: string; value: string }> = [];
@@ -378,7 +360,6 @@ function estimateBlock(tenant: Tenant, s: Intake, lang: Lang): Block {
   };
 }
 
-// Main render
 export interface Rendered {
   step: Step;
   blocks: Block[];
@@ -440,7 +421,6 @@ export function renderIntake(tenant: Tenant, s: Intake, lang: Lang, now: Date = 
   }
 }
 
-/** How many steps are left, for the "finish your booking" reminder on the launcher. */
 export function stepsLeft(tenant: Tenant, s: Intake): number {
   if (!s.flow || s.flow === "question" || s.stage === "done") return 0;
   const steps = progressSteps(tenant, s);
@@ -448,7 +428,6 @@ export function stepsLeft(tenant: Tenant, s: Intake): number {
   return Math.max(0, steps.length - steps.indexOf(key));
 }
 
-/** Drops anything in a browser-held booking that no longer fits the config (a removed service, a past date). */
 export function sanitizeIntake(tenant: Tenant, s: Intake, now: Date = new Date()): Intake {
   const today = localTime(now, tenant.locale.timezone).date;
   let out: Intake = { ...s };

@@ -24,15 +24,12 @@ import {
   type Tenant,
 } from "./index";
 
-// Setup
 const load = (slug: string): Tenant => parseTenant(JSON.parse(readFileSync(new URL(`../../../tenants/${slug}/tenant.json`, import.meta.url), "utf8")));
 const aircon = load("aircon");
 const plumbing = load("plumbing");
 const renovation = load("renovation");
-// Tuesday 2026-10-27, 10:00 in Singapore (02:00 UTC).
 const TUE_10AM = new Date("2026-10-27T02:00:00Z");
 
-// Configs
 test("the three demo configs are valid", () => {
   for (const t of [aircon, plumbing, renovation]) assert.ok(t.services.length > 0, t.slug);
 });
@@ -51,7 +48,6 @@ test("a per_unit service without a quantity question is rejected", () => {
   assert.equal(tenantSchema.safeParse(raw).success, false);
 });
 
-// Prices
 test("money is formatted without float errors", () => {
   assert.equal(formatMoney(16350, "S$"), "S$163.50");
   assert.equal(formatMoney(5000, "S$"), "S$50");
@@ -90,7 +86,6 @@ test("included GST is shown, not added", () => {
 
 test("minimum charge and percent surcharge", () => {
   const e = estimate(renovation, { serviceId: "flooring", qty: 100, timing: { when: "this_week", slot: "morning" }, areaId: "landed" }, "en");
-  // 100 sq ft × 5.50 = 550, minimum 1,200 → +650; landed +8% of 1,200 = 96.
   assert.deepEqual(e.lines.map((l) => l.amount), [55000, 65000, 9600]);
 });
 
@@ -109,7 +104,6 @@ test("estimates come in the visitor's language", () => {
   assert.equal(e.serviceName, "常规保养");
 });
 
-// Booking flow
 test("problem flow: issue, recommended services, quantity, time, slot, area, estimate, contact", () => {
   let s: Intake = {};
   s = applyAction(aircon, s, { type: "start", flow: "problem" }, TUE_10AM);
@@ -126,7 +120,6 @@ test("problem flow: issue, recommended services, quantity, time, slot, area, est
   const when = renderIntake(aircon, s, "en", TUE_10AM);
   const pills = when.blocks.find((b) => b.type === "choices");
   assert.ok(pills && pills.type === "choices");
-  // The surcharge is shown on the option before it is chosen.
   assert.equal(pills.options.find((o) => o.label === "As soon as possible")?.hint, "+S$30");
   assert.equal(pills.options.find((o) => o.label === "This weekend")?.hint, "+S$20");
   s = applyAction(aircon, s, { type: "set", field: "when", value: "weekend" }, TUE_10AM);
@@ -159,7 +152,6 @@ test("back clears the last answer; changing an early answer clears the later one
   s = applyAction(aircon, s, { type: "back" }, TUE_10AM);
   assert.equal(s.date, undefined, "tomorrow + its date are one answer");
   assert.equal(s.when, undefined);
-  // A new service keeps the day and a quantity that still fits; a new problem clears the service.
   s = { flow: "price", service: "general_servicing", qty: 3, when: "this_week", slot: "morning" };
   s = applyAction(aircon, s, { type: "set", field: "service", value: "chemical_wash" }, TUE_10AM);
   assert.equal(s.qty, 3);
@@ -178,12 +170,10 @@ test("unknown ids, bad quantities and past dates are refused", () => {
 });
 
 test("asap means today in Singapore, even late at night UTC", () => {
-  // 23:30 UTC on Mon 26 Oct is 07:30 Tue 27 Oct in Singapore.
   const s = applyAction(aircon, { service: "general_servicing", qty: 1 }, { type: "set", field: "when", value: "asap" }, new Date("2026-10-26T23:30:00Z"));
   assert.equal(s.date, "2026-10-27");
 });
 
-// Emergencies and summaries
 test("emergency phrases match whole words in several languages, and not inside other words", () => {
   assert.equal(matchEmergency(aircon, "There are SPARKS coming out of my aircon!")?.id, "electrical");
   assert.equal(matchEmergency(aircon, "冷气有烧焦味")?.id, "electrical");
@@ -207,14 +197,12 @@ test("reference numbers avoid look-alike characters", () => {
   for (let i = 0; i < 200; i++) assert.match(makeRef("NG"), /^NG-[2-9A-HJ-NP-Z]{4}$/);
 });
 
-// Texts and opening hours
 test("every language has every interface text", () => {
   for (const lang of LANGS) assert.deepEqual(missingKeys(lang), [], lang);
 });
 
 test("opening hours follow the business's time zone", () => {
   assert.equal(isOpen(aircon, TUE_10AM), true);
-  // Sunday 2026-11-01 12:00 Singapore: closed, opens Monday 09:00.
   const sunday = new Date("2026-11-01T04:00:00Z");
   assert.equal(isOpen(aircon, sunday), false);
   assert.deepEqual(nextOpening(aircon, sunday), { day: 1, time: "09:00", inDays: 1 });

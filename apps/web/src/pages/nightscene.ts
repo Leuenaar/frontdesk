@@ -25,7 +25,6 @@ import {
   WebGLRenderer,
 } from "three";
 
-// Colours and numbers
 const COLORS = {
   fog: 0x0d1d2b,
   block: 0x08131d,
@@ -38,7 +37,7 @@ const COLORS = {
   aviation: 0xff4b3a,
   lamp: 0xffa646,
 };
-const SPAWN_EVERY = 0.85; // seconds between enquiries
+const SPAWN_EVERY = 0.85;
 const MAX_PACKETS = 12;
 const TRAIL = 14;
 const FLOOR_H = 2.8;
@@ -80,7 +79,6 @@ export function webglAvailable(): boolean {
   }
 }
 
-// (entry): Mount
 export function mountNightScene(canvas: HTMLCanvasElement, anchorEl: () => HTMLElement | null, onArrive: () => void): NightScene {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const renderer = new WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: "default", stencil: false, depth: true });
@@ -94,7 +92,6 @@ export function mountNightScene(canvas: HTMLCanvasElement, anchorEl: () => HTMLE
   const rand = rng(2347);
   const disposables: Array<{ dispose: () => void }> = [];
 
-  // The city
   interface Block {
     x: number;
     z: number;
@@ -103,7 +100,6 @@ export function mountNightScene(canvas: HTMLCanvasElement, anchorEl: () => HTMLE
     d: number;
   }
   const blocks: Block[] = [];
-  // Rows of HDB slabs receding into the fog; the near rows are what the camera sees clearly.
   const rows = [-18, -52, -92, -140, -200, -270];
   for (const z of rows) {
     let x = -190 + rand() * 20;
@@ -112,7 +108,6 @@ export function mountNightScene(canvas: HTMLCanvasElement, anchorEl: () => HTMLE
       const floors = 12 + Math.round(rand() * (z > -60 ? 9 : 14));
       const h = floors * FLOOR_H + 3;
       const gap = 8 + rand() * 16;
-      // Leave a clearing in the near row so the sky shows behind the phone.
       if (!(z === -18 && x > 30 && x < 80)) blocks.push({ x: x + w / 2, z: z + (rand() - 0.5) * 8, w, h, d: 7 });
       x += w + gap;
     }
@@ -134,7 +129,6 @@ export function mountNightScene(canvas: HTMLCanvasElement, anchorEl: () => HTMLE
   });
   scene.add(blockMesh);
 
-  // Ground
   const groundGeo = new PlaneGeometry(1400, 900);
   const groundMat = new MeshBasicMaterial({ color: COLORS.ground });
   disposables.push(groundGeo, groundMat);
@@ -143,10 +137,9 @@ export function mountNightScene(canvas: HTMLCanvasElement, anchorEl: () => HTMLE
   ground.position.z = -200;
   scene.add(ground);
 
-  // Windows: one instanced plane per window on the face that looks at the camera.
   interface Win {
     pos: Vector3;
-    state: 0 | 1 | 2; // 0 off, 1 lit at rest, 2 flashing (asking)
+    state: 0 | 1 | 2;
     flash: number;
     base: Color;
     near: boolean;
@@ -178,7 +171,6 @@ export function mountNightScene(canvas: HTMLCanvasElement, anchorEl: () => HTMLE
   winMesh.instanceColor = new InstancedBufferAttribute(winColors, 3);
   scene.add(winMesh);
 
-  // Corridor lights: the thin cool strip along every floor that makes an HDB block readable at night.
   const strips: Array<{ x: number; y: number; z: number; w: number }> = [];
   for (const b of blocks) {
     const floors = Math.floor((b.h - 3) / FLOOR_H);
@@ -199,7 +191,6 @@ export function mountNightScene(canvas: HTMLCanvasElement, anchorEl: () => HTMLE
   const glow = glowTexture();
   disposables.push(glow);
 
-  // Street lamps along the road in front, and red aviation lights on the tallest roofs.
   const lampPos: number[] = [];
   for (let x = -200; x <= 220; x += 13) lampPos.push(x, 0.8, 6, x + 6, 0.8, -36);
   const lampGeo = new BufferGeometry();
@@ -217,7 +208,6 @@ export function mountNightScene(canvas: HTMLCanvasElement, anchorEl: () => HTMLE
   disposables.push(avGeo, avMat);
   scene.add(new Points(avGeo, avMat));
 
-  // Far city lights on the horizon.
   const farN = 900;
   const far = new Float32Array(farN * 3);
   for (let i = 0; i < farN; i++) far.set([-420 + rand() * 840, 1 + Math.pow(rand(), 2.4) * 40, -330 - rand() * 120], i * 3);
@@ -227,7 +217,6 @@ export function mountNightScene(canvas: HTMLCanvasElement, anchorEl: () => HTMLE
   disposables.push(farGeo, farMat);
   scene.add(new Points(farGeo, farMat));
 
-  // Enquiry packets
   interface Packet {
     on: boolean;
     t: number;
@@ -260,7 +249,6 @@ export function mountNightScene(canvas: HTMLCanvasElement, anchorEl: () => HTMLE
     return s;
   });
 
-  // Arrival ring at the phone.
   const ringGeo = new RingGeometry(0.92, 1, 48);
   const ringMat = new MeshBasicMaterial({ color: COLORS.packet, transparent: true, opacity: 0, depthTest: false, depthWrite: false, fog: false });
   disposables.push(ringGeo, ringMat);
@@ -321,7 +309,6 @@ export function mountNightScene(canvas: HTMLCanvasElement, anchorEl: () => HTMLE
     p.speed = 0.42 + Math.random() * 0.22;
   }
 
-  // Camera and the phone target
   const base = { pos: new Vector3(-10, 9, 190), look: new Vector3(18, 31, -80) };
   const pointer = new Vector2(0, 0);
   const pointerEased = new Vector2(0, 0);
@@ -344,7 +331,6 @@ export function mountNightScene(canvas: HTMLCanvasElement, anchorEl: () => HTMLE
     look.x += pointerEased.x * 2;
     camera.lookAt(look);
     camera.updateMatrixWorld();
-    // The phone's screen position, pushed 34 units in front of the camera.
     tmpA.set(anchorNdc.x, anchorNdc.y, 0.5).unproject(camera).sub(camera.position).normalize();
     anchor.copy(camera.position).addScaledVector(tmpA, 60);
     ring.position.copy(anchor);
@@ -357,13 +343,11 @@ export function mountNightScene(canvas: HTMLCanvasElement, anchorEl: () => HTMLE
     const h = Math.max(1, Math.round(r.height));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    // Narrow screens: pull back so the blocks still fill the frame.
     camera.fov = w / h < 0.9 ? 52 : w / h < 1.3 ? 42 : 34;
     camera.updateProjectionMatrix();
     measureAnchor();
   }
 
-  // Loop and quality
   let last = performance.now();
   let clock = 0;
   let spawnIn = 0.4;
@@ -383,7 +367,6 @@ export function mountNightScene(canvas: HTMLCanvasElement, anchorEl: () => HTMLE
       spawnIn = (lowQuality ? 1.6 : 1) * SPAWN_EVERY * (0.6 + Math.random() * 0.8);
     }
 
-    // Asking windows fade from hi-vis to a warm "answered" light.
     for (const p of packets) {
       if (!p.on) continue;
       const w = wins[p.win]!;
@@ -436,10 +419,8 @@ export function mountNightScene(canvas: HTMLCanvasElement, anchorEl: () => HTMLE
       ringMat.opacity = (1 - ringT) * 0.7;
     }
 
-    // Aviation lights blink together, the way they do on real roofs.
     avMat.opacity = Math.sin(clock * 3.2) > 0.2 ? 1 : 0.12;
 
-    // A few resting windows switch on or off now and then, so the city breathes.
     if (Math.random() < dt * 1.5) {
       const i = Math.floor(Math.random() * wins.length);
       const w = wins[i]!;
@@ -480,7 +461,6 @@ export function mountNightScene(canvas: HTMLCanvasElement, anchorEl: () => HTMLE
   function loop(now: number) {
     raf = requestAnimationFrame(loop);
     const ms = now - last;
-    // Cap at about 60 fps on 120 and 144 Hz screens.
     if (ms < 15.5) return;
     last = now;
     adapt(ms);
@@ -498,11 +478,9 @@ export function mountNightScene(canvas: HTMLCanvasElement, anchorEl: () => HTMLE
     raf = 0;
   }
 
-  // Mount and teardown
   resize();
   placeCamera(0);
   if (reduced) {
-    // One still frame: a lit city, no motion.
     wins.forEach((w, i) => {
       if (w.near && Math.random() < 0.1) setWin(i, answered);
     });
@@ -532,7 +510,6 @@ export function mountNightScene(canvas: HTMLCanvasElement, anchorEl: () => HTMLE
   window.addEventListener("pointermove", onMove, { passive: true });
   const onScroll = () => measureAnchor();
   window.addEventListener("scroll", onScroll, { passive: true });
-  // The phone loads its widget after the scene starts; measure again once it settles.
   const remeasure = window.setTimeout(measureAnchor, 900);
   start();
 

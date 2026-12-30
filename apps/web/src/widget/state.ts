@@ -1,6 +1,5 @@
 import type { Block, Intake, Lang, ReplyKind, Turn } from "@frontdesk/core/types";
 
-// State shape
 export type Msg =
   | { id: string; role: "user"; text: string }
   | { id: string; role: "bot"; kind: ReplyKind | "welcome"; blocks: Block[] };
@@ -21,7 +20,6 @@ export const uid = () =>
     ? crypto.randomUUID()
     : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, (c) => (Number(c) ^ (Math.random() * 16) >> (Number(c) / 4)).toString(16));
 
-// Saving and reading
 const MAX_MESSAGES = 60;
 const key = (slug: string) => `frontdesk:${slug}`;
 
@@ -30,7 +28,6 @@ export function load(slug: string): Saved | undefined {
     const raw = sessionStorage.getItem(key(slug));
     if (!raw) return undefined;
     const s = JSON.parse(raw) as Saved;
-    // An emergency reply is not restored: after a reload the visitor starts calm, the card is not shown again out of context.
     return s && typeof s.sessionId === "string" && Array.isArray(s.messages) ? s : undefined;
   } catch {
     return undefined;
@@ -41,7 +38,6 @@ export function save(slug: string, s: Saved): void {
   try {
     sessionStorage.setItem(key(slug), JSON.stringify({ ...s, messages: s.messages.slice(-MAX_MESSAGES), history: s.history.slice(-8) }));
   } catch {
-    // Private mode or full storage: the chat still works, it just does not survive a reload.
   }
 }
 
@@ -49,11 +45,9 @@ export function clear(slug: string): void {
   try {
     sessionStorage.removeItem(key(slug));
   } catch {
-    /* nothing to do */
   }
 }
 
-// Brand colours
 function rgb(hex: string): [number, number, number] {
   const n = parseInt(hex.slice(1), 16);
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
@@ -71,7 +65,6 @@ const mix = (hex: string, withHex: string, amount: number) => {
   return `#${a.map((c, i) => Math.round(c * (1 - amount) + b[i]! * amount).toString(16).padStart(2, "0")).join("")}`;
 };
 
-/** CSS variables for one brand: the brand colour, readable text on it, and soft tints. */
 export function brandVars(color: string, ink: string): Record<string, string> {
   const onBrand = lum(color) > 0.45 ? ink : "#ffffff";
   return {

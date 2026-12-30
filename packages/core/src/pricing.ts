@@ -3,10 +3,8 @@ import type { Modifier, Service, Slot, Tenant, When } from "./schema";
 import { pick, type Lang } from "./text";
 import { t } from "./ui";
 
-// Input and result
 export interface Timing {
   when: When;
-  /** YYYY-MM-DD in the business's time zone. Known for asap, tomorrow, weekend and date. */
   date?: string;
   slot?: Slot;
 }
@@ -21,13 +19,11 @@ export interface PriceSelection {
 export interface EstimateLine {
   label: string;
   detail?: string;
-  /** In cents. Negative for a discount. */
   amount: number;
   kind: "base" | "minimum" | "modifier";
 }
 
 export interface Estimate {
-  /** exact = a full price; from = a starting price; inspection = only the visit fee is known. */
   kind: "exact" | "from" | "inspection";
   serviceId: string;
   serviceName: string;
@@ -38,15 +34,12 @@ export interface Estimate {
   subtotal: number;
   tax: { label: string; rate: number; amount: number; included: boolean } | null;
   total: number;
-  /** "About 2 h on site", when the business gave a duration. */
   duration?: string;
   note: string;
 }
 
-// Money
 export const toCents = (amount: number) => Math.round(amount * 100);
 
-/** S$1,234.50 or S$50 (no ".00" for whole amounts). */
 export function formatMoney(cents: number, symbol: string): string {
   const negative = cents < 0;
   const abs = Math.abs(cents);
@@ -57,11 +50,10 @@ export function formatMoney(cents: number, symbol: string): string {
 
 export function formatDuration(mins: number, lang: Lang): string {
   if (mins < 60) return t(lang, "minutes_short", { m: mins });
-  const hours = Math.round((mins / 60) * 2) / 2; // nearest half hour
+  const hours = Math.round((mins / 60) * 2) / 2;
   return t(lang, "hours_short", { h: Number.isInteger(hours) ? hours : hours.toFixed(1) });
 }
 
-// The service's own price
 function unitPrice(service: Service, qty: number): number {
   if (service.pricing.type !== "per_unit") return 0;
   let price = service.pricing.tiers[0]!.price;
@@ -91,7 +83,6 @@ function baseLines(service: Service, qty: number, symbol: string, lang: Lang): E
   }
 }
 
-// Which surcharges apply
 export function modifierApplies(m: Modifier, sel: PriceSelection): boolean {
   const w = m.when;
   if (w.services && !w.services.includes(sel.serviceId)) return false;
@@ -100,7 +91,6 @@ export function modifierApplies(m: Modifier, sel: PriceSelection): boolean {
   if (w.timing && (!sel.timing || !w.timing.includes(sel.timing.when))) return false;
   if (w.slots && (!sel.timing?.slot || !w.slots.includes(sel.timing.slot))) return false;
   if (w.days) {
-    // "A weekday this week" has no fixed day: day-based surcharges (weekends) do not apply to it.
     if (!sel.timing?.date) return false;
     if (!w.days.includes(dayOfDate(sel.timing.date))) return false;
   }
@@ -113,16 +103,13 @@ function modifierLine(m: Modifier, baseCents: number, qty: number, lang: Lang): 
   return { label: pick(m.label, lang), amount, kind: "modifier" };
 }
 
-// Tax and total
 function taxOf(tenant: Tenant, subtotal: number): Estimate["tax"] {
   const { label, rate, included } = tenant.tax;
   if (rate === 0) return null;
-  // Included: the amount already inside the price. Not included: added on top.
   const amount = included ? subtotal - Math.round(subtotal / (1 + rate)) : Math.round(subtotal * rate);
   return { label, rate, amount, included };
 }
 
-// Main function
 export class PricingError extends Error {}
 
 export function estimate(tenant: Tenant, sel: PriceSelection, lang: Lang): Estimate {
@@ -165,7 +152,6 @@ export function estimate(tenant: Tenant, sel: PriceSelection, lang: Lang): Estim
   };
 }
 
-/** "From S$50" for a service card (cheapest tier, before surcharges and tax). */
 export function priceTag(tenant: Tenant, service: Service, lang: Lang): string {
   const symbol = tenant.locale.currencySymbol;
   const p = service.pricing;

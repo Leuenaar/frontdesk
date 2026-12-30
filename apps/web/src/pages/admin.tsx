@@ -2,7 +2,6 @@ import { render } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import "./pages.css";
 
-// Data shape
 interface Job {
   ref: string;
   createdAt: string;
@@ -50,7 +49,6 @@ const ago = (iso: string) => {
   return h < 24 ? `${h} h ago` : `${Math.round(h / 24)} d ago`;
 };
 
-// Dashboard key
 function readKey(): string {
   try {
     return sessionStorage.getItem(KEY) ?? "";
@@ -89,7 +87,6 @@ function KeyForm({ onKey }: { onKey: (k: string) => void }) {
   );
 }
 
-// Short report
 function Report({ o }: { o: Overview }) {
   const items = [
     { value: String(o.counts.today), label: "requests today" },
@@ -110,7 +107,6 @@ function Report({ o }: { o: Overview }) {
   );
 }
 
-// Jobs
 function Jobs({ data, onStatus }: { data: Data; onStatus: (ref: string, s: Job["status"]) => void }) {
   const o = data.overview;
   if (!data.jobs.length) {
@@ -160,7 +156,6 @@ function Jobs({ data, onStatus }: { data: Data; onStatus: (ref: string, s: Job["
   );
 }
 
-// Chart and side lists
 function Chart({ o }: { o: Overview }) {
   const max = Math.max(1, ...o.daily.map((d) => d.count));
   const w = 14 * 22;
@@ -239,9 +234,6 @@ function Side({ o }: { o: Overview }) {
   );
 }
 
-// Sample data for an empty demo dashboard
-// A demo business deletes its requests after a day, so a visitor often finds it empty.
-// These example requests (clearly labelled on the page) show what an owner would see.
 type SampleJob = [service: string, qty: number, cents: number, kind: Job["estimateKind"], hoursAgo: number, afterHours: boolean, lang: string, status: Job["status"], details: string, initial: string, last2: string];
 const SAMPLES: Record<string, { jobs: SampleJob[]; questions: Array<[string, number, number]> }> = {
   aircon: {
@@ -347,7 +339,6 @@ function sampleData(base: Data): Data {
   };
 }
 
-// Page
 function Page() {
   const [key, setKey] = useState(readKey());
   const [data, setData] = useState<Data>();
@@ -357,7 +348,6 @@ function Page() {
     fetchData(k)
       .then((d) => {
         if (d === "denied") return setState("denied");
-        // An empty demo dashboard shows labelled sample requests; the first real request replaces them.
         if (d.access === "demo" && d.jobs.length === 0) setData((prev) => (prev?.sample ? prev : sampleData(d)));
         else setData(d);
         setState("ok");
@@ -388,7 +378,6 @@ function Page() {
           try {
             sessionStorage.setItem(KEY, k);
           } catch {
-            /* the key then lasts only for this page view */
           }
           setKey(k);
         }}

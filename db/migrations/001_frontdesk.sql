@@ -1,6 +1,5 @@
 begin;
 
--- Bookings
 create table if not exists public.fd_jobs (
   tenant      text        not null check (tenant ~ '^[a-z0-9][a-z0-9-]{1,39}$'),
   ref         text        not null check (char_length(ref) between 4 and 20),
@@ -11,7 +10,6 @@ create table if not exists public.fd_jobs (
 );
 create index if not exists fd_jobs_tenant_created on public.fd_jobs (tenant, created_at desc);
 
--- Unanswered questions (already masked by the server)
 create table if not exists public.fd_unanswered (
   id          bigint generated always as identity primary key,
   tenant      text        not null check (tenant ~ '^[a-z0-9][a-z0-9-]{1,39}$'),
@@ -22,7 +20,6 @@ create table if not exists public.fd_unanswered (
 );
 create index if not exists fd_unanswered_tenant_created on public.fd_unanswered (tenant, created_at desc);
 
--- Access: only the server's service_role key
 alter table public.fd_jobs enable row level security;
 alter table public.fd_unanswered enable row level security;
 revoke all on public.fd_jobs, public.fd_unanswered from anon, authenticated;

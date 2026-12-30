@@ -11,12 +11,10 @@ import { createStore } from "./store/stores";
 import type { Store } from "./store/types";
 import { loadTenants, type Registry } from "./tenants";
 
-// Embedding model
 export function createEmbedder(settings: Settings): Embedder {
   return settings.embeddings === "fake" ? createFakeEmbedder() : createE5Embedder({ cacheDir: settings.modelCacheDir });
 }
 
-// Assembling everything
 export interface Booted {
   registry: Registry;
   brain: Brain;
@@ -47,7 +45,6 @@ export async function boot(settings: Settings, env: Record<string, string | unde
   return { registry, brain, store, limiter, chat, jobs };
 }
 
-// Deleting old data
 export async function purgeAll(registry: Registry, store: Store, now: Date, log: (m: string) => void): Promise<void> {
   for (const { tenant } of registry.values()) {
     const before = new Date(now.getTime() - tenant.retentionDays * 86_400_000).toISOString();
