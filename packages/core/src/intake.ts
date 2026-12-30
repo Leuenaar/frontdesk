@@ -133,6 +133,7 @@ function setField(tenant: Tenant, s: Intake, field: Field, value: string | numbe
       if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < today || date > addDays(today, MAX_DAYS_AHEAD)) {
         throw new IntakeError("pick a date from today up to two months ahead");
       }
+      if (date === today) return { ...base, when: "asap", date };
       // A date keeps an earlier "weekend" choice; otherwise it becomes a picked date.
       return { ...base, when: s.when === "weekend" ? "weekend" : "date", date };
     }
@@ -456,6 +457,7 @@ export function sanitizeIntake(tenant: Tenant, s: Intake, now: Date = new Date()
   const service = serviceOf(tenant, out.service);
   if (out.qty !== undefined && service && (!needsQty(service) || out.qty > (service.quantity?.max ?? 1))) delete out.qty;
   if (out.date && (out.date < today || out.date > addDays(today, MAX_DAYS_AHEAD))) out = clearFrom(out, "when");
+  if (out.date === today && out.when !== undefined) out.when = "asap";
   if (out.area && !tenant.areas.some((a) => a.id === out.area)) out = clearFrom(out, "area");
   if ((out.stage === "contact" || out.stage === "done") && !isComplete(tenant, { ...out, stage: "collect" })) out.stage = "collect";
   if (s.stage && out.stage === undefined) out.stage = s.stage;
