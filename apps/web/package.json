@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit -p tsconfig.json && vite build && vite build -c vite.widget.config.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test": "node --import tsx --test \"src/**/*.test.ts\""
+    "test": "node --import tsx --test src/widget/*.test.ts"
   },
   "dependencies": {
     "@frontdesk/core": "*",
@@ -19,6 +19,6 @@
     "@preact/preset-vite": "^2.10.0",
     "@types/node": "^22.0.0",
     "tsx": "^4.19.0",
-    "vite": "^6.4.4"
+    "vite": "^6.4.6"
   }
 }
