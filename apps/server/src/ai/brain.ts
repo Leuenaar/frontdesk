@@ -1,7 +1,7 @@
 import { SLOTS, WHENS, pick, type Intake, type Lang, type Slot, type Tenant, type Turn, type When } from "@frontdesk/core";
 import { z } from "zod";
 import type { Hit } from "../knowledge/index";
-import { extractJson, type ModelClient } from "./anthropic";
+import { ModelError, extractJson, type ModelClient } from "./anthropic";
 
 // Result shapes
 export const INTENTS = ["question", "price", "book", "problem", "emergency", "human", "small_talk", "out_of_scope"] as const;
@@ -42,7 +42,7 @@ export const LANGUAGE_NAMES: Record<string, string> = { en: "English", zh: "Simp
 // Understanding prompt
 function understandPrompt(tenant: Tenant): string {
   const services = tenant.services.map((s) => `${s.id} = ${pick(s.name, "en")}${s.pricing.type === "per_unit" && s.quantity ? ` (counted in ${pick(s.quantity.unit, "en")})` : ""}`).join("\n");
-  const issues = tenant.issues.map((i) => `${i.id} = ${pick(i.label, "en")}`).join("\n") || "(none)";
+  const issues = tenant.issues.map((i) => `${i.id} = ${pick(i.label, "en")}${i.emergency ? " (danger)" : ""}`).join("\n") || "(none)";
   const areas = tenant.areas.map((a) => `${a.id} = ${pick(a.label, "en")}`).join("\n") || "(none)";
   return `You read messages sent to the website chat of ${tenant.name}, a ${tenant.vertical} business. You do not reply to the visitor. You only return one JSON object that describes the message.
 
@@ -62,13 +62,14 @@ Intents:
 - question: asks for information (how, what, why, policies, how long, payment, warranty). Also a question about one price ("how much is a chemical wash?") is a question.
 - price: wants a price or quote for their own job ("how much for 3 units?", "quote please").
 - book: wants to book, schedule or have someone come.
-- problem: describes something broken or wrong at home without asking a question.
-- emergency: danger right now (fire, sparks, smoke, burning smell, gas smell, electric shock, flooding, burst pipe).
+- problem: describes something broken or wrong at home, with no danger, without asking a question.
+- emergency: danger to people or the home that is not yet made safe (fire, sparks, smoke, burning smell, gas smell, electric shock, flooding, burst pipe, bare wires, water near electricity, or a switch, outlet, plug or wire that is hot, melted, scorched or crackling).
 - human: asks for a person, a call back, the phone number, or to talk to the team.
 - small_talk: greetings, thanks, "are you a bot?", goodbye.
 - out_of_scope: anything unrelated to this business.
 
 Rules:
+- Check for danger first. Choose emergency even when the message is worded as a question, asks for a price, sounds calm or is badly spelled.
 - Use only ids from the lists. If nothing fits, use null. Never invent an id.
 - qty only when the visitor states a number of items (units, taps, rooms, feet, square feet).
 - "Malay" is "ms", "Indonesian" is "id"; Singlish and English are "en"; Chinese is "zh"; Tamil is "ta".
@@ -131,21 +132,23 @@ export function cleanSlots(tenant: Tenant, raw: Partial<Record<keyof Slots, unkn
 }
 
 // The AI brain (Claude)
+const MAX_TOKENS = 2000;
+
 export function createAiBrain(client: ModelClient, efforts: { router: string; answer: string }): Brain {
   return {
     mode: "ai",
     async understand({ tenant, message, history, intake, uiLang }) {
       const user = `${history.length ? `Conversation so far:\n${historyText(history)}\n\n` : ""}Booking so far: ${JSON.stringify(intake)}\nThe visitor's interface language: ${uiLang}\n\nNew message:\n<message>${message}</message>`;
-      const c = await client.complete({ system: understandPrompt(tenant), user, maxTokens: 300, effort: efforts.router });
+      const c = await client.complete({ system: understandPrompt(tenant), user, maxTokens: MAX_TOKENS, effort: efforts.router });
       const parsed = understandingSchema.safeParse(extractJson(c.text));
-      if (!parsed.success) return { lang: uiLang, query: message, intent: "question", slots: {} };
+      if (!parsed.success) throw new ModelError(`The model reply could not be read (stop reason: ${c.stopReason})`);
       const { lang, query, intent, ...slots } = parsed.data;
       return { lang, query: query || message, intent, slots: cleanSlots(tenant, slots) };
     },
     async answer({ tenant, message, query, lang, hits, history }) {
       const excerpts = hits.map((h) => `<excerpt id="${h.chunk.id}" title="${h.chunk.title}">\n${h.chunk.text}\n</excerpt>`).join("\n");
       const user = `${excerpts}\n\n${history.length ? `Conversation so far:\n${historyText(history)}\n\n` : ""}Visitor's question (English search form: "${query}"):\n<message>${message}</message>`;
-      const c = await client.complete({ system: answerPrompt(tenant, lang), user, maxTokens: 400, effort: efforts.answer });
+      const c = await client.complete({ system: answerPrompt(tenant, lang), user, maxTokens: MAX_TOKENS, effort: efforts.answer });
       const parsed = answerSchema.safeParse(extractJson(c.text));
       if (!parsed.success) return { found: false, text: "", used: [] };
       const valid = new Set(hits.map((h) => h.chunk.id));

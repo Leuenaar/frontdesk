@@ -32,6 +32,8 @@ const scripted: ModelClient = {
       else if (/保修/.test(msg)) out = { lang: "zh", query: "how long is the warranty", intent: "question" };
       else if (/drone/i.test(msg)) out = { lang: "en", query: "drone delivery", intent: "question" };
       else if (/football/i.test(msg)) out = { lang: "en", query: "football scores", intent: "out_of_scope" };
+      else if (/hot plug/i.test(msg)) out = { lang: "en", query: "is a hot plug a problem", intent: "question", issue: "burning" };
+      else if (/cut off/i.test(msg)) return { text: "", stopReason: "max_tokens", inputTokens: 1000, outputTokens: 300 };
       else if (/person/i.test(msg)) out = { lang: "en", query: "talk to a person", intent: "human" };
       else out = { lang: "en", query: msg, intent: "small_talk" };
     } else {
@@ -174,6 +176,18 @@ test("danger words get the safety card without any model call", async () => {
   const card = reply.blocks.find((b) => b.type === "emergency");
   assert.ok(card && card.type === "emergency" && card.contacts[0]!.phone === "995");
   assert.equal(modelCalls, before);
+});
+
+test("a danger worded as a question still gets the safety card", async () => {
+  const { reply } = await chat({ message: "hot plug on my aircon, is that ok?" });
+  assert.equal(reply.kind, "emergency");
+  assert.ok(reply.blocks.some((b) => b.type === "emergency"));
+});
+
+test("a cut off reply from the model hands over to keyword matching", async () => {
+  const { reply } = await chat({ message: "Book general servicing 2 units tomorrow, cut off" }, "aircon", { "x-forwarded-for": "10.0.0.11" });
+  assert.equal(reply.kind, "flow");
+  assert.equal(reply.intake.service, "general_servicing");
 });
 
 test("when the model is down the visitor still gets a useful reply", async () => {

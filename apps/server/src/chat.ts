@@ -139,10 +139,11 @@ async function handleMessage(deps: ChatDeps, loaded: LoadedTenant, req: ChatRequ
     u = await deps.fallbackBrain.understand({ tenant, message, history: req.history, intake, uiLang });
   }
   const lang: Lang = isLang(u.lang) ? u.lang : uiLang;
+  const fromIssue = tenant.issues.find((i) => i.id === u.slots.issue)?.emergency;
+  const inBooking = u.intent === "price" || u.intent === "book" || u.intent === "problem";
 
-  switch (u.intent) {
+  switch (fromIssue && !inBooking ? "emergency" : u.intent) {
     case "emergency": {
-      const fromIssue = tenant.issues.find((i) => i.id === u.slots.issue)?.emergency;
       const e = tenant.emergencies.find((x) => x.id === fromIssue) ?? tenant.emergencies[0];
       return emergencyReply(tenant, e, lang, intake);
     }
