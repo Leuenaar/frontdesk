@@ -2,10 +2,10 @@
 name: ai-front-desk-builder
 description: Builds a website front desk chatbot for a service business from its price list and web pages. The model reads what the customer wants, while code works out every estimate, booking step and matched safety message from one config file. Use when someone asks for a quote bot, a booking chatbot, an AI receptionist for a website, or wants a chatbot that answers from a small business's own prices and pages. Also use to check an existing business chatbot for invented prices.
 license: MIT
-compatibility: Needs git, Node.js 20 or later and internet access to clone the engine and install its npm packages. An Anthropic API key is optional.
+compatibility: Needs git, Node.js 20.19 or later and internet access to clone the engine and install its npm packages. An Anthropic API key is optional.
 metadata:
   author: Leuenaar (Harva Heru)
-  version: "1.1.5"
+  version: "1.1.6"
 ---
 
 # AI Front Desk Builder
@@ -15,6 +15,20 @@ metadata:
 **The one gap:** when a customer asks a question in words ("how much is a fan install?"), the model writes the answer from the business's pages and copies the price from there. It is told to copy exactly, but the engine does not check the number. Test those answers (row Q5 in the checklist).
 
 You turn a price list and a few web pages into one config folder for Frontdesk, an open source (MIT) chat engine. Then you prove the bot quotes the right numbers before anyone puts it on a website.
+
+## How the engine works
+
+Know this before you change a config or explain a result.
+
+| Step | Who does it |
+|---|---|
+| 1. A danger phrase is in the message | Code shows the fixed safety card. The model is not called |
+| 2. Read any other typed message | The model returns an intent and ids. Ids that are not in the config are dropped |
+| 3. A price, a booking or a problem | Code asks for the next missing choice, then prices the job |
+| 4. A question | Code searches the business's pages, the model answers from them, and code removes sources that do not exist |
+| 5. The booking arrives | The server prices the job again and refuses a total sent by the browser |
+
+A tapped button goes straight to step 3 and never calls the model. If the model is down or its reply cannot be read in step 2, keyword matching reads the message. If it fails in step 4, the customer gets a WhatsApp button.
 
 ## What this skill touches
 
