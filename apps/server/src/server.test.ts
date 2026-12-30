@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync } from "node:fs";
-import type { AddressInfo } from "node:net";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { createServer, type AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, test } from "node:test";
@@ -9,12 +9,14 @@ import { createAnthropicClient, extractJson, type ModelClient } from "./ai/anthr
 import { createAiBrain } from "./ai/brain";
 import { createApp } from "./app";
 import { boot } from "./boot";
+import { createFakeEmbedder } from "@frontdesk/embed";
 import { chunkMarkdown, priceChunks } from "./knowledge/chunk";
 import { createLimiter } from "./limiter";
 import { notifyOwner, signBody } from "./notify";
 import { loadSettings, ROOT } from "./settings";
 import { createFileStore, createMemoryStore, createSupabaseStore } from "./store/stores";
 import { maskPersonal, type JobRecord } from "./store/types";
+import { loadTenants } from "./tenants";
 
 let modelCalls = 0;
 let modelDown = false;
@@ -337,6 +339,85 @@ test("notifications: missing secrets mean 'off', failures are reported, never th
   assert.deepEqual(await notifyOwner(aircon, job, { env: {}, fetchFn: failing }), { telegram: "off", email: "off", webhook: "off" });
   const r = await notifyOwner(aircon, job, { env, fetchFn: failing, log: () => {} });
   assert.deepEqual(r, { telegram: "failed", email: "off", webhook: "failed" });
+});
+
+async function smtpServer(): Promise<{ port: number; seen: { commands: string[]; message: string }; close: () => void }> {
+  const seen = { commands: [] as string[], message: "" };
+  const server = createServer((socket) => {
+    let buffer = "";
+    let inData = false;
+    socket.on("error", () => {});
+    socket.write("220 mail.test ESMTP\r\n");
+    socket.on("data", (chunk) => {
+      buffer += chunk.toString("utf8");
+      for (;;) {
+        if (inData) {
+          const end = buffer.indexOf("\r\n.\r\n");
+          if (end < 0) return;
+          seen.message = buffer.slice(0, end);
+          buffer = buffer.slice(end + 5);
+          inData = false;
+          socket.write("250 queued\r\n");
+          continue;
+        }
+        const end = buffer.indexOf("\r\n");
+        if (end < 0) return;
+        const line = buffer.slice(0, end);
+        buffer = buffer.slice(end + 2);
+        seen.commands.push(line);
+        if (/^EHLO/i.test(line)) socket.write("250-mail.test\r\n250 AUTH PLAIN\r\n");
+        else if (/^AUTH PLAIN/i.test(line)) socket.write("235 ok\r\n");
+        else if (/^DATA/i.test(line)) {
+          inData = true;
+          socket.write("354 go ahead\r\n");
+        } else if (/^QUIT/i.test(line)) socket.end("221 bye\r\n");
+        else socket.write("250 ok\r\n");
+      }
+    });
+  });
+  server.listen(0, "127.0.0.1");
+  await new Promise((r) => server.once("listening", r));
+  return { port: (server.address() as AddressInfo).port, seen, close: () => server.close() };
+}
+
+test("email job cards go out over SMTP; a dead mail server is reported, never thrown", async () => {
+  const mail = await smtpServer();
+  const job = sampleJob("NG-MAIL", new Date().toISOString());
+  const smtp = { host: "127.0.0.1", port: mail.port, user: "desk", pass: "pw", from: "Frontdesk <desk@example.com>" };
+  const mailEnv = { AIRCON_NOTIFY_EMAIL: "Owner <owner@example.com>" };
+  const ok = await notifyOwner(aircon, job, { env: mailEnv, smtp });
+  mail.close();
+  assert.equal(ok.email, "sent");
+  assert.ok(mail.seen.commands.includes(`AUTH PLAIN ${Buffer.from("\0desk\0pw").toString("base64")}`));
+  assert.ok(mail.seen.commands.some((c) => /^MAIL FROM:<desk@example\.com>/.test(c)));
+  assert.ok(mail.seen.commands.includes("RCPT TO:<owner@example.com>"));
+  assert.match(mail.seen.message, /^Subject: New booking request NG-MAIL/m);
+  const logged: string[] = [];
+  const down = await notifyOwner(aircon, job, { env: mailEnv, smtp, log: (m) => logged.push(m) });
+  assert.equal(down.email, "failed");
+  assert.match(logged.join(), /email failed/);
+  assert.ok(!logged.join().includes("pw"));
+  const refused = await notifyOwner(aircon, job, { env: { AIRCON_NOTIFY_EMAIL: "not an address" }, smtp, log: () => {} });
+  assert.equal(refused.email, "failed");
+});
+
+test("a broken business config stops the start and names the file and the field", async () => {
+  const load = (change: (config: Record<string, any>) => void) => {
+    const root = mkdtempSync(join(tmpdir(), "fd-tenants-"));
+    const config = JSON.parse(readFileSync(join(ROOT, "tenants/aircon/tenant.json"), "utf8")) as Record<string, any>;
+    change(config);
+    mkdirSync(join(root, "aircon"));
+    writeFileSync(join(root, "aircon", "tenant.json"), JSON.stringify(config));
+    return loadTenants(root, createFakeEmbedder(), join(root, "cache"));
+  };
+  assert.equal((await load(() => {})).size, 1);
+  const names = (field: string) => (e: Error) => e.message.includes("tenants/aircon/tenant.json") && e.message.includes(field);
+  await assert.rejects(load((c) => (c.services[0].pricing.tiers[0].price = -5)), names("price"));
+  await assert.rejects(load((c) => (c.contact.whatsapp = "+65 9000 0000")), names("whatsapp"));
+  await assert.rejects(load((c) => delete c.hours.mon), names("mon"));
+  await assert.rejects(load((c) => (c.modifiers[0].when.days = [9])), names("days"));
+  await assert.rejects(load((c) => (c.issues[0].recommend = ["nope"])), names("unknown service"));
+  await assert.rejects(load((c) => (c.slug = "other")), names("must match"));
 });
 
 test("model client: sends key, version and effort; reports API errors without the key", async () => {
