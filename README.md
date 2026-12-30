@@ -47,10 +47,11 @@ Visitor types a message ─► 1. danger words? ──► safety card (fixed tex
                                 question ─► search the business's pages ─► AI answers from those pages only
                                             ─► server keeps only real source ids ─► answer + sources
                                             ─► nothing found ─► "I don't have that" + WhatsApp + logged (masked)
+                                danger ─► safety card (fixed text), also when it is worded as a question
                                 person ─► WhatsApp with the conversation summary
 ```
 
-**The AI understands, the code decides.** The model never writes a price, a booking step, a surcharge or a safety instruction. Prices come from `packages/core/src/pricing.ts`, which reads the config and counts in cents. The price list the AI reads for questions is generated from the same config, so answers and estimates cannot disagree.
+**The AI understands, the code decides.** The model never works out a price, a booking step, a surcharge or a safety instruction. Prices come from `packages/core/src/pricing.ts`, which reads the config and counts in cents. The price list the AI reads for questions is generated from the same config. When a visitor asks for a price in words, the AI copies the amount from that list, and the server does not check the copied number yet.
 
 ### Repository
 
@@ -61,6 +62,7 @@ Visitor types a message ─► 1. danger words? ──► safety card (fixed tex
 | `apps/server` | Express server: chat, bookings, notifications, dashboard API, knowledge search, limits, stores |
 | `apps/web` | The widget (`widget.js`, Preact in a Shadow DOM), the product page, the demo business sites and the dashboard |
 | `tenants/` | One folder per business. Three demo businesses under the Leuenaar Labs name (example prices, policies and placeholder contact numbers): Leuenaar Labs Aircon, Leuenaar Labs Plumbing, Leuenaar Labs Renovation |
+| `skills/` | An agent skill that builds a business folder from a price list and web pages |
 | `db/migrations` | Optional Supabase tables when `STORE=supabase` |
 | `deploy/` | systemd unit and nginx site for a VPS (guide in `docs/DEPLOY.md`) |
 | `docs/` | Deploy guide and media for this README |
@@ -111,6 +113,15 @@ The first start downloads the embedding model (about 118 MB) into `data/models`.
 4. Add the secrets to `.env`, run `npm run tenant:check -- <slug>`, restart.
 5. On the business's site: `<script src="https://<your-frontdesk-domain>/widget.js" data-tenant="<slug>" defer></script>`.
 
+## Agent skill
+
+`skills/ai-front-desk-builder` is a free skill for Claude and other agents that read `SKILL.md` files. It turns a price list and a few web pages into a business folder for this engine, then tests the quotes against prices worked out by hand.
+
+1. Copy `skills/ai-front-desk-builder` to `~/.claude/skills/`, or to your agent's own skills folder.
+2. Give the agent the price list and the FAQ, and ask it to build a front desk bot.
+
+The agent lists conflicting and missing prices and asks about them before it builds. Test results and known limits are in the skill's `SKILL.md`.
+
 ## Environment variables
 
 Copy `.env.example` to `.env`. Every variable is optional; the defaults run a local demo in mock mode.
@@ -157,7 +168,9 @@ The per-business names are not fixed: each `tenant.json` names its own variables
 
 - The interface texts in 中文, Bahasa Melayu, தமிழ் and Bahasa Indonesia were written with AI help and have not been checked by native speakers.
 - The three demo businesses use the Leuenaar Labs name; their prices and policies are examples, and their booking requests reach no technician. Emergency numbers (995, PUB, gas emergency line) were checked against public Singapore sources in October 2026; check them again before a real launch.
-- The AI pipeline was tested with a scripted stand-in model and the HTTP server end to end; it has not yet been run against the live Claude API in this repository.
+- On 30 December 2026 the chat logic ran against the live Claude API (Claude Haiku 5.5) with 330 messages for a made-up electrician, three times each. It showed the safety card for 59 of 60 danger messages in every run and raised 3 false alarms in 240 ordinary replies. In 180 replies to price questions, no amount came from outside the price list.
+- Those 60 danger messages were kept out of the phrase list, but the engine and the AI's instructions were improved after one of them failed. Before that change the bot caught 54 of the 60 in every run. Expect more misses on messages nobody has tuned for.
+- That test missed one danger message in every run: a shock mentioned inside a price question. It ran in a browser, without the HTTP server. The HTTP server is tested end to end with a scripted stand-in model.
 - Search vectors in the tests come from a fake embedder; real ranking quality depends on the e5 model on the server.
 - One server process keeps limits in memory (they reset on restart). For more than a handful of businesses, move to Supabase storage and add monitoring.
 

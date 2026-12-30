@@ -152,6 +152,28 @@ test("the answer follows the visitor's language", async () => {
   assert.match((reply.blocks.find((b) => b.type === "sources") as { label: string }).label, /的页面/);
 });
 
+test("internal wording never reaches the visitor", async () => {
+  const tenant = parseTenant(JSON.parse(readFileSync(join(ROOT, "tenants/aircon/tenant.json"), "utf8")));
+  const chunk = priceChunks(tenant)[0]!;
+  const shown = async (answer: string) => {
+    const client: ModelClient = { complete: async () => ({ text: JSON.stringify({ found: true, answer, used: [chunk.id] }), stopReason: "end_turn", inputTokens: 1, outputTokens: 1 }) };
+    return (await createAiBrain(client, { router: "low", answer: "low" }).answer({ tenant, message: "who pays for parking?", query: "parking", lang: "en", hits: [{ chunk, score: 1 }], history: [] })).text;
+  };
+  const cases = [
+    ["The excerpts do not mention parking.", "Our pages do not mention parking."],
+    ["Please check the provided excerpts.", "Please check our pages."],
+    ["The excerpt does not say.", "Our page does not say."],
+    ["An excerpt lists the fee.", "A page lists the fee."],
+    ["There is an excerpt about it.", "There is a page about it."],
+    ["Each excerpt gives one price.", "Each page gives one price."],
+    ["No excerpt covers parking.", "No page covers parking."],
+    ["These excerpts and our excerpts agree.", "These pages and our pages agree."],
+    ["Excerpts do not cover it.", "Pages do not cover it."],
+    ["We charge S$60 for the visit.", "We charge S$60 for the visit."],
+  ] as const;
+  for (const [from, to] of cases) assert.equal(await shown(from), to);
+});
+
 test("no answer in the pages: a plain 'I don't have that', WhatsApp, and a masked log entry", async () => {
   const { reply } = await chat({ message: "Do you deliver by drone? call me at 91234567" });
   assert.equal(reply.kind, "not_found");

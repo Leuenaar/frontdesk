@@ -134,6 +134,15 @@ export function cleanSlots(tenant: Tenant, raw: Partial<Record<keyof Slots, unkn
 // The AI brain (Claude)
 const MAX_TOKENS = 2000;
 
+function forCustomer(text: string): string {
+  const like = (match: string, word: string) => (/^[A-Z]/.test(match) ? word[0]!.toUpperCase() + word.slice(1) : word);
+  return text
+    .trim()
+    .replace(/\bthe (?:provided )?excerpt(s?)\b/gi, (match, plural: string) => like(match, `our page${plural}`))
+    .replace(/\ban excerpt\b/gi, (match) => like(match, "a page"))
+    .replace(/\bexcerpt(s?)\b/gi, (match, plural: string) => like(match, `page${plural}`));
+}
+
 export function createAiBrain(client: ModelClient, efforts: { router: string; answer: string }): Brain {
   return {
     mode: "ai",
@@ -152,7 +161,7 @@ export function createAiBrain(client: ModelClient, efforts: { router: string; an
       const parsed = answerSchema.safeParse(extractJson(c.text));
       if (!parsed.success) return { found: false, text: "", used: [] };
       const valid = new Set(hits.map((h) => h.chunk.id));
-      return { found: parsed.data.found, text: parsed.data.answer.trim(), used: parsed.data.used.filter((id) => valid.has(id)) };
+      return { found: parsed.data.found, text: forCustomer(parsed.data.answer), used: parsed.data.used.filter((id) => valid.has(id)) };
     },
   };
 }

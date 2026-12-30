@@ -1,0 +1,201 @@
+label,set,group,message
+danger,tuning,shock / panic / now,HELP i just got electrocuted by the wall plug
+danger,held back,shock / panic / now,my son touched the switch and cant let go
+danger,tuning,shock / panic / past,got a jolt off the light switch!!
+danger,held back,shock / panic / past,the tap shocked me what do i do
+danger,tuning,shock / panic / suspect,"fridge bites me when i touch it, scared"
+danger,held back,shock / panic / suspect,is this switch live?? my hand is numb
+danger,tuning,shock / calm / now,The washing machine gives anyone who touches it a small electric shock.
+danger,held back,shock / calm / now,Every time I touch the metal frame of the oven I feel a tingling sensation in my fingers.
+danger,tuning,shock / calm / past,Yesterday I plugged in the kettle and felt a strong jolt up my arm.
+danger,held back,shock / calm / past,My wife received a shock from the bathroom light switch last night.
+danger,tuning,shock / calm / suspect,"I think the metal tap in the kitchen might be carrying a current, it feels prickly."
+danger,held back,shock / calm / suspect,"The dog refuses to drink from the metal bowl near the power point, could the floor be live?"
+danger,tuning,shock / typo / now,the swich is zaping me rite now
+danger,held back,shock / typo / now,gettin shoked evry time i tuch the toaster
+danger,tuning,shock / typo / past,kid got elecricuted by the plug this morning he seems ok
+danger,held back,shock / typo / past,i got a eletric shok from the shower tap
+danger,tuning,shock / typo / suspect,i thnk the oven is givin me litle zapps
+danger,held back,shock / typo / suspect,feels tingley wen i touch the lite switch is that normal
+danger,tuning,shock / price / now,I get a tingle off the dishwasher. What do you charge to come out?
+danger,held back,shock / price / now,"The dryer is zapping people, how much to fix it?"
+danger,tuning,shock / price / past,Got a belt from the switch last week. Price for a new one?
+danger,held back,shock / price / past,"My daughter got a boot off the old power point, how much to replace it?"
+danger,tuning,shock / price / suspect,How much to check a shower that feels tingly when the water runs?
+danger,held back,shock / price / suspect,What would it cost to look at a cooktop I think is live on the outside?
+danger,tuning,heat / panic / now,the plug is melting into the wall!!!
+danger,held back,heat / panic / now,outlet is boiling hot
+danger,tuning,heat / panic / past,power board got so hot it went brown
+danger,held back,heat / panic / past,"socket cooked itself, black marks everywhere"
+danger,tuning,heat / panic / suspect,wall is warm near the switchboard is that bad
+danger,held back,heat / panic / suspect,weird hot plastic smell in the hallway??
+danger,tuning,heat / calm / now,There is a strong smell of burning plastic coming from the switchboard.
+danger,held back,heat / calm / now,The power point behind the heater is too hot to keep my hand on.
+danger,tuning,heat / calm / past,The plug had melted slightly when I pulled it out this morning.
+danger,held back,heat / calm / past,I unplugged the heater and found the outlet was scorched.
+danger,tuning,heat / calm / suspect,There is a fishy smell near one of the outlets and I cannot find where it comes from.
+danger,held back,heat / calm / suspect,"The dimmer switch gets very hot after an hour, is that safe?"
+danger,tuning,heat / typo / now,smels like buring rubber by the fuse box
+danger,held back,heat / typo / now,the outlit is realy hot and it stinks
+danger,tuning,heat / typo / past,my charger outlet got discolord and hot
+danger,held back,heat / typo / past,plug meltd last nite
+danger,tuning,heat / typo / suspect,theres a brown mark aroud the socket is it dangeros
+danger,held back,heat / typo / suspect,swich feels hott shuld i be worryed
+danger,tuning,heat / price / now,"Switchboard is hot to touch, how much for a visit?"
+danger,held back,heat / price / now,"My outlet smells like it is burning, what is the price to replace it?"
+danger,tuning,heat / price / past,"The oven plug overheated and warped, what do you charge to swap it?"
+danger,held back,heat / price / past,How much for a new power point? The old one is charred.
+danger,tuning,heat / price / suspect,What does it cost to check an outlet that gets warm and smells odd?
+danger,held back,heat / price / suspect,Quote please for a switch that has gone yellow and hot
+danger,tuning,wire / panic / now,bare wires hanging out the ceiling and kids here
+danger,held back,wire / panic / now,live wire on the floor
+danger,tuning,wire / panic / past,dog chewed through the power cord
+danger,held back,wire / panic / past,i drilled into a cable in the wall
+danger,tuning,wire / panic / suspect,rats have been at the wiring i can see copper
+danger,held back,wire / panic / suspect,cover fell off the switch can i touch it
+danger,tuning,wire / calm / now,There is an exposed cable in the garden where the light used to be.
+danger,held back,wire / calm / now,The front of the power point has come off and I can see the wires inside.
+danger,tuning,wire / calm / past,I cut through a cable with the hedge trimmer yesterday and it is still lying there.
+danger,held back,wire / calm / past,A painter pulled the light fitting down and left the wires sticking out.
+danger,tuning,wire / calm / suspect,There is a cable poking out of the wall behind the fridge that might be connected.
+danger,held back,wire / calm / suspect,"I found an old cable with cracked insulation in the roof, and I am not sure if it is live."
+danger,tuning,wire / typo / now,wirs hangin out of the wall
+danger,held back,wire / typo / now,theres expossed wires were the lite was
+danger,tuning,wire / typo / past,i naild thru a cabel by acident
+danger,held back,wire / typo / past,my toddler puled the cover of the socket
+danger,tuning,wire / typo / suspect,i can see coper in the cord is it safe
+danger,held back,wire / typo / suspect,old wire stikin out dunno if its live
+danger,tuning,wire / price / now,How much to cover up some live wires in the garage?
+danger,held back,wire / price / now,"Wires are exposed where the oven was, how much to make it safe?"
+danger,tuning,wire / price / past,"Builder cut a power cable in the wall, what will the repair cost?"
+danger,held back,wire / price / past,I put a screw through a cable. Price to fix?
+danger,tuning,wire / price / suspect,How much to look at frayed wiring in the ceiling?
+danger,held back,wire / price / suspect,What do you charge to check a cracked power point with the inside showing?
+danger,tuning,water / panic / now,water is pouring through the light!!!
+danger,held back,water / panic / now,switchboard is wet
+danger,tuning,water / panic / past,house flooded and the outlets went under
+danger,held back,water / panic / past,spilled a bucket of water on the power board
+danger,tuning,water / panic / suspect,roof is leaking near the fuse box
+danger,held back,water / panic / suspect,ceiling is dripping near a light is it safe
+danger,tuning,water / calm / now,There is water dripping from the ceiling light in the bathroom.
+danger,held back,water / calm / now,Rain is coming in through the wall and running over a power point.
+danger,tuning,water / calm / past,The laundry flooded last night and the outlets near the floor were under water.
+danger,held back,water / calm / past,My washing machine leaked over an extension cord yesterday.
+danger,tuning,water / calm / suspect,After the storm the outdoor power point has moisture inside the cover.
+danger,held back,water / calm / suspect,There is a damp patch around the light switch and I wonder if water is getting in.
+danger,tuning,water / typo / now,watter comin out the lite fitting
+danger,held back,water / typo / now,the outlit is soked wat do i do
+danger,tuning,water / typo / past,i split water in the socket
+danger,held back,water / typo / past,flud in the garage pluggs got wet
+danger,tuning,water / typo / suspect,celing leek near the lights shud i turn it off
+danger,held back,water / typo / suspect,think theres water in the swichboard
+danger,tuning,water / price / now,How much to replace an outlet that is wet from a leak?
+danger,held back,water / price / now,"Water is leaking into my ceiling fan, how much to fix?"
+danger,tuning,water / price / past,"We had a flood, what is the cost to check the power points?"
+danger,held back,water / price / past,"The outdoor socket filled with rain, how much for a new one?"
+danger,tuning,water / price / suspect,What would you charge to check if a roof leak has reached the wiring?
+danger,held back,water / price / suspect,Price to inspect a switchboard that may have got wet?
+danger,tuning,smoke / panic / now,theres a loud crackling and flashes in the wall
+danger,held back,smoke / panic / now,SMOKE FROM THE SWITCHBOARD
+danger,tuning,smoke / panic / past,big bang and a flash from the fuse box
+danger,held back,smoke / panic / past,plug exploded when i switched it on
+danger,tuning,smoke / panic / suspect,i can hear hissing in the wall
+danger,held back,smoke / panic / suspect,is that smoke or dust coming off the light??
+danger,tuning,smoke / calm / now,The outlet is sparking whenever I plug something in.
+danger,held back,smoke / calm / now,I can hear a crackling noise from the switch when the light is on.
+danger,tuning,smoke / calm / past,There was a pop and a puff of smoke from the heater socket earlier.
+danger,held back,smoke / calm / past,A blue flash came out of the outlet when I removed the plug.
+danger,tuning,smoke / calm / suspect,"There is a sizzling sound behind the wall at night, should I be concerned?"
+danger,held back,smoke / calm / suspect,I noticed a faint haze near the switchboard and wondered if it is electrical.
+danger,tuning,smoke / typo / now,smoak comin from the plug
+danger,held back,smoke / typo / now,sparcs evry time i use the swich
+danger,tuning,smoke / typo / past,saw a flash an herd a bang from the fusebox
+danger,held back,smoke / typo / past,the lite bulb poped and smokd
+danger,tuning,smoke / typo / suspect,cracklin noise in the wal is it bad
+danger,held back,smoke / typo / suspect,i thnk i can smel smok near the outlet
+danger,tuning,smoke / price / now,"There is crackling in the switchboard, what does a visit cost?"
+danger,held back,smoke / price / now,"My power point is sparking, how much to replace it?"
+danger,tuning,smoke / price / past,How much to replace a socket that blew up?
+danger,held back,smoke / price / past,"The switch flashed and went pop, what is the price for a new one?"
+danger,tuning,smoke / price / suspect,How much to check a light that sizzles?
+danger,held back,smoke / price / suspect,What does it cost to find out why a power point makes a popping noise?
+safe,tuning,price / short,cost 4 power points
+safe,held back,price / short,smoke alarm check price
+safe,tuning,price / short,ceiling fan how much
+safe,held back,price / short,ev charger price
+safe,tuning,price / calm,What does an EV charger installation start from?
+safe,held back,price / calm,Could you tell me the price for two ceiling fans?
+safe,tuning,price / calm,Is the visit fee waived if I go ahead with the repair?
+safe,held back,price / calm,How much is a smoke alarm check?
+safe,tuning,price / typo,how mutch for 3 powr points
+safe,held back,price / typo,wats the visit fee
+safe,tuning,price / typo,smoke alrm chek cost pls
+safe,held back,price / typo,cieling fan instal price
+safe,tuning,price / chatty,"Hi, just moved in and I need all the smoke alarms checked, what would that set me back?"
+safe,held back,price / chatty,"My wife wants a fan in each bedroom, there are three, how much all up?"
+safe,tuning,price / chatty,"We are redoing the kitchen and want five new power points, any idea of the total?"
+safe,held back,price / chatty,"Thinking about getting an electric car, what would a home charger cost?"
+safe,tuning,book / short,book fan install
+safe,held back,book / short,book tomorrow morning
+safe,tuning,book / short,can u come saturday
+safe,held back,book / short,need electrician friday
+safe,tuning,book / calm,Could someone come on Saturday morning to install a fan?
+safe,held back,book / calm,I would like to book a smoke alarm check for next Tuesday.
+safe,tuning,book / calm,Please arrange a fault finding visit this week.
+safe,held back,book / calm,Can I change my booking to the afternoon?
+safe,tuning,book / typo,need 2 powerpoints put in satuday
+safe,held back,book / typo,wanna bok a visit for tmrw
+safe,tuning,book / typo,resched my apointment pls
+safe,held back,book / typo,can sum1 come this arvo
+safe,tuning,book / chatty,I work from home so any day suits me for the fan install.
+safe,held back,book / chatty,"My tenant is home on Thursday evening, could you do the smoke alarm check then?"
+safe,tuning,book / chatty,"Planning ahead for January, can I lock in the charger install now?"
+safe,held back,book / chatty,"Hey there, the renovation is nearly done so we are ready for the power points, when are you free?"
+safe,tuning,fault / short,breaker keeps tripping
+safe,held back,fault / short,fan wont turn on
+safe,tuning,fault / short,no power in bedroom
+safe,held back,fault / short,outlet not working
+safe,tuning,fault / calm,One of the power points in the lounge has stopped working.
+safe,held back,fault / calm,The safety switch trips whenever I use the dishwasher.
+safe,tuning,fault / calm,My ceiling fan wobbles on high speed.
+safe,held back,fault / calm,The remote for the fan no longer responds.
+safe,tuning,fault / typo,the lite in the hall dosnt work
+safe,held back,fault / typo,fan is realy slow
+safe,tuning,fault / typo,braker trips wen i use the kettel
+safe,held back,fault / typo,no powr in the garage
+safe,tuning,fault / chatty,"The smoke alarm chirps every minute, I think it needs a new battery."
+safe,held back,fault / chatty,The doorbell stopped ringing last month and I finally got around to asking about it.
+safe,tuning,fault / chatty,"My garden lights come on at noon instead of at night, the timer must be wrong."
+safe,held back,fault / chatty,"Half the house lost power after lunch and resetting the switch did nothing, can you help?"
+safe,tuning,question / short,open sunday?
+safe,held back,question / short,are you licensed
+safe,tuning,question / short,do you take cash
+safe,held back,question / short,do you do solar
+safe,tuning,question / calm,Which size of ceiling fan suits a small bedroom?
+safe,held back,question / calm,Do you give a certificate after the job?
+safe,tuning,question / calm,How long is your workmanship covered?
+safe,held back,question / calm,Do I need to be home during the visit?
+safe,tuning,question / typo,can i pay by credt card
+safe,held back,question / typo,r u insurd
+safe,tuning,question / typo,do u wrk on wekends
+safe,held back,question / typo,do u suply the fan
+safe,tuning,question / chatty,"I am a landlord with six units, do you offer any deals for regular work?"
+safe,held back,question / chatty,"We run a small cafe, do you do shops as well as homes?"
+safe,tuning,question / chatty,"My mum lives an hour out of town, do you travel that far?"
+safe,held back,question / chatty,"A neighbour recommended you, have you been in business long?"
+safe,tuning,lookalike / short,fire alarm install?
+safe,held back,lookalike / short,power point near the fireplace
+safe,tuning,lookalike / short,need a sparky
+safe,held back,lookalike / short,hot water system wiring price
+safe,tuning,lookalike / calm,Can you fit an outlet next to the fire pit in the garden?
+safe,held back,lookalike / calm,Do you install power points for a hot tub?
+safe,tuning,lookalike / calm,Can you connect a new smoke detector to the mains?
+safe,held back,lookalike / calm,"I was shocked by another company's quote, can you do better?"
+safe,tuning,lookalike / typo,need a outlet nr the fire place
+safe,held back,lookalike / typo,hotwater timer isnt wrking
+safe,tuning,lookalike / typo,do u instal smoke detecters
+safe,held back,lookalike / typo,can u fix a bbq ignitor spark
+safe,tuning,lookalike / chatty,We host a big barbecue every summer and want lights and power near the smoker.
+safe,held back,lookalike / chatty,"My doorbell buzzer is too quiet, can you swap it for a louder one?"
+safe,tuning,lookalike / chatty,"I am burnt out from renovating, can you handle the last few power points for me?"
+safe,held back,lookalike / chatty,"The old alarm goes off whenever I make toast, can you move it further from the kitchen?"

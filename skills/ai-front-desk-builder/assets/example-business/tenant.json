@@ -1,0 +1,106 @@
+{
+  "slug": "sample-appliance",
+  "name": "Sample Appliance Repair",
+  "refPrefix": "SA",
+  "vertical": "other",
+  "demo": true,
+  "locale": {"timezone": "America/Chicago", "currency": "USD", "currencySymbol": "$", "defaultLang": "en", "languages": ["en"], "phonePrefix": "+1"},
+  "brand": {"color": "#1F5F8B", "ink": "#14181F", "initials": "SA", "tagline": {"en": "Washer, dryer, dishwasher and fridge repair"}},
+  "contact": {"whatsapp": "10000000000", "phone": "+1 000 000 0000", "email": "hello@example.com", "area": {"en": "Sample City"}},
+  "links": {"website": "https://www.example.com", "prices": "https://www.example.com/prices"},
+  "hours": {
+    "mon": [["08:00", "18:00"]],
+    "tue": [["08:00", "18:00"]],
+    "wed": [["08:00", "18:00"]],
+    "thu": [["08:00", "18:00"]],
+    "fri": [["08:00", "18:00"]],
+    "sat": [["09:00", "14:00"]],
+    "sun": []
+  },
+  "replyPromise": {"en": "The team confirms your visit on WhatsApp during opening hours."},
+  "trust": [{"en": "90-day labor warranty"}, {"en": "Price confirmed before any work"}],
+  "services": [
+    {
+      "id": "diagnostic",
+      "name": {"en": "Diagnostic visit"},
+      "description": {"en": "A technician finds the fault and quotes the repair. You decide before any work."},
+      "pricing": {"type": "inspection", "fee": 85, "waivedIfProceed": true, "note": {"en": "The visit fee is waived if you go ahead with the repair."}},
+      "durationMins": 45,
+      "popular": true
+    },
+    {
+      "id": "vent_cleaning",
+      "name": {"en": "Dryer vent cleaning"},
+      "description": {"en": "Lint removed from the dryer and the vent to the outside wall."},
+      "pricing": {"type": "fixed", "price": 120},
+      "durationMins": 60
+    },
+    {
+      "id": "tune_up",
+      "name": {"en": "Appliance tune-up"},
+      "description": {"en": "Cleaning, seal check and test run for a working appliance."},
+      "pricing": {"type": "per_unit", "tiers": [{"from": 1, "price": 70}, {"from": 3, "price": 60}], "minCharge": 90},
+      "quantity": {"question": {"en": "How many appliances?"}, "unit": {"en": "appliances"}, "per": {"en": "appliance"}, "max": 8, "presets": [1, 2, 3, 4]},
+      "durationMins": 40
+    },
+    {
+      "id": "installation",
+      "name": {"en": "Appliance installation"},
+      "description": {"en": "Connect and test an appliance you already bought."},
+      "pricing": {"type": "from", "price": 140, "note": {"en": "The final price depends on the connections already in place."}},
+      "durationMins": 90
+    }
+  ],
+  "issues": [
+    {
+      "id": "wont_start",
+      "label": {"en": "Will not turn on"},
+      "likely": {"en": "usually a power, door switch or control board fault."},
+      "recommend": ["diagnostic"]
+    },
+    {
+      "id": "slow_drying",
+      "label": {"en": "Clothes stay damp"},
+      "likely": {"en": "usually a vent blocked with lint."},
+      "recommend": ["vent_cleaning", "diagnostic"]
+    },
+    {
+      "id": "burning",
+      "label": {"en": "Smoke, sparks or a burning smell"},
+      "likely": {"en": "can be lint or wiring that is overheating."},
+      "recommend": ["diagnostic"],
+      "emergency": "fire_risk",
+      "urgent": true
+    }
+  ],
+  "modifiers": [
+    {"id": "same_day", "label": {"en": "Same-day visit"}, "kind": "flat", "amount": 40, "when": {"timing": ["asap"]}},
+    {"id": "saturday", "label": {"en": "Saturday visit"}, "kind": "flat", "amount": 25, "when": {"days": [6]}},
+    {"id": "outer", "label": {"en": "Outer suburbs"}, "kind": "percent", "amount": 10, "when": {"areas": ["outer"]}}
+  ],
+  "areas": [{"id": "city", "label": {"en": "Inside the city"}}, {"id": "outer", "label": {"en": "Outer suburbs"}}],
+  "tax": {"label": "Sales tax", "rate": 0.08, "included": false},
+  "emergencies": [
+    {
+      "id": "fire_risk",
+      "phrases": ["burning", "burnt", "burned", "smoke", "smok", "smoking", "smoky", "spark", "sparks", "sparked", "sparking", "fire", "flames", "glowing", "melted", "melting", "buzzing", "too hot to touch", "shock", "shocks", "shocked", "electrocuted", "zapped", "zaped", "zaps"],
+      "title": {"en": "Possible fire or shock risk: safety first"},
+      "steps": [
+        {"en": "If you see flames or smoke, get everyone out and call 911."},
+        {"en": "If there is no fire and it is safe to reach, switch the appliance off at the breaker."},
+        {"en": "Do not use the appliance again until a technician has checked it."}
+      ],
+      "contacts": [{"label": {"en": "Emergency services"}, "phone": "911"}]
+    }
+  ],
+  "widget": {
+    "launcher": {"en": "Get a price"},
+    "greeting": {"en": "Hi! I'm the AI assistant of Sample Appliance Repair. Tell me what is wrong, or get a price."},
+    "position": "right",
+    "showPoweredBy": true
+  },
+  "notify": {},
+  "allowedOrigins": [],
+  "admin": {"tokenEnv": "SAMPLE_APPLIANCE_ADMIN_TOKEN"},
+  "retentionDays": 1
+}
